@@ -619,6 +619,9 @@ const FAVICONY = `<link rel="icon" href="/favicon-m.ico" sizes="48x48">
 // Náhľad odkazu. Jeden obrázok pre celý web — ten istý, aký má hlavná stránka.
 // (Stránka trénera si ho prepíše jeho fotkou; kto fotku nemá, dostane tento.)
 const OG_OBRAZOK = `${WEB_ORIGIN}/og-m.jpg`;
+// Rozmery obrázka do správy pre trénera — pozri `scripts/og-obrazok.mjs`.
+const OG_SIRKA = 1200;
+const OG_VYSKA = 630;
 
 // Zástupná fotka trénera či partie: tmavozelený kruh s logom, nie holé logo.
 // Logo je priehľadné M — v okrúhlom rámčeku by z neho ostali odseknuté rohy
@@ -963,6 +966,9 @@ const CSS_TRENER = `main{padding-bottom:96px}
 .meta .dot{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.5)}
 .club-line{display:flex;align-items:center;gap:7px;margin-top:16px;color:var(--muted);font-size:.94rem}
 .club-line svg{width:16px;height:16px;flex:0 0 16px;color:var(--green)}
+.teach-line{display:flex;gap:10px;align-items:baseline;margin-top:10px;font-size:.94rem;line-height:1.4}
+.teach-line .k{flex:0 0 auto;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.teach-line .v{color:var(--fg);font-weight:500}
 .verified{display:inline-flex;align-items:center;gap:8px;padding:8px 15px 8px 11px;border-radius:999px;
   background:var(--green-soft);border:1px solid rgba(30,158,82,.18);color:var(--green-dark);
   font-size:.86rem;font-weight:600;margin-top:16px}
@@ -1302,6 +1308,9 @@ function strankaTrenera(coach, ctx) {
   const pocetHodnoteni = Number(coach.review_count) || 0;
   const rating = Number(coach.avg_rating) || 0;
   const zameranie = (coach.specializations || []).map((s) => ZAMERANIE[s]).filter(Boolean);
+  // „Koho učí“ ako jedna veta: „Začiatočníci, dospelí a závodní hráči“.
+  // Služby (fyzioterapia, masáž) túto otázku nemajú.
+  const kohoUci = jeSluzba(sportyOf(coach)) ? '' : spojSpojkou(zameranie.map((z, i) => (i === 0 ? z : z.charAt(0).toLocaleLowerCase('sk') + z.slice(1))));
   const jazyky = (coach.coaching_languages || []).map((l) => JAZYKY[l]).filter(Boolean);
   const sportyKodmi = sportyKodmiSkoro;
   const sportNazvy = sportyKodmi.map((k) => SPORT_NAZOV[k]);
@@ -1321,6 +1330,7 @@ function strankaTrenera(coach, ctx) {
   const popisCasti = [
     `${coach.name} — ${cinnost.toLowerCase()} v meste ${coach.city}.`,
     miestoTrenera(coach) ? `Kde: ${miestoAMesto(coach)}.` : '',
+    kohoUci ? `Koho učí: ${kohoUci}.` : '',
     `Cena ${c.lacnejsiePasmo ? 'od ' : ''}${suma(c.odCena, cur).replace('\u00a0', ' ')}${sluzba ? '' : ' za hodinu'}.`,
     `${sluzba ? 'Objednanie' : 'Rezervácia'} a platba kartou v appke Matchball.`,
   ].filter(Boolean);
@@ -1399,8 +1409,11 @@ ${FAVICONY}
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(coach.name)} – ${sportOznacenie}, ${esc(coach.city)}">
 <meta property="og:description" content="${esc(popis)}">
-<meta property="og:image" content="${coach.fotoSubor ? `${WEB_ORIGIN}${fotka}` : OG_OBRAZOK}">
-<meta property="og:image:alt" content="${esc(coach.name)}">
+<meta property="og:image" content="${coach.ogSubor ? `${WEB_ORIGIN}/t/${coach.slug}/${coach.ogSubor}` : (coach.fotoSubor ? `${WEB_ORIGIN}${fotka}` : OG_OBRAZOK)}">${coach.ogSubor ? `
+<meta property="og:image:width" content="${OG_SIRKA}">
+<meta property="og:image:height" content="${OG_VYSKA}">
+<meta property="og:image:type" content="image/jpeg">` : ''}
+<meta property="og:image:alt" content="${esc(coach.name)} — ${esc(sportOznacenie)}, ${esc(coach.city)}">
 <meta property="og:locale" content="sk_SK">
 <meta name="twitter:card" content="summary_large_image">
 ${PISMO}
@@ -1441,6 +1454,7 @@ ${hlavicka('treneri')}
 
     <div class="hero-body">
       ${miestoTrenera(coach) ? `<div class="club-line">${IKONA.pin}${esc(miestoAMesto(coach))}</div>` : ''}
+      ${kohoUci ? `<div class="teach-line"><span class="k">Koho učí</span><span class="v">${esc(kohoUci)}</span></div>` : ''}
       <div class="pills" style="margin-top:14px">${sportyKodmi.map((k) => sportPillHtml(k, 'pill pill-soft pill-sport')).join('')}</div>
       ${coach.verified ? `<div class="verified">${IKONA.fajka}Overený ${esc(poskytovatel)}</div>` : ''}
       <div class="stats n${staty.length}" style="--n:${staty.length}">
@@ -1458,7 +1472,6 @@ ${hlavicka('treneri')}
   <div class="split">
     <div>
       ${coach.bio ? `<div class="sec"><h2>O mne</h2><p class="bio">${esc(coach.bio)}</p></div>` : ''}
-      ${zameranie.length ? `<p class="sub">Zameranie</p><div class="pills">${zameranie.map((z) => `<span class="pill pill-soft">${esc(z)}</span>`).join('')}</div>` : ''}
       ${jazyky.length ? `<p class="sub">Jazyky</p><div class="pills">${jazyky.map((j) => `<span class="pill">${esc(j)}</span>`).join('')}</div>` : ''}
       ${pracovnyCas ? `<p class="sub">${sluzba ? 'Kedy ordinujem' : 'Kedy trénujem'}</p><div class="pills"><span class="pill">${pracovnyCas}</span></div>` : ''}
       ${miestoTrenera(coach) ? `<p class="sub" id="miesto">${sluzba ? 'Kde ma nájdeš' : 'Kde trénujem'}</p>
@@ -1488,7 +1501,6 @@ ${hlavicka('treneri')}
           <span class="v">od ${p.val}</span>
         </div>`).join('\n        ')}
         ${c.vikendZaklad ? '<p class="foot" style="text-align:left;margin-top:8px">Cez víkend platí základná cena.</p>' : ''}` : ''}
-        <button class="btn btn-green" type="button" data-otvor="rezervovat">${sluzba ? 'Objednaj sa' : 'Rezervuj tréning'}</button>
         ${kurt ? `<p class="foot">${esc(kurt)}</p>` : ''}
       </div>
     </div>
@@ -3135,6 +3147,55 @@ ${PATICKA}
 `;
 }
 
+/**
+ * `404.html` — GitHub Pages ju servíruje pri každej neexistujúcej adrese.
+ * Najčastejší prípad je `/t/<slug>`: tréner dal odkaz hneď po schválení, ale
+ * stránka vznikne až v nočnom behu. Kto má appku, toho univerzálny odkaz pustí
+ * rovno do nej; ostatní dostanú vysvetlenie a obchody, nie chybu.
+ *
+ * Servíruje sa na ľubovoľnej hĺbke adresy, preto sú všetky odkazy absolútne
+ * (`/…`) a stránka sa nepíše do indexu (noindex, bez canonical).
+ */
+function stranka404() {
+  const popis = 'Tréner je už v appke Matchball. Jeho stránka na webe sa ešte pripravuje.';
+  const css = `.nf{max-width:640px;margin:0 auto;padding:56px 0 72px;text-align:center}
+.nf-ico{width:76px;height:76px;margin:0 auto 22px;border-radius:50%;background:var(--green-soft);color:var(--green);
+  display:flex;align-items:center;justify-content:center}
+.nf-ico svg{width:34px;height:34px}
+.nf h1{font-size:clamp(1.8rem,5.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 14px;color:var(--fg)}
+.nf .lead{color:var(--muted);font-size:1.06rem;line-height:1.55;margin:0 auto 28px;max-width:30rem}
+.nf .row{display:flex;flex-direction:column;gap:12px;align-items:stretch;max-width:340px;margin:0 auto}
+.nf .btn-dark{background:var(--ink);color:#fff}
+.nf .zpet{display:inline-block;margin-top:26px;color:var(--green-dark);font-weight:600;text-decoration:none}
+.nf .zpet:hover{text-decoration:underline}
+@media(min-width:640px){.nf{padding:88px 0 104px}.nf .row{flex-direction:row;max-width:none;justify-content:center}}`;
+  const hlava = hlavaDokumentu({ title: 'Tréner je už v appke | Matchball', popis, url: `${WEB_ORIGIN}/`, ogNadpis: 'Tréner je už v appke', css, ld: null })
+    .replace(/<link rel="canonical"[^>]*>\n/, '<meta name="robots" content="noindex">\n')
+    .replace(/<meta property="og:url"[^>]*>\n/, '');
+  return `${hlava}
+<body>
+<a class="skip" href="#obsah">Preskočiť na obsah</a>
+${hlavicka('treneri')}
+
+<main id="obsah" class="wrap">
+  <section class="nf">
+    <div class="nf-ico" aria-hidden="true">${IKONA.fajka}</div>
+    <h1>Tréner je už v appke Matchball</h1>
+    <p class="lead">Jeho stránka na webe sa ešte pripravuje. V appke ho nájdeš hneď, vidíš voľné časy a rezervuješ jedným ťukom.</p>
+    <div class="row">
+      <a class="btn btn-green" href="${APP_STORE}">${IKONA.apple}Stiahnuť pre iPhone</a>
+      <a class="btn btn-dark" href="${PLAY_STORE}">${IKONA.play}Stiahnuť pre Android</a>
+    </div>
+    <a class="zpet" href="/treneri/">Pozrieť ostatných trénerov</a>
+  </section>
+</main>
+
+${PATICKA}
+</body>
+</html>
+`;
+}
+
 // ═══════════════════════════════════════════════════════════════════════════
 //  Dáta
 // ═══════════════════════════════════════════════════════════════════════════
@@ -3333,6 +3394,42 @@ function zmazNezive(dir, zive) {
   return zmazane;
 }
 
+/**
+ * Obrázok do správy pre jedného trénera → `t/<slug>/og.jpg`.
+ * Zapisuje len pri zmene (rovnako ako `zapis`), nech Action nerobí commity
+ * z nezmenených súborov. Vráti názov súboru, alebo null, keď sa nepodarilo.
+ */
+async function ogProTrenera(vyrobOg, coach) {
+  const cur = coach.currency === 'CZK' ? 'CZK' : 'EUR';
+  const kody = sportyOf(coach);
+  const sluzba = jeSluzba(kody);
+  const c = cennik(coach, kody);
+  const rating = Number(coach.avg_rating) || 0;
+  const maHodnotenie = (Number(coach.review_count) || 0) > 0 && rating > 0;
+  const poskytovatel = SPORT_POSKYTOVATEL[kody[0]] || 'tréner';
+  const cinnost = sluzba
+    ? spojSpojkou(kody.map((k) => SPORT_NAZOV[k]))
+    : `Tréner ${spojSpojkou(kody.map((k) => SPORT_GENITIV[k]))}`;
+  const fotoCesta = coach.fotoSubor ? path.join(ROOT, 't', coach.slug, coach.fotoSubor) : null;
+  const pipeline = await vyrobOg({
+    meno: coach.name,
+    podtitul: `${cinnost} · ${coach.city}`,
+    cena: `${c.lacnejsiePasmo ? 'od ' : ''}${suma(c.odCena, cur)}${sluzba ? '' : ' / h'}`,
+    hodnotenie: maHodnotenie ? hodnotenie(rating) : '',
+    overeny: !!coach.verified,
+    nazovPoskytovatela: velkePismeno(poskytovatel),
+    inicialy: inicialy(coach.name),
+    fotoCesta,
+  });
+  const buf = await pipeline.jpeg({ quality: 84, chromaSubsampling: '4:4:4' }).toBuffer();
+  const ciel = path.join(ROOT, 't', coach.slug, 'og.jpg');
+  if (!fs.existsSync(ciel) || !fs.readFileSync(ciel).equals(buf)) {
+    fs.mkdirSync(path.dirname(ciel), { recursive: true });
+    fs.writeFileSync(ciel, buf);
+  }
+  return { subor: 'og.jpg', pipeline };
+}
+
 // ═══════════════════════════════════════════════════════════════════════════
 //  Hlavný beh
 // ═══════════════════════════════════════════════════════════════════════════
@@ -3423,6 +3520,36 @@ async function main() {
         if (ok) r.fotoSubor = meno;
       } else if (r.photo_path && fixture && fs.existsSync(path.join(dir, meno))) {
         r.fotoSubor = meno;
+      }
+    }
+  }
+
+  // ── Obrázky do správy ────────────────────────────────────────────────────
+  // `sharp` je jediná závislosť. Keď chýba (nespravený `npm ci`), stránky sa
+  // vygenerujú ako doteraz — og:image je potom fotka, alebo logo.
+  let vyrobOg = null;
+  try {
+    ({ vyrobOg } = await import('./og-obrazok.mjs'));
+  } catch (e) {
+    console.warn(`! sharp nie je k dispozícii, obrázky do správy sa nerobia: ${e.message.split('\n')[0]}`);
+  }
+  const ukazkaDir = argHodnota('--og-ukazka');
+  const ukazkySFotkou = { s: false, bez: false };
+  if (vyrobOg) {
+    for (const coach of platni) {
+      coach.ogSubor = null;
+      try {
+        const og = await ogProTrenera(vyrobOg, coach);
+        coach.ogSubor = og.subor;
+        // Ukážky pre návrh: prvý tréner s fotkou a prvý bez nej, ako PNG.
+        const kluc = coach.fotoSubor ? 's' : 'bez';
+        if (ukazkaDir && !ukazkySFotkou[kluc]) {
+          ukazkySFotkou[kluc] = true;
+          fs.mkdirSync(path.resolve(ukazkaDir), { recursive: true });
+          await og.pipeline.png().toFile(path.resolve(ukazkaDir, `og-ukazka-${coach.slug}.png`));
+        }
+      } catch (e) {
+        console.warn(`  ! og obrázok ${coach.slug}: ${e.message}`);
       }
     }
   }
@@ -3623,6 +3750,7 @@ async function main() {
       strankaMesta({ mesto: m, coaches: m.coaches, skupiny: m.skupiny, maChat: chatyMiest.has(m.slug) }))) zmenene++;
   }
   if (zapis(path.join('mesta', 'index.html'), strankaZoznamuMiest(mestaHub))) zmenene++;
+  if (zapis('404.html', stranka404())) zmenene++;
   if (zapis(path.join('pre-trenerov', 'index.html'),
     strankaPreTrenerov({ pocetTrenerov: platni.length, pocetMiest: mesta.length }))) zmenene++;
 

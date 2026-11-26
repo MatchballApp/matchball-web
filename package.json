@@ -1,0 +1,10 @@
+{
+  "name": "matchball-web",
+  "private": true,
+  "description": "Verejný web Matchball. Jediná závislosť je sharp — obrázky do správy (OG) pre stránky trénerov.",
+  "type": "commonjs",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "sharp": "0.33.5"
+  }
+}

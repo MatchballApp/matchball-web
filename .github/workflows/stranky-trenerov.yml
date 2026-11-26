@@ -30,6 +30,11 @@ jobs:
         with:
           node-version: '20'
 
+      # `sharp` kreslí obrázky do správy pre trénerov. Bez `npm ci` generátor
+      # stránky vyrobí, len bez obrázkov (pozri `main` v generátore).
+      - name: Nainštalovať závislosti
+        run: npm ci --no-audit --no-fund
+
       - name: Vygenerovať stránky
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
@@ -42,8 +47,10 @@ jobs:
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           # `skupiny` a `index.html` sú tu preto, že generátor od 9/2026 píše aj
           # zoznam sparingových skupín a dlaždice miest na hlavnej stránke.
+          # `404.html` je stránka „Tréner je už v appke“ pre odkazy na trénerov,
+          # ktorým stránka ešte nevznikla; `t/<slug>/og.jpg` je obrázok do správy.
           # `avatary/` sa negeneruje — maskoti sú v repe natrvalo.
-          git add -A t treneri skupiny sitemap.xml index.html .well-known .nojekyll
+          git add -A t treneri skupiny sitemap.xml index.html 404.html .well-known .nojekyll
           # Generátor je idempotentný, takže vo väčšine nocí niet čo commitnúť —
           # bez tejto poistky by `git commit` spadol na prázdnom indexe a celý
           # beh by sa tváril ako chyba.
