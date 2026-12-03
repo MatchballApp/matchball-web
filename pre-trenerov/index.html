@@ -4,58 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pre trénerov: noví klienti bez provízie | Matchball</title>
-<meta name="description" content="Trénuješ? Matchball ti nájde nových klientov zadarmo: profil v appke aj na webe, rezervácie bez písania, platby QR, v hotovosti alebo kartou. Žiadny mesačný poplatok ani provízia.">
+<meta name="description" content="Trénuješ? Matchball ti nájde nových klientov zadarmo: profil v appke aj na webe, rezervácie bez písania, platba priamo tebe QR prevodom alebo v hotovosti. Žiadny mesačný poplatok ani provízia.">
 <link rel="canonical" href="https://matchballapp.com/pre-trenerov/">
-<link rel="icon" href="/favicon-m.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="32x32" href="/icon-m-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-m-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/icon-m-180.png">
-<meta name="theme-color" content="#071A13">
+<link rel="icon" href="/favicon.ico?v=2611" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=2611">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2611">
+<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png?v=2611">
+<meta name="theme-color" content="#181918">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://matchballapp.com/pre-trenerov/">
 <meta property="og:title" content="Pre trénerov | Matchball">
-<meta property="og:description" content="Trénuješ? Matchball ti nájde nových klientov zadarmo: profil v appke aj na webe, rezervácie bez písania, platby QR, v hotovosti alebo kartou. Žiadny mesačný poplatok ani provízia.">
-<meta property="og:image" content="https://matchballapp.com/og-m.jpg">
+<meta property="og:description" content="Trénuješ? Matchball ti nájde nových klientov zadarmo: profil v appke aj na webe, rezervácie bez písania, platba priamo tebe QR prevodom alebo v hotovosti. Žiadny mesačný poplatok ani provízia.">
+<meta property="og:image" content="https://matchballapp.com/og.jpg?v=2611">
 <meta property="og:locale" content="sk_SK">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  /* Tá istá paleta ako hlavná stránka (web/index.html, 17. 9. 2026): zelená
-     z loga, tmavozelená namiesto čiernej, limetka a modrá zo srdca.
-     `--green` je zámerne tmavší odtieň #15803D — je to jediná zelená, ktorou
-     sa na bielej karte píše text (ceny, hodnotenia, odkazy) a svetlejší
-     #1E9E52 by na kontrast nestačil. Výplne tlačidiel ho znesú tiež. */
-  --ink:#071A13;--ink-soft:#0C2419;--ink-3:#123125;
-  --paper:#F5F8F5;--card:#FFFFFF;
-  --green:#15803D;--green-dark:#0F6A36;--green-soft:#E9F5ED;
-  --lime:#51E041;--lime-dim:#B7F2C9;--blue:#1378ED;
-  --fg:#0F1F17;--muted:#47594F;--line:#DFE8E2;
-  --on-dark:#EAF3ED;--on-dark-muted:#A6BEB0;
+:root{--brand:#0E8533;
+  /* Tá istá paleta ako hlavná stránka a appka (identita 25. 11. 2026,
+     src/theme/colors.ts): `--brand` #0E8533 je VÝPLŇ s bielym písmom
+     (tlačidlá), `--green` #0B7A2D zelený TEXT na svetlom (5 : 1),
+     `--lime` #4ADE80 zelená na tmavom, mätová #E3F5E8, tmavá #181918. */
+  --ink:#181918;--ink-soft:#202220;--ink-3:#2A2C2A;
+  --paper:#F4F5F4;--card:#FFFFFF;
+  --green:#0B7A2D;--green-dark:#0A6B27;--green-soft:#E3F5E8;
+  --lime:#4ADE80;--lime-dim:#BBF7D0;--blue:#1378ED;
+  --fg:#181818;--muted:#4A4D4A;--line:#DFE2DF;
+  --on-dark:#F1F2F1;--on-dark-muted:#A9ADA9;
   --gold:#E8B23A;
-  --focus:#15803D;
+  --focus:#0B7A2D;
   --radius-xl:30px;--radius-lg:24px;--radius-md:16px;
-  --shadow-soft:0 1px 2px rgba(7,26,19,.05),0 14px 34px -16px rgba(7,26,19,.18);
-  --shadow-lift:0 2px 6px rgba(7,26,19,.07),0 28px 56px -20px rgba(7,26,19,.28);
+  --shadow-soft:0 1px 2px rgba(24,25,24,.05),0 14px 34px -16px rgba(24,25,24,.18);
+  --shadow-lift:0 2px 6px rgba(24,25,24,.07),0 28px 56px -20px rgba(24,25,24,.28);
   --ease:cubic-bezier(.22,1,.36,1);--max:1200px;
-  /* Prechod značky z loga (modrá → tyrkysová → zelená). Je to AKCENT, nie
-     farba akcie: značí nadpisy sekcií, „ball" v mene a žiaru tmavých panelov.
-     Akcie ostávajú zelené ako v appke. Tmavšia verzia je na svetlý podklad,
-     svetlejšia na tmavý. */
-  --grad:linear-gradient(92deg,#1378ED 0%,#0FA9C4 52%,#1FAE55 100%);
-  --grad-on-dark:linear-gradient(92deg,#5CB2FF 0%,#35D6C4 48%,#7CEB6A 100%);
-  --blue-soft:#E8F1FE;
+  /* Bývalý modro-zelený prechod starého loga. Od 29. 11. 2026 plná zelená,
+     aby pravidlá, ktoré ho používajú (čiarka pred nadpisom, žiara panelov),
+     netreba prepisovať po jednom. */
+  --grad:linear-gradient(92deg,#0B7A2D 0%,#0B7A2D 100%);
+  --grad-on-dark:linear-gradient(92deg,#4ADE80 0%,#4ADE80 100%);
+  --blue-soft:#EEF0EE;
 }
 *,*::before,*::after{box-sizing:border-box}
 /* Hlavička stránku prekrýva, takže kotva (#pridat-sa) musí zastaviť pod ňou. */
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:104px}
 body{margin:0;background:var(--paper);color:var(--fg);
-  font-family:"Outfit",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   font-size:17px;line-height:1.65;font-weight:400;-webkit-font-smoothing:antialiased;
   overflow-x:hidden;display:flex;flex-direction:column;min-height:100vh;
   padding-top:80px}
+h1,h2,h3,.brand,.znacka{font-family:"Sora",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
@@ -84,14 +83,14 @@ p{margin:0;text-wrap:pretty}
   transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .2s}
 .btn-dark{background:var(--ink);color:#fff}
 .btn-dark:hover{transform:translateY(-2px);background:var(--ink-3)}
-.btn-green{background:var(--green);color:#fff;box-shadow:0 10px 24px -12px rgba(21,128,61,.9)}
+.btn-green{background:var(--brand);color:#fff;box-shadow:0 10px 24px -12px rgba(14,133,51,.9)}
 .btn-green:hover{transform:translateY(-2px);background:var(--green-dark)}
 .btn-light{background:#fff;color:var(--fg);box-shadow:var(--shadow-soft)}
 .btn-light:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
 .btn-ghost{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.24)}
 .btn-ghost:hover{transform:translateY(-2px);background:rgba(255,255,255,.14)}
-.btn-lime{background:var(--lime);color:#06210F;box-shadow:0 12px 28px -14px rgba(81,224,65,.9)}
-.btn-lime:hover{transform:translateY(-2px);background:#6BEA5C}
+.btn-lime{background:var(--brand);color:#fff;box-shadow:0 12px 28px -14px rgba(14,133,51,.9)}
+.btn-lime:hover{transform:translateY(-2px);background:#0F9439}
 .btn-sm{padding:0 19px;min-height:44px;font-size:.93rem}
 .btn svg{width:19px;height:19px;flex:0 0 19px}
 .btn:active{transform:translateY(0) scale(.98)}
@@ -104,15 +103,14 @@ p{margin:0;text-wrap:pretty}
 .nav{max-width:min(1060px,100%);margin:0 auto;pointer-events:auto;
   display:flex;align-items:center;gap:12px;
   padding:9px 9px 9px 18px;border-radius:999px;
-  background:rgba(7,26,19,.88);
+  background:rgba(24,25,24,.88);
   -webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);
   border:1px solid rgba(255,255,255,.12);
-  box-shadow:0 10px 30px -14px rgba(7,26,19,.7);
+  box-shadow:0 10px 30px -14px rgba(24,25,24,.7);
   color:#fff;--focus:var(--lime)}
 .brand{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:1.06rem;letter-spacing:-.02em}
 .brand .mark{width:30px;height:30px;flex:0 0 30px}
-/* „ball" v prechode značky, ako v logu. */
-.brand b{font-weight:inherit;color:#7BE495}
+.brand b{font-weight:inherit;color:#4ADE80}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
   .brand b{background:var(--grad-on-dark);-webkit-background-clip:text;background-clip:text;
     -webkit-text-fill-color:transparent;color:transparent}
@@ -126,7 +124,7 @@ p{margin:0;text-wrap:pretty}
 .nav-links a.aktivna{background:rgba(255,255,255,.14);color:#fff;font-weight:600}
 .nav-cta{margin-left:auto}
 /* Menu na telefóne. Bez neho sa z podstránky nedalo prejsť z Trénerov na
-   Partie inak než cez pätičku. To isté tlačidlo a tá istá plachta ako na
+   Skupiny inak než cez pätičku. To isté tlačidlo a tá istá plachta ako na
    hlavnej stránke. */
 .nav-burger{width:44px;height:44px;flex:0 0 44px;border-radius:999px;border:1px solid rgba(255,255,255,.2);
   background:rgba(255,255,255,.06);cursor:pointer;position:relative;padding:0}
@@ -177,7 +175,7 @@ footer .brand{font-size:1.2rem;color:#fff}
 .foot-links{display:grid;gap:2px}
 .foot-links a{display:flex;align-items:center;min-height:44px;font-size:.96rem;color:var(--on-dark-muted);transition:color .2s}
 .foot-slogan{margin-top:16px;font-size:1.12rem;font-weight:700;letter-spacing:-.02em;line-height:1.3;color:#fff}
-.foot-slogan b{font-weight:inherit;color:#7BE495}
+.foot-slogan b{font-weight:inherit;color:#4ADE80}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
   .foot-slogan b{background:var(--grad-on-dark);-webkit-background-clip:text;background-clip:text;
     -webkit-text-fill-color:transparent;color:transparent}
@@ -262,22 +260,22 @@ footer .brand{font-size:1.2rem;color:#fff}
 .coach-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
   box-shadow:var(--shadow-soft);overflow:hidden;display:flex;flex-direction:column;
   transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .25s}
-.coach-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:rgba(21,128,61,.35)}
+.coach-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:rgba(14,133,51,.35)}
 .coach-card:focus-within{border-color:var(--green)}
 .coach-photo{position:relative;aspect-ratio:3/2;overflow:hidden;
-  background:linear-gradient(135deg,var(--blue-soft),var(--green-soft));
+  background:linear-gradient(135deg,#EEF0EE,var(--green-soft));
   display:flex;align-items:center;justify-content:center}
 .coach-photo .portret{width:100%;height:100%;object-fit:cover;object-position:center 22%;
   transition:transform .6s var(--ease)}
 .coach-card:hover .portret{transform:scale(1.03)}
-/* Bez fotky: iniciály v kruhu s prechodom značky, nie logo — logo by na
+/* Bez fotky: iniciály na mätovom kruhu ako v appke, nie logo — logo by na
    každej druhej karte vyzeralo ako chýbajúci obrázok. */
 .coach-photo .inic{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;
-  background:var(--grad);color:#fff;font-size:2rem;font-weight:700;letter-spacing:-.02em;
-  border:4px solid rgba(255,255,255,.9);box-shadow:0 12px 28px -10px rgba(19,120,237,.45)}
+  background:var(--green-soft);color:var(--green);font-size:2rem;font-weight:700;letter-spacing:-.02em;
+  border:4px solid rgba(255,255,255,.9);box-shadow:0 12px 28px -10px rgba(14,133,51,.45)}
 .badge-verified{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:6px;
   padding:6px 12px 6px 9px;border-radius:999px;background:var(--green);color:#fff;
-  font-size:.78rem;font-weight:600;box-shadow:0 6px 16px -6px rgba(30,158,82,.6)}
+  font-size:.78rem;font-weight:600;box-shadow:0 6px 16px -6px rgba(14,133,51,.6)}
 .badge-verified svg{width:13px;height:13px;flex:0 0 13px}
 .coach-body{padding:18px 22px 22px;display:flex;flex-direction:column;flex:1}
 .coach-sport{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--green);
@@ -288,7 +286,6 @@ footer .brand{font-size:1.2rem;color:#fff}
 .coach-meta{margin-top:6px;color:var(--muted);font-size:.94rem;line-height:1.5}
 .coach-meta b{color:var(--fg);font-weight:600}
 .coach-meta .hv{color:var(--gold)}
-.coach-zameranie{margin-top:4px;color:var(--muted);font-size:.88rem;line-height:1.5}
 .coach-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;
   margin-top:auto;padding-top:16px}
 .coach-body>.coach-foot{border-top:1px solid var(--line)}
@@ -310,11 +307,11 @@ footer .brand{font-size:1.2rem;color:#fff}
 .city-pill{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 18px;border-radius:999px;
   background:var(--card);border:1px solid var(--line);font-size:.95rem;font-weight:500;
   transition:border-color .25s,color .25s}
-.city-pill:hover{border-color:rgba(30,158,82,.35);color:var(--green-dark)}
+.city-pill:hover{border-color:rgba(14,133,51,.35);color:var(--green-dark)}
 .city-pill span{color:var(--muted);font-weight:400}
 
 /* Krížový odkaz medzi trénermi a skupinami. Nie je to reklama na inú stránku,
-   ale druhá polovica tej istej otázky: kto hľadá partiu, potrebuje aj trénera
+   ale druhá polovica tej istej otázky: kto hľadá skupinu, potrebuje aj trénera
    a naopak. Preto stojí na konci zoznamu, nie nad ním. */
 .krizom{display:flex;align-items:center;gap:14px;margin-bottom:44px;padding:20px 22px;
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
@@ -348,15 +345,15 @@ footer .brand{font-size:1.2rem;color:#fff}
 /* Žiara značky: tyrkysovo-zelená vpravo hore, modrá vľavo dole — ten istý
    materiál ako úvod hlavnej stránky. */
 .cta-dark::after{content:"";position:absolute;width:520px;height:520px;right:-200px;top:-230px;
-  border-radius:50%;background:radial-gradient(circle,rgba(53,214,196,.22),rgba(81,224,65,.1) 40%,transparent 66%);pointer-events:none}
+  border-radius:50%;background:radial-gradient(circle,rgba(74,222,128,.22),rgba(74,222,128,.1) 40%,transparent 66%);pointer-events:none}
 .cta-dark::before{content:"";position:absolute;width:420px;height:420px;left:-180px;bottom:-260px;
-  border-radius:50%;background:radial-gradient(circle,rgba(19,120,237,.28),transparent 66%);pointer-events:none}
+  border-radius:50%;background:radial-gradient(circle,rgba(14,133,51,.28),transparent 66%);pointer-events:none}
 .cta-dark-text{max-width:34rem;position:relative}
 .cta-dark-text h2{color:#fff;font-size:1.7rem}
 .cta-dark-text .lead{color:rgba(255,255,255,.72);margin-top:12px}
 .cta-dark-actions{display:grid;gap:10px;flex:0 0 auto;position:relative}
 /* Druhá, tichšia veta pod výzvou — pre toho, kto na stránku prišiel s inou
-   otázkou (tréner na zozname trénerov, peniaze na zozname partií). */
+   otázkou (tréner na zozname trénerov, peniaze na zozname skupín). */
 .cta-dark-note{color:rgba(255,255,255,.72);font-size:.92rem;margin-top:14px;position:relative}
 
 @media (min-width:900px){
@@ -428,14 +425,14 @@ footer .brand{font-size:1.2rem;color:#fff}
 .hero-t .lead{margin-top:16px}
 .hero-t .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .btn-light{background:#fff;color:var(--fg);border:1.5px solid var(--line)}
-.btn-light:hover{border-color:rgba(30,158,82,.35)}
+.btn-light:hover{border-color:rgba(14,133,51,.35)}
 .telefon{background:var(--ink);border-radius:36px;padding:12px;box-shadow:var(--shadow-lift);width:100%;max-width:300px;justify-self:center}
 .telefon .scr{background:var(--paper);border-radius:26px;padding:16px 14px;display:grid;gap:9px}
 .telefon .r{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.86rem;line-height:1.35}
 .telefon .r b{display:block;font-weight:600}
 .telefon .r span{color:var(--muted)}
 .telefon .r.z{background:var(--green);border-color:var(--green);color:#fff}
-.telefon .r.z span{color:#E9F5ED}
+.telefon .r.z span{color:#E3F5E8}
 .vyhody{display:grid;gap:14px}
 .vyhoda{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:22px;box-shadow:var(--shadow-soft)}
 .vyhoda .ik{width:44px;height:44px;border-radius:14px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;margin-bottom:14px}
@@ -463,8 +460,8 @@ footer .brand{font-size:1.2rem;color:#fff}
   .platby{grid-template-columns:1fr 1.5fr;align-items:center;padding:44px 48px;margin-bottom:64px}
 }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Pre trénerov","url":"https://matchballapp.com/pre-trenerov/","description":"Trénuješ? Matchball ti nájde nových klientov zadarmo: profil v appke aj na webe, rezervácie bez písania, platby QR, v hotovosti alebo kartou. Žiadny mesačný poplatok ani provízia."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Koľko ma to stojí?","acceptedAnswer":{"@type":"Answer","text":"Nič. Matchball si od teba neberie mesačný poplatok ani províziu. Hráči ti väčšinou platia priamo, QR prevodom alebo v hotovosti. Ak chce hráč platiť kartou, Apple Pay alebo Google Pay, zaplatí poplatok za službu on a ty dostaneš celú svoju cenu."}},{"@type":"Question","name":"Kedy mi prídu peniaze za platbu kartou?","acceptedAnswer":{"@type":"Answer","text":"Platba kartou ti príde na účet do týždňa po odohratom tréningu. Výplaty si zapneš v appke cez Stripe. QR prevod a hotovosť idú rovno tebe."}},{"@type":"Question","name":"Musím mať licenciu?","acceptedAnswer":{"@type":"Answer","text":"Nie. Trénovať môžeš aj bez nej. S licenciou alebo certifikátom dostaneš značku Overený tréner."}},{"@type":"Question","name":"Môžem trénovať skupiny?","acceptedAnswer":{"@type":"Answer","text":"Áno. Nastavíš cenu pre 1, 2, 3 aj viac ľudí a každý zaplatí svoj podiel."}},{"@type":"Question","name":"Musím mať nastavené výplaty?","acceptedAnswer":{"@type":"Answer","text":"Nie. Bez nich prijímaš QR prevod a hotovosť. S výplatami ti hráči môžu zaplatiť kartou priamo v appke a kúpiť si balíček tréningov."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Pre trénerov","url":"https://matchballapp.com/pre-trenerov/","description":"Trénuješ? Matchball ti nájde nových klientov zadarmo: profil v appke aj na webe, rezervácie bez písania, platba priamo tebe QR prevodom alebo v hotovosti. Žiadny mesačný poplatok ani provízia."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Koľko ma to stojí?","acceptedAnswer":{"@type":"Answer","text":"Nič. Matchball si od teba neberie mesačný poplatok ani províziu. Koľko si vypýtaš, toľko dostaneš."}},{"@type":"Question","name":"Ako mi hráči zaplatia?","acceptedAnswer":{"@type":"Answer","text":"Priamo tebe. Keď máš v profile číslo účtu, hráč dostane v appke QR kód na prevod. V hotovosti ti môže zaplatiť vždy."}},{"@type":"Question","name":"Musím riešiť kurt?","acceptedAnswer":{"@type":"Answer","text":"Nie cez appku. Cena na tvojom profile je za tréning, kurt alebo halu si s hráčom dohodnete."}},{"@type":"Question","name":"Musím mať licenciu?","acceptedAnswer":{"@type":"Answer","text":"Nie. Trénovať môžeš aj bez nej. S licenciou alebo certifikátom dostaneš značku Overený tréner."}},{"@type":"Question","name":"Môžem trénovať skupiny?","acceptedAnswer":{"@type":"Answer","text":"Áno. Nastavíš cenu pre 1, 2, 3 aj viac ľudí a každý zaplatí svoj podiel."}}]}</script>
 <script src="/m.js" defer></script>
 </head>
 <body>
@@ -472,13 +469,13 @@ footer .brand{font-size:1.2rem;color:#fff}
 <div class="nav-shell">
   <nav class="nav" aria-label="Hlavná navigácia">
     <a class="brand" href="/">
-      <img class="mark" src="/logo-m.webp" alt="" width="192" height="192">
-      <span>Match<b>ball</b></span>
+      <img class="mark" src="/logo.webp?v=2611" alt="" width="192" height="192">
+      <span>Matchball</span>
     </a>
     <div class="nav-links">
       <a href="/mesta/">Mestá</a>
       <a href="/treneri/">Tréneri</a>
-      <a href="/skupiny/">Partie</a>
+      <a href="/skupiny/">Skupiny</a>
       <a href="/pre-trenerov/" class="aktivna" aria-current="page">Pre trénerov</a>
     </div>
     <a class="btn btn-lime btn-sm nav-cta" href="/stiahnut/">Stiahnuť</a>
@@ -488,7 +485,7 @@ footer .brand{font-size:1.2rem;color:#fff}
 <div class="mobile-menu" id="mobileMenu">
   <a href="/mesta/">Mestá</a>
   <a href="/treneri/">Tréneri</a>
-  <a href="/skupiny/">Partie</a>
+  <a href="/skupiny/">Skupiny</a>
   <a href="/pre-trenerov/" aria-current="page">Pre trénerov</a>
   <a class="btn btn-lime" href="/stiahnut/">Stiahnuť appku</a>
 </div>
@@ -517,7 +514,7 @@ footer .brand{font-size:1.2rem;color:#fff}
     <div>
       <p class="eyebrow">Pre trénerov</p>
       <h1>Noví klienti bez provízie</h1>
-      <p class="lead">Hráči ťa nájdu v appke aj na Google a rezervujú si termín bez písania. Platia ti priamo, alebo kartou v appke. Tréneri na Matchballe sú už v 3 mestách.</p>
+      <p class="lead">Hráči ťa nájdu v appke aj na Google a rezervujú si termín bez písania. Platia ti priamo, QR prevodom alebo v hotovosti. Tréneri na Matchballe sú už v 3 mestách.</p>
       <div class="row">
         <a class="btn btn-green" href="#pridat-sa">Začni zadarmo</a>
         <a class="btn btn-light" href="/treneri/">Pozri trénerov</a>
@@ -526,7 +523,7 @@ footer .brand{font-size:1.2rem;color:#fff}
     <div class="telefon" aria-hidden="true"><div class="scr">
       <div class="r z"><b>Nová rezervácia</b><span>Tenis · sobota 9:00</span></div>
       <div class="r"><b>Platba</b><span>QR prevod · priamo tebe</span></div>
-      <div class="r"><b>Balíček 10 tréningov</b><span>so zľavou, ktorú určíš ty</span></div>
+      <div class="r"><b>Nová správa</b><span>Hráč sa pýta na voľný termín</span></div>
       <div class="r"><b>Hodnotenie po tréningu</b><span>Hráči ťa odporučia ďalším</span></div>
     </div></div>
   </section>
@@ -536,7 +533,7 @@ footer .brand{font-size:1.2rem;color:#fff}
     <div class="vyhody">
       <div class="vyhoda"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-5.9 7-11.4a7 7 0 1 0-14 0c0 5.5 7 11.4 7 11.4z"></path><circle cx="12" cy="10" r="2.6"></circle></svg></div><h3>Nájdu ťa</h3><p>Profil v appke a vlastná stránka na webe s cenníkom. Odkaz si dáš do bia na Instagrame.</p></div>
       <div class="vyhoda"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"></rect><path d="M8 2.8v4M16 2.8v4M3.5 10h17"></path></svg></div><h3>Rezervácie bez písania</h3><p>Hráč vidí tvoje voľné časy a rezervuje sám. Pripomienky a zrušenia rieši appka.</p></div>
-      <div class="vyhoda"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.8a8.3 8.3 0 0 1-11.9 7.5L4 21l1.8-4.9A8.3 8.3 0 1 1 21 11.8z"></path></svg></div><h3>Stáli hráči</h3><p>V Mojich hráčoch vidíš, kto s tebou trénuje. Píšete si v appke a pozveš ich na ďalší termín.</p></div>
+      <div class="vyhoda"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.8a8.3 8.3 0 0 1-11.9 7.5L4 21l1.8-4.9A8.3 8.3 0 1 1 21 11.8z"></path></svg></div><h3>Stáli hráči</h3><p>V appke vidíš, kto s tebou trénuje. Píšete si a pozveš ich na ďalší termín.</p></div>
     </div>
   </section>
 
@@ -558,9 +555,8 @@ footer .brand{font-size:1.2rem;color:#fff}
     <div>
       <h2>Ako ti hráči zaplatia</h2>
       <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.5 4.5 10.5-10.5"></path></svg><span><b>QR prevodom alebo v hotovosti.</b> Peniaze idú rovno tebe, bez poplatku. Takto platí väčšina hráčov.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.5 4.5 10.5-10.5"></path></svg><span><b>Kartou, Apple Pay alebo Google Pay v appke</b>, ak hráč chce. Poplatok za službu (5 % + 0,30 €) platí hráč, ty dostaneš celú svoju cenu.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.5 4.5 10.5-10.5"></path></svg><span><b>Balíčky tréningov</b> si hráč kúpi vopred. Zľavu na balíček určíš ty.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.5 4.5 10.5-10.5"></path></svg><span><b>QR prevodom alebo v hotovosti.</b> Peniaze idú rovno tebe, bez poplatku.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.5 4.5 10.5-10.5"></path></svg><span><b>Celá suma je tvoja.</b> Z ceny tréningu si Matchball nič neberie.</span></li>
       </ul>
     </div>
   </section>
@@ -568,11 +564,11 @@ footer .brand{font-size:1.2rem;color:#fff}
   <section class="blok">
     <div class="blok-head"><h2>Časté otázky</h2></div>
     <div class="faq">
-      <details open><summary>Koľko ma to stojí?</summary><p>Nič. Matchball si od teba neberie mesačný poplatok ani províziu. Hráči ti väčšinou platia priamo, QR prevodom alebo v hotovosti. Ak chce hráč platiť kartou, Apple Pay alebo Google Pay, zaplatí poplatok za službu on a ty dostaneš celú svoju cenu.</p></details>
-      <details><summary>Kedy mi prídu peniaze za platbu kartou?</summary><p>Platba kartou ti príde na účet do týždňa po odohratom tréningu. Výplaty si zapneš v appke cez Stripe. QR prevod a hotovosť idú rovno tebe.</p></details>
+      <details open><summary>Koľko ma to stojí?</summary><p>Nič. Matchball si od teba neberie mesačný poplatok ani províziu. Koľko si vypýtaš, toľko dostaneš.</p></details>
+      <details><summary>Ako mi hráči zaplatia?</summary><p>Priamo tebe. Keď máš v profile číslo účtu, hráč dostane v appke QR kód na prevod. V hotovosti ti môže zaplatiť vždy.</p></details>
+      <details><summary>Musím riešiť kurt?</summary><p>Nie cez appku. Cena na tvojom profile je za tréning, kurt alebo halu si s hráčom dohodnete.</p></details>
       <details><summary>Musím mať licenciu?</summary><p>Nie. Trénovať môžeš aj bez nej. S licenciou alebo certifikátom dostaneš značku Overený tréner.</p></details>
       <details><summary>Môžem trénovať skupiny?</summary><p>Áno. Nastavíš cenu pre 1, 2, 3 aj viac ľudí a každý zaplatí svoj podiel.</p></details>
-      <details><summary>Musím mať nastavené výplaty?</summary><p>Nie. Bez nich prijímaš QR prevod a hotovosť. S výplatami ti hráči môžu zaplatiť kartou priamo v appke a kúpiť si balíček tréningov.</p></details>
     </div>
   </section>
 
@@ -593,11 +589,11 @@ footer .brand{font-size:1.2rem;color:#fff}
     <div class="foot-grid">
       <div>
         <a class="brand" href="/" style="font-size:1.2rem">
-          <img class="mark" src="/logo-m.webp" alt="" width="192" height="192" loading="lazy" decoding="async">
-          <span>Match<b>ball</b></span>
+          <img class="mark" src="/logo.webp?v=2611" alt="" width="192" height="192" loading="lazy" decoding="async">
+          <span>Matchball</span>
         </a>
         <p class="foot-slogan">Šport nás spája. <b>My spájame vás.</b></p>
-        <p class="foot-about">Nájdi spoluhráča, partiu alebo trénera na svoj šport v tvojom meste. Viac ako 40 športov a služieb, zadarmo pre hráčov aj trénerov.</p>
+        <p class="foot-about">Nájdi spoluhráča, skupinu alebo trénera na svoj šport v tvojom meste. Viac ako 40 športov a služieb, zadarmo pre hráčov aj trénerov.</p>
       </div>
       <div>
         <h4 class="foot-h">Stránka</h4>
@@ -605,7 +601,7 @@ footer .brand{font-size:1.2rem;color:#fff}
           <a href="/video/">Video</a>
           <a href="/#hracom">Pre hráčov</a>
           <a href="/#spoluhraci">Spoluhráči</a>
-          <a href="/#partie">Partie</a>
+          <a href="/#partie">Skupiny</a>
           <a href="/pre-trenerov/">Pre trénerov</a>
           <a href="/#sluzby">Zdravie a služby</a>
           <a href="/#ceny">Platby</a>
@@ -616,7 +612,7 @@ footer .brand{font-size:1.2rem;color:#fff}
         <div class="foot-links">
           <a href="/mesta/">Šport podľa miest</a>
           <a href="/treneri/">Tréneri podľa miest</a>
-          <a href="/skupiny/">Partie podľa miest</a>
+          <a href="/skupiny/">Skupiny podľa miest</a>
           <a href="/stiahnut/">Stiahnuť appku</a>
           <a href="/legal/privacy.html">Ochrana osobných údajov</a>
           <a href="/legal/terms.html">Podmienky používania</a>

@@ -3,43 +3,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stiahni si Matchball</title>
-<meta name="description" content="Matchball pre iPhone a Android. Nájdi spoluhráča, partiu alebo trénera na svoj šport a dohodni termín za minútu. Appka aj účet sú zadarmo.">
+<meta name="description" content="Matchball pre iPhone a Android. Nájdi spoluhráča, skupinu alebo trénera na svoj šport a dohodni termín za minútu. Appka aj účet sú zadarmo.">
 <link rel="canonical" href="https://matchballapp.com/stiahnut/">
 <meta property="og:title" content="Stiahni si Matchball">
-<meta property="og:description" content="Matchball pre iPhone a Android. Nájdi spoluhráča, partiu alebo trénera na svoj šport a dohodni termín za minútu.">
-<meta property="og:image" content="https://matchballapp.com/og-m.jpg">
+<meta property="og:description" content="Matchball pre iPhone a Android. Nájdi spoluhráča, skupinu alebo trénera na svoj šport a dohodni termín za minútu.">
+<meta property="og:image" content="https://matchballapp.com/og.jpg?v=2611">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Matchball — hráči, tréneri a partie">
+<meta property="og:image:alt" content="Matchball — hráči, tréneri a skupiny">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sk_SK">
 <meta property="og:url" content="https://matchballapp.com/stiahnut/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon-m.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="32x32" href="/icon-m-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/icon-m-180.png">
-<meta name="theme-color" content="#071A13">
+<link rel="icon" href="/favicon.ico?v=2611" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=2611">
+<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png?v=2611">
+<meta name="theme-color" content="#181918">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Tá istá paleta a písmo ako matchballapp.com a pozvánková stránka `/i/`:
-   zelená z loga, tmavozelená namiesto čiernej, guľaté tlačidlá. Stránka je
+   sýta zelená appky (#0E8533), tmavá #181918, guľaté tlačidlá. Stránka je
    svetlá aj v tmavom režime — web má jednu identitu a nekreslí sa dvakrát
    pre `prefers-color-scheme`. */
-:root{
-  --ink:#071A13;--paper:#F5F8F5;--card:#FFFFFF;
-  --green:#15803D;--green-dark:#0F6A36;--green-soft:#E9F5ED;
-  --lime:#51E041;--fg:#0F1F17;--muted:#47594F;--line:#DFE8E2;
-  --on-dark-muted:#A6BEB0;
+:root{--brand:#0E8533;
+  --ink:#181918;--paper:#F4F5F4;--card:#FFFFFF;
+  --green:#0B7A2D;--green-dark:#0A6B27;--green-soft:#E3F5E8;
+  --lime:#4ADE80;--fg:#181818;--muted:#4A4D4A;--line:#DFE2DF;
+  --on-dark-muted:#A9ADA9;
   --ease:cubic-bezier(.22,1,.36,1);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--fg);
-  font-family:"Outfit",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
   display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,.brand,.znacka{font-family:"Sora",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 img{display:block;max-width:100%}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
@@ -57,15 +58,15 @@ p{margin:0 0 1rem;color:var(--muted)}
 p.lead{color:var(--fg)}
 
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
-  padding:16px 24px;border-radius:999px;border:0;background:var(--green);color:#fff;
+  padding:16px 24px;border-radius:999px;border:0;background:var(--brand);color:#fff;
   font-size:1.05rem;font-weight:600;line-height:1.2;white-space:nowrap;text-decoration:none;
   cursor:pointer;margin-bottom:.7rem;font-family:inherit;
-  box-shadow:0 10px 24px -12px rgba(21,128,61,.9);
+  box-shadow:0 10px 24px -12px rgba(14,133,51,.9);
   transition:transform .3s var(--ease),background .2s}
 .btn:hover{transform:translateY(-2px);background:var(--green-dark)}
 .btn.ghost{background:var(--card);color:var(--fg);border:1px solid var(--line);
-  box-shadow:0 1px 2px rgba(7,26,19,.05)}
-.btn.ghost:hover{background:#fff;border-color:rgba(30,158,82,.4)}
+  box-shadow:0 1px 2px rgba(24,25,24,.05)}
+.btn.ghost:hover{background:#fff;border-color:rgba(14,133,51,.4)}
 .btn svg{width:19px;height:19px;flex:0 0 19px}
 
 /* QR na TÚ ISTÚ stránku — dáva ju z počítača do ruky telefónu, ktorý si
@@ -73,9 +74,9 @@ p.lead{color:var(--fg)}
    z cudzej služby. */
 .qr{margin:1.8rem auto 0;max-width:19rem;background:var(--card);border:1px solid var(--line);
   border-radius:24px;padding:18px 20px 14px;
-  box-shadow:0 1px 2px rgba(7,26,19,.05),0 14px 34px -16px rgba(7,26,19,.18)}
+  box-shadow:0 1px 2px rgba(24,25,24,.05),0 14px 34px -16px rgba(24,25,24,.18)}
 .qr .box{width:168px;height:168px;margin:0 auto;background:#fff;border-radius:12px;padding:6px}
-.qr .box svg{width:100%;height:100%;fill:#071A13}
+.qr .box svg{width:100%;height:100%;fill:#181918}
 .qr .cap{margin:11px 0 0;font-size:.9rem;line-height:1.4;color:var(--muted)}
 
 footer{margin-top:auto;background:var(--ink);color:var(--on-dark-muted);
@@ -95,20 +96,11 @@ html.ios #other,html.android #other{display:none}
 
 /* ── Spoločná koža malých stránok (revízia 9. 10. 2026) ──────
    `/stiahnut/`, `/video/`, `/i/` a `/g/` sú jedna obrazovka s jednou akciou
-   a vyzerajú rovnako: značka s „ball" v prechode z loga, jemné modro-zelené
-   vlny v rohoch (ako na plagáte appky) a tie isté tlačidlá. Tento blok je
-   vo všetkých štyroch súboroch ROVNAKÝ — pri zmene ho prepíš všade. */
-:root{--grad:linear-gradient(92deg,#1378ED 0%,#0FA9C4 52%,#1FAE55 100%)}
-body{background:
-  radial-gradient(46rem 26rem at 108% -8%,rgba(19,120,237,.11),transparent 62%),
-  radial-gradient(40rem 24rem at -10% 108%,rgba(31,174,85,.13),transparent 62%),
-  var(--paper)}
+   a vyzerajú rovnako: logo M v zelenom kruhu a meno jedným slovom, čisté
+   svetlé pozadie ako v appke (od 29. 11. 2026, identita z 25. 11.) a tie
+   isté tlačidlá. Tento blok je vo všetkých štyroch súboroch ROVNAKÝ (okrem
+   `.darcky` na pozvánke) — pri zmene ho prepíš všade. */
 .znacka{min-height:44px;padding-top:26px;font-size:1.12rem}
-.znacka b{font-weight:inherit;color:var(--green)}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){
-  .znacka b{background:var(--grad);-webkit-background-clip:text;background-clip:text;
-    -webkit-text-fill-color:transparent;color:transparent}
-}
 h1{text-wrap:balance}
 p{text-wrap:pretty}
 .btn{min-height:54px;padding-top:0;padding-bottom:0}
@@ -130,9 +122,9 @@ footer a{display:inline-block;padding:11px 4px}
   var APP_STORE = 'https://apps.apple.com/sk/app/matchball/id6804171137';
   var PLAY = 'https://play.google.com/store/apps/details?id=sk.matchball.app';
 
-  // `?ref=` je kód pozvánky (services/referral.ts), `?kod=` kód partie
+  // `?ref=` je kód pozvánky (services/referral.ts), `?kod=` kód skupiny
   // (services/groupLink.ts). Do odkazu na Play ide pod SVOJÍM menom: appka
-  // číta z install referreru len `ref=`, takže kód partie prepísaný na `ref=`
+  // číta z install referreru len `ref=`, takže kód skupiny prepísaný na `ref=`
   // by pripísal odmenu za pozvánku, ktorá sa nestala. Bez kódu sa `&referrer=`
   // nepridáva vôbec — prázdny parameter by v Play Console len šumel.
   var kod = '';
@@ -155,7 +147,7 @@ footer a{display:inline-block;padding:11px 4px}
   // constraint a vymyslený štítok z preposlaného odkazu by v štatistike urobil
   // kategóriu, ktorú appka nikam nedá.
   //
-  // Iba ku KÓDU POZVÁNKY. Ku kódu partie (`kod=`) nie — tam žiadny zdroj
+  // Iba ku KÓDU POZVÁNKY. Ku kódu skupiny (`kod=`) nie — tam žiadny zdroj
   // nevzniká a v Play Console by len šumel.
   var zdroj = '';
   try {
@@ -232,12 +224,12 @@ footer a{display:inline-block;padding:11px 4px}
 })();
 </script>
 <a class="znacka" href="/">
-  <img src="/logo-m.webp" alt="" width="192" height="192">
-  <span>Match<b>ball</b></span>
+  <img src="/logo.webp?v=2611" alt="" width="192" height="192">
+  <span>Matchball</span>
 </a>
 <main>
   <h1>Stiahni si Matchball</h1>
-  <p class="lead">Nájdi spoluhráča, partiu alebo trénera na svoj šport a dohodni termín za minútu. Appka aj účet sú zadarmo.</p>
+  <p class="lead">Nájdi spoluhráča, skupinu alebo trénera na svoj šport a dohodni termín za minútu. Appka aj účet sú zadarmo.</p>
 
   <!-- iPhone a iPad -->
   <div id="ios">
@@ -278,7 +270,7 @@ footer a{display:inline-block;padding:11px 4px}
   </div>
 </main>
 <footer>
-  <strong>Matchball</strong> — hráči, tréneri a partie<br>
+  <strong>Matchball</strong> — hráči, tréneri a skupiny<br>
   <a href="/">o službe</a> · <a href="/legal/privacy.html">ochrana údajov</a>
 </footer>
 </html>
