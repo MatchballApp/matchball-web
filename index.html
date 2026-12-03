@@ -93,7 +93,7 @@ p{margin:0}
 .mobile-menu{display:none;position:fixed;top:76px;left:var(--pad);right:var(--pad);z-index:49;flex-direction:column;gap:4px;padding:12px;border-radius:var(--r-card);background:var(--surface);border:1px solid var(--line)}
 .mobile-menu.open{display:flex}
 .mobile-menu a{padding:14px 16px;border-radius:14px;text-decoration:none;font-weight:600}
-.mobile-menu a:hover{background:var(--surface-alt)}
+.mobile-menu a:not(.btn):hover{background:var(--surface-alt)}
 .mobile-menu .btn{justify-content:center;margin-top:6px}
 @media (max-width:860px){.nav-links{display:none}.nav-burger{display:block}.nav-cta{margin-left:auto}}
 
