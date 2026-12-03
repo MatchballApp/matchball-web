@@ -22,7 +22,7 @@
 <meta property="og:url" content="https://matchballapp.com/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://matchballapp.com/">
-<link rel="preload" as="image" href="img/v2-domov.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/video/poster-9x14.jpg?v=3" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -235,7 +235,48 @@ footer :focus-visible{outline-color:#4ADE80}
   .stores{flex-direction:column}
   .feature-media.two .phone:last-child{margin-top:40px}
 }
-</style>
+
+/* Video v úvode (pôvodné zapojenie z webu 1.x) */
+.hero-video{position:relative;display:flex;justify-content:center;align-items:center}
+.hero-clip{
+  position:relative;width:min(372px,76vw);border-radius:32px;overflow:hidden;background:#0B1511;
+  box-shadow:0 2px 6px rgba(0,0,0,.4),0 34px 70px -26px rgba(0,0,0,.8),0 0 110px -20px rgba(74,222,128,.34);
+}
+.hero-clip::after{content:"";position:absolute;inset:0;border-radius:32px;border:1px solid rgba(255,255,255,.16);pointer-events:none}
+.hero-clip video{display:block;width:100%;height:auto;aspect-ratio:9/14;object-fit:cover;background:#0B1511}
+.hero-clip.js video{cursor:pointer}
+/* Dve tlačidlá na videu: zvuk (hlavné, kým je stlmené, s textom) vľavo
+   dole, pauza (menšie) vpravo dole. Sklo nad videom, nie plná farba —
+   hlavná akcia úvodu ostáva tlačidlo do obchodu. */
+.hero-clip-btn{
+  position:absolute;bottom:12px;z-index:1;height:44px;min-width:44px;border:0;padding:0;border-radius:999px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#fff;background:rgba(24,25,24,.58);
+  font:inherit;font-size:.92rem;font-weight:600;line-height:1;white-space:nowrap;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  transition:background .25s var(--ease),opacity .25s var(--ease);
+}
+.hero-clip-btn[hidden]{display:none}
+.hero-clip-btn:hover,.hero-clip-btn:focus-visible{background:rgba(24,25,24,.8)}
+.hero-clip-btn:focus-visible{border-radius:999px}
+.hero-clip-sound{left:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.hero-clip-sound.with-text{padding:0 16px 0 13px}
+.hero-clip-sound:not(.with-text) .t{display:none}
+.hero-clip-sound .i-on{display:none}
+.hero-clip-sound[aria-pressed="true"] .i-on{display:block}
+.hero-clip-sound[aria-pressed="true"] .i-off{display:none}
+.hero-clip-sound[aria-pressed="true"]{background:var(--brand);color:#fff;box-shadow:none}
+.hero-clip-toggle{right:12px;bottom:16px;height:36px;min-width:36px;opacity:.8}
+/* Viditeľný kruh má 36 px, plocha na ťuknutie 44 px. */
+.hero-clip-toggle::before{content:"";position:absolute;inset:-4px}
+.hero-clip-toggle:hover,.hero-clip-toggle:focus-visible{opacity:1}
+.hero-clip-toggle .i-play{display:none;margin-left:2px}
+.hero-clip-toggle.paused .i-play{display:block}
+.hero-clip-toggle.paused .i-pause{display:none}
+.hero-video{margin-top:4px}
+/* Na telefóne video nesmie úvod natiahnuť: šírku stráži aj výška okna. */
+  @media (max-width:960px){.hero-clip{width:min(320px,76vw,calc(62vh * 9 / 14))}}
+.hero-video{align-self:center;padding-bottom:clamp(36px,6vw,80px)}
+@media (max-width:960px){.hero-video{padding-bottom:40px}}</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -313,9 +354,22 @@ footer :focus-visible{outline-color:#4ADE80}
           <a class="btn btn-store-2" href="https://play.google.com/store/apps/details?id=sk.matchball.app"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.7 2.9l-.1-.1zm12.1 6.2L4.9 2.3l8.9 8.9 1.9-1.9zM17.9 9.7l-2.2-1.3-2.1 2.1 2.1 2.1 2.2-1.3c.7-.4.7-1.2 0-1.6zM4.9 21.7l10.8-6.2-1.9-1.9-8.9 8.1z"/></svg><span>Google Play</span></a>
         </div>
     </div>
-    <div class="hero-phone">
-      <div class="phone"><img src="img/v2-domov.webp" alt="Domov v appke Matchball: najbližší tréning, ľudia v okolí a tento týždeň" width="560" height="1217" fetchpriority="high"></div>
-    </div>
+<div class="hero-video">
+        <div class="hero-clip" id="heroClipBox">
+          <video id="heroClip" src="/video/matchball-hero-9x14.mp4?v=3" poster="/video/poster-9x14.jpg?v=3" width="720" height="1120"
+            muted playsinline loop preload="metadata" disablepictureinpicture
+            aria-label="Video: Matchball za 38 sekúnd"></video>
+          <button class="hero-clip-btn hero-clip-sound with-text" id="heroClipSound" type="button" aria-label="Zapnúť zvuk" aria-pressed="false" hidden>
+            <svg class="i-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>
+            <svg class="i-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+            <span class="t">Zapnúť zvuk</span>
+          </button>
+          <button class="hero-clip-btn hero-clip-toggle paused" id="heroClipToggle" type="button" aria-label="Prehrať video" hidden>
+            <svg class="i-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg>
+            <svg class="i-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.9l12.3-7.4a1 1 0 0 0 0-1.8L8.5 3.7A1 1 0 0 0 7 4.6z"/></svg>
+          </button>
+        </div>
+      </div>
   </div>
 </header>
 
@@ -511,6 +565,137 @@ footer :focus-visible{outline-color:#4ADE80}
 
 <script>
 (function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hc = document.getElementById('heroClip');
+  var hcBtn = document.getElementById('heroClipToggle');
+  var hcZvuk = document.getElementById('heroClipSound');
+  if (hc && hcBtn && hcZvuk) {
+    var hcPoslat = function (u, v) { if (window.mb) window.mb(u, v); };
+    var hcPamat = function (zapnuty) {
+      try {
+        if (zapnuty) window.sessionStorage.setItem('mbZvuk', '1');
+        else window.sessionStorage.removeItem('mbZvuk');
+      } catch (e) { /* súkromný režim, zakázané úložisko */ }
+    };
+    var hcChceZvuk = false;   // človek si zvuk zapol (teraz alebo skôr v tejto návšteve)
+    try { hcChceZvuk = window.sessionStorage.getItem('mbZvuk') === '1'; } catch (e) { /* to isté */ }
+    var hcRucne = false;      // posledné spustenie prišlo od človeka
+    var hcStop = reduce;      // človek (alebo jeho nastavenie) nechce, aby bežalo
+    var hcVidno = false;
+    var hcHral = false;
+    var hcDohral = false;
+    var hcZvukPoslany = false;
+    var hcCas = 0;
+    var hcStav = function () {
+      var stoji = hc.paused;
+      hcBtn.classList.toggle('paused', stoji);
+      hcBtn.setAttribute('aria-label', stoji ? 'Prehrať video' : 'Pozastaviť video');
+      var hra = !hc.muted;
+      hcZvuk.setAttribute('aria-pressed', hra ? 'true' : 'false');
+      hcZvuk.setAttribute('aria-label', hra ? 'Vypnúť zvuk' : 'Zapnúť zvuk');
+      // Stlmené = tlačidlo s textom, nech je jasné, čo spraví.
+      hcZvuk.classList.toggle('with-text', !hra);
+    };
+    var hcPusti = function () {
+      // Rozhodnutie o zvuku sa uplatní pri každom rozbehnutí, nie len raz.
+      if (hcChceZvuk && hcSmieZvuk) hc.muted = false;
+      try {
+        var p = hc.play();
+        // Odmietnuté spustenie (zvuk bez ťuknutia, šetrič dát, nastavenie
+        // prehliadača): skús ešte raz stlmené, inak ostane obrázok a
+        // tlačidlá. `hcChceZvuk` ostáva — zvuk vráti najbližšie ťuknutie.
+        if (p && p.catch) p.catch(function () {
+          if (!hc.muted) { hcSmieZvuk = false; hc.muted = true; hcPusti(); return; }
+          hcStav();
+        });
+      } catch (e) { hcStav(); }
+    };
+    // Kým návštevník na TEJTO stránke nič nespravil, so zvukom sa začať nedá.
+    var hcSmieZvuk = false;
+    var hcZapniZvuk = function (odZaciatku) {
+      hcChceZvuk = true;
+      hcSmieZvuk = true;
+      hcPamat(true);
+      hc.muted = false;
+      if (odZaciatku) {
+        hcCas = 0;
+        try { hc.currentTime = 0; } catch (e) { /* ešte bez metadát */ }
+      }
+      if (!hcZvukPoslany) { hcZvukPoslany = true; hcPoslat('video_sound_on', { miesto: 'hero' }); }
+    };
+    var hcPrepniZvuk = function () {
+      if (hc.muted) {
+        hcZapniZvuk(true);
+        hcStop = false;
+        if (!hcHral) hcRucne = true;
+        hcPusti();
+      } else {
+        hcChceZvuk = false;
+        hcPamat(false);
+        hc.muted = true;
+      }
+      hcStav();
+    };
+    document.getElementById('heroClipBox').classList.add('js');
+    hc.muted = true;
+    hcBtn.hidden = false;
+    hcZvuk.hidden = false;
+    hcStav();
+    hcZvuk.addEventListener('click', hcPrepniZvuk);
+    hc.addEventListener('click', hcPrepniZvuk);
+    hcBtn.addEventListener('click', function () {
+      if (hc.paused) { hcStop = false; if (!hcHral) hcRucne = true; hcPusti(); }
+      else { hcStop = true; hc.pause(); }
+    });
+    // Návrat zvuku pri prvej interakcii kdekoľvek na stránke. Ťuknutie na
+    // video a na jeho tlačidlo zvuku sa vynecháva — tie si zvuk prepínajú
+    // samy a dvojité prepnutie by ho hneď zasa vyplo.
+    var hcObnovZvuk = function (e) {
+      if (!hcChceZvuk || !hc.muted) { hcSmieZvuk = true; return; }
+      var t = e && e.target;
+      if (t && t.closest && (t === hc || t.closest('#heroClipSound'))) return;
+      hcZapniZvuk(false);
+      hcStav();
+    };
+    document.addEventListener('click', hcObnovZvuk, true);
+    document.addEventListener('keydown', hcObnovZvuk, true);
+    hc.addEventListener('play', hcStav);
+    hc.addEventListener('pause', hcStav);
+    hc.addEventListener('volumechange', hcStav);
+    hc.addEventListener('playing', function () {
+      hcStav();
+      if (hcHral) return;
+      hcHral = true;
+      hcPoslat('video_play', { miesto: 'hero', auto: !hcRucne });
+    });
+    var hcKoniec = function () {
+      if (hcDohral) return;
+      hcDohral = true;
+      hcPoslat('video_complete', { miesto: 'hero' });
+    };
+    hc.addEventListener('timeupdate', function () {
+      var t = hc.currentTime;
+      var d = hc.duration;
+      if (d && hcCas > d - 1.5 && t < 1.5) hcKoniec();
+      hcCas = t;
+    });
+    hc.addEventListener('ended', hcKoniec);
+
+    var hcSleduj = function () {
+      if (!('IntersectionObserver' in window)) { if (!hcStop) hcPusti(); return; }
+      new IntersectionObserver(function (zaznamy) {
+        hcVidno = zaznamy[zaznamy.length - 1].isIntersecting;
+        if (hcVidno) { if (!hcStop && hc.paused && !document.hidden) hcPusti(); }
+        else { hc.pause(); hcStav(); }
+      }, { threshold: 0.2 }).observe(hc);
+    };
+    if (document.readyState === 'complete') hcSleduj();
+    else window.addEventListener('load', hcSleduj);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) hc.pause();
+      else if (hcVidno && !hcStop && hc.paused) hcPusti();
+    });
+  }
   // Kategórie športov: jedna otvorená naraz.
   document.querySelectorAll('[data-sports]').forEach(function (bar) {
     var btns = [].slice.call(bar.querySelectorAll('.sport-cat'));
