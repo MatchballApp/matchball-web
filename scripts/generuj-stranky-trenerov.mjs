@@ -2547,9 +2547,9 @@ ${(Array.isArray(ld) ? ld : [ld]).filter(Boolean).map((x) => `<script type="appl
 </head>`;
 }
 
-function faqHtml(otazky) {
+function faqHtml(otazky, prvaOtvorena = true) {
   return `<div class="faq">
-      ${otazky.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n      ')}
+      ${otazky.map(([q, a], i) => `<details${prvaOtvorena && i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n      ')}
     </div>`;
 }
 
@@ -2758,53 +2758,61 @@ ${PATICKA}
 // ═══════════════════════════════════════════════════════════════════════════
 //  Pre trénerov — `pre-trenerov/`
 //
-//  Kam vedie „Pre trénerov" v hlavičke (predtým sekcia hlavnej stránky). Od
-//  26. 11. 2026 platí hráč trénerovi len priamo — QR prevodom (keď má tréner
-//  v profile účet) alebo v hotovosti. Karta, výplaty cez Stripe ani balíčky
-//  tréningov v appke nie sú, preto ich stránka nesľubuje.
+//  Kam vedie „Pre trénerov" v hlavičke. Od 3. 12. 2026 rovnako jednoduchá ako
+//  hlavná stránka: nadpis s jednou vetou, tri výhody so skutočnými snímkami
+//  appky v naklonených telefónoch (neprekreslené), veľké „0 €" a jedna výzva
+//  (stiahnuť appku). Stránka nemá žiadne údaje z databázy — počet miest sa
+//  nočne nemenil správne a stránka sa bez neho číta lepšie, preto je preč.
+//  Hráč platí trénerovi priamo (QR prevod alebo hotovosť), Matchball si nič
+//  neberie; karta, výplaty cez Stripe ani balíčky sa tu nesľubujú.
 // ═══════════════════════════════════════════════════════════════════════════
 
-const CSS_PRE_TRENEROV = `.hero-t{display:grid;gap:32px;padding:16px 0 64px}
-.hero-t .lead{margin-top:16px}
-.hero-t .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.telefon{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-phone);padding:10px;
-  box-shadow:0 30px 60px -20px rgba(14,40,22,.35);width:100%;max-width:300px;justify-self:center}
-@media (prefers-color-scheme:dark){.telefon{box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}}
-.telefon .scr{background:var(--bg);border-radius:34px;padding:16px 14px;display:grid;gap:9px}
-.telefon .r{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.35}
-.telefon .r b{display:block;font-weight:600}
-.telefon .r span{color:var(--muted)}
-.telefon .r.z{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
-.telefon .r.z span{color:#fff;opacity:.9}
-.vyhody{display:grid;gap:12px}
-.vyhoda{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:24px}
-.vyhoda .ik{width:44px;height:44px;border-radius:var(--r-chip);background:var(--mint);color:var(--brand-text);display:grid;place-items:center;margin-bottom:14px}
-.vyhoda .ik svg{width:22px;height:22px}
-.vyhoda p{color:var(--muted);margin-top:8px;font-size:16px}
-.platby{background:var(--brand);color:var(--on-brand);border-radius:var(--r-big);padding:36px 24px;margin-bottom:64px;display:grid;gap:24px}
-.platby .velka{font-size:clamp(3rem,10vw,4.6rem);font-weight:800;line-height:1;letter-spacing:-.04em}
-.platby .pod{opacity:.92;margin-top:10px}
-.platby h2{color:#fff}
-.platby ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
-.platby li{display:flex;gap:12px;align-items:flex-start;line-height:1.45}
-.platby li svg{width:20px;height:20px;flex:0 0 20px;margin-top:3px}
-.platby li span{opacity:.92}
-.platby li b{font-weight:700;opacity:1}
-
+const CSS_PRE_TRENEROV = `/* Jedna zelená (--brand) a biela, ako na hlavnej stránke */
+.btn-store{color:var(--brand)}
+.ptr-hero{display:grid;gap:32px;padding:24px 0 64px;align-items:center}
+.ptr-hero h1{font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.04em}
+.ptr-hero .lead{margin-top:18px;font-size:20px}
+.ptr-hero .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+/* Telefón ako v obrázkoch do App Store: skutočná snímka v čiernom ráme, naklonená
+   s ľahkou perspektívou na zelenej ploche; spodok vybieha za okraj plochy. */
+.stage{position:relative;overflow:hidden;overflow:clip;border-radius:var(--r-big);background:var(--brand);
+  display:flex;justify-content:center;align-items:flex-start;padding:48px 20px 0;height:clamp(440px,42vw,540px)}
+.phone{position:relative;flex:none;width:min(280px,76%);background:#0A0B0A;border-radius:50px;padding:9px;
+  box-shadow:0 0 0 1.5px #5E635E,0 0 0 3px #1B1D1B,-28px 44px 60px -18px rgba(0,22,8,.55),-6px 10px 18px -6px rgba(0,22,8,.35);
+  transform:perspective(1800px) rotateY(-14deg) rotateX(5deg) rotate(6deg);transform-origin:50% 35%}
+.phone.tilt-l{transform:perspective(1800px) rotateY(14deg) rotateX(5deg) rotate(-6deg);
+  box-shadow:0 0 0 1.5px #5E635E,0 0 0 3px #1B1D1B,28px 44px 60px -18px rgba(0,22,8,.55),6px 10px 18px -6px rgba(0,22,8,.35)}
+.phone img{width:100%;height:auto;border-radius:41px;background:#F5F5F5}
+.phone::before{content:"";position:absolute;left:-4px;top:19%;width:3px;height:6%;border-radius:2px 0 0 2px;background:#2E312E}
+.phone::after{content:"";position:absolute;right:-4px;top:26%;width:3px;height:10%;border-radius:0 2px 2px 0;background:#2E312E}
+.ptr-vyhody{display:grid;gap:48px;margin-bottom:64px}
+.ptr-vyhoda{display:flex;flex-direction:column;gap:24px}
+.ptr-vyhoda h2{font-size:clamp(28px,3vw,38px)}
+.ptr-vyhoda p{color:var(--muted);font-size:18px;margin-top:10px;max-width:24em}
+.ptr-nula{background:var(--brand);color:#fff;border-radius:var(--r-big);padding:40px 24px;margin-bottom:64px;
+  display:grid;gap:12px;justify-items:start}
+.ptr-nula .velka{font-size:clamp(96px,16vw,200px);font-weight:800;line-height:.9;letter-spacing:-.05em}
+.ptr-nula .pod{font-size:clamp(26px,3.4vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.ptr-nula p:last-child{font-size:18px;opacity:.94;margin-top:8px;max-width:28em}
+.ptr-faq{margin-bottom:64px}
+.ptr-faq h2{margin-bottom:20px}
 @media (min-width:900px){
-  .hero-t{grid-template-columns:1.25fr 1fr;align-items:center;gap:56px;padding-bottom:96px}
-  .vyhody{grid-template-columns:repeat(3,1fr);gap:20px}
-  .platby{grid-template-columns:1fr 1.5fr;align-items:center;padding:56px 64px;margin-bottom:96px}
-}`;
+  .ptr-hero{grid-template-columns:1.1fr .9fr;gap:56px;padding:40px 0 96px}
+  .ptr-vyhody{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:96px}
+  .ptr-vyhoda .stage{order:2}
+  .ptr-nula{padding:64px 72px;margin-bottom:96px;grid-template-columns:auto 1fr;column-gap:48px}
+  .ptr-nula .velka{grid-row:span 2;align-self:center}
+  .ptr-nula .pod{align-self:end}
+  .ptr-nula p:last-child{align-self:start;margin-top:0}
+  .ptr-faq{margin-bottom:96px}
+}
+@media (max-width:560px){.ptr-hero .lead{font-size:18px}.ptr-hero .row{display:grid;grid-template-columns:1fr 1fr}.ptr-hero .row .btn{padding:0 12px;gap:8px;font-size:15px}.stage{border-radius:32px;height:440px;padding-top:40px}}`;
 
-function strankaPreTrenerov({ pocetTrenerov, pocetMiest }) {
+function strankaPreTrenerov() {
   const url = `${WEB_ORIGIN}/pre-trenerov/`;
-  const nadpis = 'Noví klienti bez provízie';
-  const popis = 'Trénuješ? Matchball ti nájde nových klientov zadarmo: profil v appke aj na webe, rezervácie bez písania, platba priamo tebe QR prevodom alebo v hotovosti. Žiadny mesačný poplatok ani provízia.';
+  const popis = 'Trénuješ? Na Matchballe ťa hráči z tvojho mesta nájdu v appke aj na webe a rezervujú si tréning sami. Platia priamo tebe, Matchball si z ceny nič neberie.';
   const otazky = [
-    ['Koľko ma to stojí?', 'Nič. Matchball si od teba neberie mesačný poplatok ani províziu. Koľko si vypýtaš, toľko dostaneš.'],
     ['Ako mi hráči zaplatia?', 'Priamo tebe. Keď máš v profile číslo účtu, hráč dostane v appke QR kód na prevod. V hotovosti ti môže zaplatiť vždy.'],
-    ['Musím riešiť kurt?', 'Nie cez appku. Cena na tvojom profile je za tréning, kurt alebo halu si s hráčom dohodnete.'],
     ['Musím mať licenciu?', 'Nie. Trénovať môžeš aj bez nej. S licenciou alebo certifikátom dostaneš značku Overený tréner.'],
     ['Môžem trénovať skupiny?', 'Áno. Nastavíš cenu pre 1, 2, 3 aj viac ľudí a každý zaplatí svoj podiel.'],
   ];
@@ -2812,11 +2820,10 @@ function strankaPreTrenerov({ pocetTrenerov, pocetMiest }) {
     { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Pre trénerov', url, description: popis },
     faqLd(otazky),
   ];
-  const kde = pocetTrenerov > 0 && pocetMiest > 1
-    ? `Tréneri na Matchballe sú už v ${pocetMiest} mestách.`
-    : '';
+  const telefon = (src, alt, w, h, trieda = '') =>
+    `<div class="stage"><div class="phone${trieda}"><img src="${src}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"></div></div>`;
 
-  return `${hlavaDokumentu({ title: 'Pre trénerov: noví klienti bez provízie | Matchball', popis, url, ogNadpis: 'Pre trénerov', css: `${CSS_ZOZNAM}\n${CSS_MESTO}\n${CSS_PRE_TRENEROV}`, ld })}
+  return `${hlavaDokumentu({ title: 'Pre trénerov: trénuj a zarábaj bez poplatku | Matchball', popis, url, ogNadpis: 'Pre trénerov', css: `${CSS_ZOZNAM}\n${CSS_MESTO}\n${CSS_PRE_TRENEROV}`, ld })}
 <body>
 <a class="skip" href="#obsah">Preskočiť na obsah</a>
 ${hlavicka('pre-trenerov')}
@@ -2828,61 +2835,45 @@ ${hlavicka('pre-trenerov')}
     <span class="now" aria-current="page">Pre trénerov</span>
   </nav>
 
-  <section class="hero-t">
+  <section class="ptr-hero">
     <div>
-      <h1>${esc(nadpis)}</h1>
-      <p class="lead">Hráči ťa nájdu v appke aj na Google a rezervujú si termín bez písania. Platia ti priamo, QR prevodom alebo v hotovosti. ${esc(kde)}</p>
+      <h1>Trénuj a zarábaj</h1>
+      <p class="lead">Hráči z tvojho mesta ťa nájdu a rezervujú si tréning v appke.</p>
       <div class="row">
-        <a class="btn btn-brand" href="#pridat-sa">Začni zadarmo</a>
-        <a class="btn btn-line" href="/treneri/">Pozri trénerov</a>
+        <a class="btn btn-brand" href="${APP_STORE}">${IKONA.apple}App Store</a>
+        <a class="btn btn-line" href="${PLAY_STORE}">${IKONA.play}Google Play</a>
       </div>
     </div>
-    <div class="telefon" aria-hidden="true"><div class="scr">
-      <div class="r z"><b>Nová rezervácia</b><span>Tenis · sobota 9:00</span></div>
-      <div class="r"><b>Platba</b><span>QR prevod · priamo tebe</span></div>
-      <div class="r"><b>Nová správa</b><span>Hráč sa pýta na voľný termín</span></div>
-      <div class="r"><b>Hodnotenie po tréningu</b><span>Hráči ťa odporučia ďalším</span></div>
-    </div></div>
+    ${telefon('/img/v2-trener-domov.webp', 'Appka trénera: najbližší tréning a žiadosti hráčov na úvodnej obrazovke', 560, 1217)}
   </section>
 
-  <section class="blok">
-    <div class="blok-head"><h2>Čo ti Matchball dá</h2></div>
-    <div class="vyhody">
-      <div class="vyhoda"><div class="ik">${IKONA.pin}</div><h3>Nájdu ťa</h3><p>Profil v appke a vlastná stránka na webe s cenníkom. Odkaz si dáš do bia na Instagrame.</p></div>
-      <div class="vyhoda"><div class="ik">${IKONA.kalendar}</div><h3>Rezervácie bez písania</h3><p>Hráč vidí tvoje voľné časy a rezervuje sám. Pripomienky a zrušenia rieši appka.</p></div>
-      <div class="vyhoda"><div class="ik">${IKONA.sprava}</div><h3>Stáli hráči</h3><p>V appke vidíš, kto s tebou trénuje. Píšete si a pozveš ich na ďalší termín.</p></div>
-    </div>
+  <section class="ptr-vyhody" aria-label="Čo ti Matchball dá">
+    <article class="ptr-vyhoda">
+      <div><h2>Nájdu ťa</h2><p>Profil s cenníkom máš v appke aj na webe.</p></div>
+      ${telefon('/img/v2-trener.webp', 'Appka: profil trénerky s hodnotením, voľnými časmi a cenou', 560, 1217, ' tilt-l')}
+    </article>
+    <article class="ptr-vyhoda">
+      <div><h2>Rezervujú si sami</h2><p>Hráč vyberie voľný čas a pošle ti žiadosť.</p></div>
+      ${telefon('/img/v2-rezervacia.webp', 'Appka: rezervácia tréningu s výberom dňa a voľného času', 560, 1217)}
+    </article>
+    <article class="ptr-vyhoda">
+      <div><h2>Vidíš, čo si zarobil</h2><p>Príjmy za mesiac aj celý rok máš pokope.</p></div>
+      ${telefon('/img/v2-prijmy.webp', 'Appka trénera: Príjmy za rok 2026 a graf podľa mesiacov', 560, 1039, ' tilt-l')}
+    </article>
   </section>
 
-  <section class="kroky">
-    <h2>Ako začať</h2>
-    <ol>
-      <li><b>Vyplň profil</b><p>Šport, cena, kde trénuješ a kedy máš čas. Zaberie to 5 minút.</p></li>
-      <li><b>Over sa</b><p>Nahraj licenciu alebo certifikát a dostaneš značku Overený tréner. Nie je to povinné.</p></li>
-      <li><b>Prijímaj rezervácie</b><p>Hráči z tvojho mesta ťa uvidia v appke aj na webe.</p></li>
-    </ol>
+  <section class="ptr-nula" aria-label="Poplatok">
+    <p class="velka">0&nbsp;€</p>
+    <p class="pod">poplatok</p>
+    <p>Žiadny mesačný poplatok ani provízia. Koľko si vypýtaš, toľko dostaneš.</p>
   </section>
 
-  <section class="platby">
-    <div>
-      <div class="velka">0 €</div>
-      <p class="pod">Žiadny mesačný poplatok ani provízia.</p>
-    </div>
-    <div>
-      <h2>Ako ti hráči zaplatia</h2>
-      <ul>
-        <li>${IKONA.fajka}<span><b>QR prevodom alebo v hotovosti.</b> Peniaze idú rovno tebe, bez poplatku.</span></li>
-        <li>${IKONA.fajka}<span><b>Celá suma je tvoja.</b> Z ceny tréningu si Matchball nič neberie.</span></li>
-      </ul>
-    </div>
+  <section class="ptr-faq">
+    <h2>Časté otázky</h2>
+    ${faqHtml(otazky, false)}
   </section>
 
-  <section class="blok">
-    <div class="blok-head"><h2>Časté otázky</h2></div>
-    ${faqHtml(otazky)}
-  </section>
-
-  ${vyzvaStiahnut('Pridaj sa k trénerom na Matchballe.', 'Stiahni si appku, prepni sa na trénera a vyplň profil. Je to zadarmo.')}
+  ${vyzvaStiahnut('Začni trénovať s Matchballom.', 'Stiahni appku, prepni sa na trénera a vyplň profil.')}
 </main>
 
 ${PATICKA}
@@ -3495,7 +3486,7 @@ async function main() {
   if (zapis(path.join('mesta', 'index.html'), strankaZoznamuMiest(mestaHub))) zmenene++;
   if (zapis('404.html', stranka404())) zmenene++;
   if (zapis(path.join('pre-trenerov', 'index.html'),
-    strankaPreTrenerov({ pocetTrenerov: platni.length, pocetMiest: mesta.length }))) zmenene++;
+    strankaPreTrenerov())) zmenene++;
 
   // ── Sitemap ──────────────────────────────────────────────────────────────
   const den = (iso) => {
