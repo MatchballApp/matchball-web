@@ -72,7 +72,7 @@ p{margin:0}
 .btn-line{border-color:var(--line);color:var(--ink);background:transparent}
 .btn-line:hover{background:var(--surface);filter:none}
 .btn-sm{min-height:42px;padding:0 18px;font-size:15px}
-.btn-white{background:#fff;color:#0A5C24}
+.btn-white{background:#fff;color:var(--brand)}
 .btn-ghost{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}
 .btn-ghost:hover{background:rgba(255,255,255,.12);filter:none}
 .stores{display:flex;flex-wrap:wrap;gap:12px}
@@ -104,14 +104,12 @@ p{margin:0}
 /* ── Úvod: zelené ihrisko na celú šírku, zelená ide až pod hlavičku ── */
 .hero{position:relative;margin-top:calc(-1 * var(--navh))}
 .field{position:relative;background:var(--brand);color:var(--on-brand);overflow:hidden;isolation:isolate;padding:calc(var(--navh) + clamp(40px,6vw,88px)) var(--pad) clamp(48px,7vw,96px)}
-.court{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.court *{fill:none;stroke:#fff;stroke-opacity:.09;stroke-width:2;vector-effect:non-scaling-stroke}
 .hero-in{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(32px,5vw,72px);align-items:center}
 .hero-text{display:flex;flex-direction:column;gap:28px}
 .hero h1{font-size:clamp(36px,5.6vw,80px);line-height:1.02;letter-spacing:-.035em}
 .hero h1 span{display:block}
 /* Pilulka ako v obrázkoch do obchodov: mätová plocha, tmavozelené písmo */
-.pill{display:inline-block;background:#CDEFD6;color:#08561F;border-radius:999px;padding:.06em .42em .12em;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.pill{display:inline-block;background:#fff;color:var(--brand);border-radius:999px;padding:.06em .42em .12em;font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .hero h1 .pill{display:table;margin-top:.14em;font-size:.86em}
 .hero-sub{font-size:20px;line-height:1.5;max-width:24em;color:#fff;opacity:.94}
 .hero-video{display:flex;justify-content:center}
@@ -168,17 +166,11 @@ p{margin:0}
 .next-cities .link{min-height:44px;margin-left:8px}
 .card-line{font-size:18px;line-height:1.5;color:var(--muted);max-width:28em}
 /* Telefón ako v obrázkoch do App Store: skutočná snímka appky 2.0 (neprekreslená) v čiernom
-   ráme moderného iPhonu, naklonená s ľahkou perspektívou na tmavozelenej ploche, spodok
+   ráme moderného iPhonu, naklonená s ľahkou perspektívou na zelenej ploche (--brand), spodok
    telefónu vybieha za okraj plochy. Dynamický ostrov je priamo v snímke. Náklon je statický. */
 .stage{position:relative;isolation:isolate;overflow:hidden;overflow:clip;border-radius:var(--r-big);
-  background:radial-gradient(120% 70% at 50% 0%,#139A3E 0%,#0C7A2E 45%,#075A21 100%);
+  background:var(--brand);
   display:flex;justify-content:center;align-items:flex-start;padding:clamp(44px,5vw,64px) 20px 0;height:clamp(470px,46vw,580px)}
-/* Čiary kurtu v perspektíve na spodku plochy */
-.stage::before,.coach-media::before{content:"";position:absolute;z-index:-1;left:-40%;right:-40%;bottom:-4%;height:66%;
-  border:2px solid rgba(255,255,255,.24);border-bottom:0;
-  background:linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,255,255,.24) 0 calc(50% + 1px),transparent 0) no-repeat 0 38%/100% 62%,
-             linear-gradient(rgba(255,255,255,.24),rgba(255,255,255,.24)) no-repeat 0 38%/100% 2px;
-  transform:perspective(520px) rotateX(62deg);transform-origin:50% 100%;pointer-events:none}
 .phone{position:relative;flex:none;width:min(290px,76%);background:#0A0B0A;border-radius:50px;padding:9px;
   box-shadow:0 0 0 1.5px #5E635E,0 0 0 3px #1B1D1B,-28px 44px 60px -18px rgba(0,22,8,.55),-6px 10px 18px -6px rgba(0,22,8,.35);
   transform:perspective(1800px) rotateY(-14deg) rotateX(5deg) rotate(6deg);transform-origin:50% 35%}
@@ -211,11 +203,25 @@ p{margin:0}
 
 /* ── Športy: pás fotiek a zoznam na rozkliknutie ────────────────────── */
 .sports{padding:var(--gap-section) 0}
-.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-bottom:clamp(48px,6vw,80px)}
-.strip figure{margin:0}
-.strip .ph img{object-position:50% 40%}
-.strip .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,34,16,0) 62%,rgba(6,34,16,.7) 100%);pointer-events:none}
-.strip figcaption{position:absolute;left:16px;bottom:14px;z-index:1;color:#fff;font-weight:700;font-size:16px;line-height:1.3}
+/* Nekonečný pás fotiek: dve rovnaké sady, posun o polovicu dráhy = plynulá slučka */
+.marquee{overflow:hidden;margin-bottom:clamp(48px,6vw,80px);outline-offset:-4px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:pas 80s linear infinite}
+.marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+.marquee-set{display:flex;gap:clamp(12px,1.6vw,20px);padding:0 clamp(12px,1.6vw,20px) 0 0;margin:0;list-style:none}
+.marquee-set li{flex:none;width:clamp(168px,19vw,252px)}
+.marquee figure{margin:0;position:relative}
+.marquee .ph img{object-position:50% 40%}
+.marquee .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,34,16,0) 62%,rgba(6,34,16,.7) 100%);pointer-events:none}
+.marquee figcaption{position:absolute;left:16px;bottom:14px;z-index:1;color:#fff;font-weight:700;font-size:16px;line-height:1.3}
+@keyframes pas{to{transform:translateX(-50%)}}
+/* Bez pohybu: obyčajný riadok, ktorý sa dá posúvať prstom, myšou aj šípkami */
+@media (prefers-reduced-motion:reduce){
+  .marquee{overflow-x:auto;scroll-snap-type:x proximity;padding:0 var(--pad);-webkit-mask-image:none;mask-image:none}
+  .marquee-track{animation:none}
+  .marquee-set[aria-hidden="true"]{display:none}
+  .marquee-set li{scroll-snap-align:start}
+}
 .sports-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px);align-items:start}
 .sports-head{display:flex;flex-direction:column;gap:18px}
 .sports-head .lead{font-size:17px}
@@ -248,11 +254,11 @@ p{margin:0}
 .coach-card{max-width:var(--max);margin:0 auto;background:var(--brand);color:#fff;border-radius:var(--r-big);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);overflow:hidden}
 .coach-text{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:clamp(40px,6vw,80px) clamp(24px,5vw,72px);align-self:center}
 .coach h2{font-size:clamp(40px,5.2vw,72px);line-height:1;letter-spacing:-.04em}
-.coach .pill{font-size:clamp(22px,2.4vw,32px);margin-bottom:12px}
+.fee{display:flex;align-items:baseline;gap:.3em;margin:0 0 8px;line-height:.9;font-weight:700;font-size:clamp(22px,2.4vw,30px)}
+.fee b{font-size:clamp(96px,12vw,160px);font-weight:800;letter-spacing:-.05em}
 .coach-actions{display:flex}
 /* Plocha s telefónom je priamo zelená karta; telefón vybieha za jej spodný okraj */
 .coach-media{position:relative;isolation:isolate;display:flex;justify-content:center;align-items:flex-start;padding:clamp(64px,7vw,104px) 20px 0;height:clamp(480px,44vw,600px);overflow:hidden;overflow:clip}
-.coach-media::before{bottom:-4%;height:72%}
 
 /* ── Stiahnutie (na celú šírku ako úvod) ────────────────────────────── */
 .cta-card{background:var(--brand);color:#fff;padding:clamp(56px,8vw,104px) max(var(--pad),calc((100% - var(--max)) / 2));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center}
@@ -279,7 +285,6 @@ footer :focus-visible{outline-color:#4ADE80}
 /* ── Tablet ──────────────────────────────────────────────────────────── */
 @media (max-width:960px){
   .hero-in,.gifts-head,.cta-card,.sports-grid{grid-template-columns:minmax(0,1fr)}
-  .court{display:none}
   .hero-clip{width:min(320px,72vw,calc(54vh * 9 / 14))}
   .perk-list{grid-template-columns:repeat(2,minmax(0,1fr))}
   .gifts-head .lead{justify-self:start}
@@ -291,7 +296,6 @@ footer :focus-visible{outline-color:#4ADE80}
 /* ── Telefón ─────────────────────────────────────────────────────────── */
 @media (max-width:640px){
   .duo{grid-template-columns:minmax(0,1fr);gap:48px}
-  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
   .coach-card{grid-template-columns:minmax(0,1fr)}
   .coach-media{padding:8px 20px 0;height:440px}
   .crew .ph{aspect-ratio:4/3}
@@ -390,11 +394,6 @@ footer :focus-visible{outline-color:#4ADE80}
 
 <header class="hero" id="top">
   <div class="field on-brand">
-    <!-- Čiary kurtu zhora: zelená plocha je ihrisko. -->
-    <svg class="court" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <rect x="60" y="50" width="1080" height="500"/>
-      <path d="M60 110H1140M60 490H1140M330 110V490M870 110V490M330 300H870M600 30V570"/>
-    </svg>
     <div class="hero-in">
       <div class="hero-text">
         <h1><span>Šport nás spája,</span> <span class="pill">my spájame vás</span></h1>
@@ -508,14 +507,36 @@ footer :focus-visible{outline-color:#4ADE80}
 </section>
 
 <section class="sports" id="sporty" aria-labelledby="sporty-h">
-  <div class="wrap">
-    <!-- Fotky: Pexels License, zdroje v img/ZDROJE.md. -->
-    <div class="strip">
-      <figure><div class="ph"><img src="/img/sport-volejbal.webp" alt="Hráči volejbalu pri sieti v hale" width="720" height="900" loading="lazy" decoding="async"><figcaption>Volejbal</figcaption></div></figure>
-      <figure><div class="ph"><img src="/img/sport-bedminton.webp" alt="Hráčka bedmintonu sa naťahuje po košíku" width="720" height="900" loading="lazy" decoding="async"><figcaption>Bedminton</figcaption></div></figure>
-      <figure><div class="ph"><img src="/img/sport-padel.webp" alt="Hráčka padelu sa chystá na úder" width="720" height="900" loading="lazy" decoding="async"><figcaption>Padel</figcaption></div></figure>
-      <figure><div class="ph"><img src="/img/sport-halovy-futbal.webp" alt="Hráči halového futbalu v súboji o loptu" width="720" height="900" loading="lazy" decoding="async"><figcaption>Halový futbal</figcaption></div></figure>
+  <!-- Fotky: Pexels License, zdroje v img/ZDROJE.md. Pás ide dookola: druhá sada je kópia pre plynulý prechod (aria-hidden). -->
+  <div class="marquee" role="region" aria-label="Športy na fotkách" tabindex="0">
+    <div class="marquee-track">
+      <ul class="marquee-set">
+        <li><figure><div class="ph"><img src="/img/sport-volejbal.webp" alt="Hráči volejbalu pri sieti v hale" width="720" height="900" loading="lazy" decoding="async" data-foto="volejbal"></div><figcaption>Volejbal</figcaption></figure></li>
+        <li><figure><div class="ph"><img src="/img/sport-tenis.webp" alt="Hráčka tenisu pri podaní na antukovom kurte" width="960" height="1200" loading="lazy" decoding="async" data-foto="tenis"></div><figcaption>Tenis</figcaption></figure></li>
+        <li><figure><div class="ph"><img src="/img/sport-horolezectvo.webp" alt="Lezkyňa s prilbou na skalnej stene" width="960" height="1200" loading="lazy" decoding="async" data-foto="horolezectvo"></div><figcaption>Horolezectvo</figcaption></figure></li>
+        <li><figure><div class="ph"><img src="/img/sport-bedminton.webp" alt="Hráčka bedmintonu sa naťahuje po košíku" width="720" height="900" loading="lazy" decoding="async" data-foto="bedminton"></div><figcaption>Bedminton</figcaption></figure></li>
+        <li><figure><div class="ph"><img src="/img/sport-hadzana.webp" alt="Hráč hádzanej vo výskoku pri hode na bránu" width="960" height="1200" loading="lazy" decoding="async" data-foto="hadzana"></div><figcaption>Hádzaná</figcaption></figure></li>
+        <li><figure><div class="ph"><img src="/img/sport-turistika.webp" alt="Skupina turistov na horskej ceste" width="960" height="1200" loading="lazy" decoding="async" data-foto="turistika"></div><figcaption>Turistika</figcaption></figure></li>
+        <li><figure><div class="ph"><img src="/img/sport-padel.webp" alt="Hráčka padelu sa chystá na úder" width="720" height="900" loading="lazy" decoding="async" data-foto="padel"></div><figcaption>Padel</figcaption></figure></li>
+        <li><figure><div class="ph"><img src="/img/sport-hokej.webp" alt="Hokejisti na tréningu na ľade" width="960" height="1200" loading="lazy" decoding="async" data-foto="hokej"></div><figcaption>Hokej</figcaption></figure></li>
+        <li><figure><div class="ph"><img src="/img/sport-plavanie.webp" alt="Plavkyňa pláva kraul v bazéne" width="960" height="1200" loading="lazy" decoding="async" data-foto="plavanie"></div><figcaption>Plávanie</figcaption></figure></li>
+        <li><figure><div class="ph"><img src="/img/sport-halovy-futbal.webp" alt="Hráči halového futbalu v súboji o loptu" width="720" height="900" loading="lazy" decoding="async" data-foto="halovy-futbal"></div><figcaption>Halový futbal</figcaption></figure></li>
+      </ul>
+      <ul class="marquee-set" aria-hidden="true">
+        <li><figure><div class="ph"><img src="/img/sport-volejbal.webp" alt="" width="720" height="900" loading="lazy" decoding="async" data-foto="volejbal"></div><figcaption>Volejbal</figcaption></figure></li>
+        <li><figure><div class="ph"><img src="/img/sport-tenis.webp" alt="" width="960" height="1200" loading="lazy" decoding="async" data-foto="tenis"></div><figcaption>Tenis</figcaption></figure></li>
+        <li><figure><div class="ph"><img src="/img/sport-horolezectvo.webp" alt="" width="960" height="1200" loading="lazy" decoding="async" data-foto="horolezectvo"></div><figcaption>Horolezectvo</figcaption></figure></li>
+        <li><figure><div class="ph"><img src="/img/sport-bedminton.webp" alt="" width="720" height="900" loading="lazy" decoding="async" data-foto="bedminton"></div><figcaption>Bedminton</figcaption></figure></li>
+        <li><figure><div class="ph"><img src="/img/sport-hadzana.webp" alt="" width="960" height="1200" loading="lazy" decoding="async" data-foto="hadzana"></div><figcaption>Hádzaná</figcaption></figure></li>
+        <li><figure><div class="ph"><img src="/img/sport-turistika.webp" alt="" width="960" height="1200" loading="lazy" decoding="async" data-foto="turistika"></div><figcaption>Turistika</figcaption></figure></li>
+        <li><figure><div class="ph"><img src="/img/sport-padel.webp" alt="" width="720" height="900" loading="lazy" decoding="async" data-foto="padel"></div><figcaption>Padel</figcaption></figure></li>
+        <li><figure><div class="ph"><img src="/img/sport-hokej.webp" alt="" width="960" height="1200" loading="lazy" decoding="async" data-foto="hokej"></div><figcaption>Hokej</figcaption></figure></li>
+        <li><figure><div class="ph"><img src="/img/sport-plavanie.webp" alt="" width="960" height="1200" loading="lazy" decoding="async" data-foto="plavanie"></div><figcaption>Plávanie</figcaption></figure></li>
+        <li><figure><div class="ph"><img src="/img/sport-halovy-futbal.webp" alt="" width="720" height="900" loading="lazy" decoding="async" data-foto="halovy-futbal"></div><figcaption>Halový futbal</figcaption></figure></li>
+      </ul>
     </div>
+  </div>
+  <div class="wrap">
     <div class="sports-grid">
       <div class="sports-head">
         <h2 id="sporty-h">Viac ako 40 športov a služieb</h2>
@@ -544,7 +565,7 @@ footer :focus-visible{outline-color:#4ADE80}
   <div class="coach-card on-brand">
     <div class="coach-text">
       <h2 id="trenerom-h">Trénuj a zarábaj</h2>
-      <p class="pill">Úplne bez poplatkov</p>
+      <p class="fee"><b>0&nbsp;€</b> <span>poplatok</span></p>
       <div class="coach-actions"><a class="btn btn-white" href="/pre-trenerov/">Pre trénerov</a></div>
     </div>
     <div class="coach-media"><div class="phone"><img src="/img/v2-prijmy.webp" alt="Appka trénera: Príjmy za rok 2026, zarobené, vyplatené na účet a graf podľa mesiacov" width="560" height="1039" loading="lazy" decoding="async"></div></div>
