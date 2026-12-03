@@ -294,6 +294,40 @@ function velkePismeno(s) {
   return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 }
 
+// Emoji v texte trénera („💪= Fitness Centrá 🏀=E-Škola") web nevypisuje —
+// DESIGN.md: žiadne emoji. Znak + jeho modifikátory (výber variantu, farba
+// pleti, spojovač, kláves) a hneď za ním „=" či „:", ktoré slúžili ako legenda.
+const EMOJI_RE = /(?:\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u{FE0E}\u{FE0F}\u{200D}\u{20E3}])+\s*[=:]?/gu;
+
+/**
+ * Jednoriadkový text (miesto trénera) bez emoji. Emoji uprostred často
+ * oddeľovalo dve miesta, preto sa na jeho mieste nechá čiarka — „Fitness
+ * Centrá, E-Škola" — okrem prípadu, keď tam čiarka už je alebo veta
+ * pokračuje malým písmenom.
+ */
+function bezEmoji(s) {
+  const kusy = String(s ?? '').split(EMOJI_RE).map((k) => k.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  return kusy.reduce((acc, k) => {
+    if (!acc) return k;
+    if (/[,;.!?·\-–]$/.test(acc) || /^[,;.!?·\-–]/.test(k) || /^\p{Ll}/u.test(k)) return `${acc} ${k}`.replace(/\s+([,;.!?])/g, '$1');
+    return `${acc}, ${k}`;
+  }, '');
+}
+
+/** Viacriadkový text (bio) bez emoji — riadky ostávajú, medzery sa upracú. */
+function bezEmojiOdsek(s) {
+  return String(s ?? '')
+    .split('\n')
+    .map((r) => r.replace(EMOJI_RE, ' ').replace(/[ \t]+/g, ' ').trim())
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+// Najviac toľko športov stojí na profile v nadpise a v štítkoch a na karte
+// v zozname. Tréner s 24 športmi inak zaberie celú prvú obrazovku.
+const MAX_SPORTOV = 3;
+
 // Ikony športov — rovnaký štýl ako IKONA (viewBox 24×24, stroke 1.8), len
 // dosť jednoduché na to, aby boli čitateľné aj na 14px štítku.
 const SPORT_IKONA = {
@@ -792,6 +826,8 @@ footer :focus-visible{outline-color:#4ADE80}
 .cta .lead,.cta-dark .lead{color:#fff;opacity:.92}
 
 @media (max-width:960px){.foot-grid{grid-template-columns:1fr}}
+/* Na dotyk aspoň 44 px na odkaz (WCAG 2.5.8 / Apple HIG). */
+@media (max-width:900px),(hover:none){.foot-links a{display:flex;align-items:center;min-height:44px;padding:0}}
 @media (max-width:560px){body{font-size:16px}.lead{font-size:17px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}`;
 
@@ -825,20 +861,18 @@ const CSS_TRENER = `main{padding-bottom:64px}
 .verified{display:inline-flex;align-items:center;gap:8px;padding:8px 15px 8px 11px;border-radius:999px;
   background:var(--mint);color:var(--brand-text);font-size:14px;font-weight:600;margin-top:16px}
 .verified svg{width:16px;height:16px;flex:0 0 16px}
-/* Stĺpcov je toľko, koľko je čísel. */
-.stats{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:1px;background:var(--line);
-  border-radius:var(--r-card);overflow:hidden;border:1px solid var(--line);margin-top:16px}
-.stat{background:var(--surface);padding:16px 12px}
-.stat .num{font-size:1.42rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.2;font-variant-numeric:tabular-nums}
-.stats.n1{display:inline-grid;min-width:11rem}
-.stats.n1 .stat{padding-right:28px}
-.stat .lbl{margin-top:2px;color:var(--muted);font-size:13px;line-height:1.35}
+/* Ďalšie športy pri tréneroch s mnohými športami — zbalené za jeden štítok. */
+.sporty-viac{flex:0 0 auto}
+.sporty-viac[open]{flex-basis:100%}
+.sporty-viac summary{list-style:none;cursor:pointer;padding:8px 15px;border-radius:999px;border:1px dashed var(--brand-text);
+  color:var(--brand-text);font-size:15px;font-weight:600;min-height:40px;display:inline-flex;align-items:center}
+.sporty-viac summary::-webkit-details-marker{display:none}
+.sporty-viac[open] summary{display:none}
 .actions{display:none;align-items:center;gap:12px;margin-top:26px}
 .icon-btn{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:transparent;
   display:grid;place-items:center;cursor:pointer;transition:filter .15s,background .15s}
 .icon-btn svg{width:20px;height:20px}
 .icon-btn:hover{background:var(--surface)}
-.note{margin-top:14px;color:var(--muted);font-size:14px;line-height:1.5}
 
 .sec{margin-top:48px}
 .bio{font-size:1rem;line-height:1.7;margin-top:14px;white-space:pre-line}
@@ -848,14 +882,6 @@ const CSS_TRENER = `main{padding-bottom:64px}
 .pill-soft{background:var(--mint);border-color:transparent;color:var(--brand-text)}
 .pill-sport{display:inline-flex;align-items:center;gap:6px}
 .pill-sport svg{width:14px;height:14px;flex:0 0 14px}
-.place{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;display:flex;flex-direction:column}
-.place-map{height:88px;flex:0 0 88px;position:relative;background:var(--mint)}
-.place-map .pinwrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--on-brand);display:grid;place-items:center}
-.place-map .pinwrap svg{width:20px;height:20px}
-.place-body{padding:18px 20px}
-.place-body .name{font-weight:700;font-size:1.04rem;letter-spacing:-.01em}
-.place-body .addr{color:var(--muted);font-size:15px;margin-top:2px}
 
 .price{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:24px 20px 20px;margin-top:16px}
 .price h3{margin-bottom:2px;font-size:22px}
@@ -898,6 +924,10 @@ const CSS_TRENER = `main{padding-bottom:64px}
 .rev.viac h3{margin-bottom:8px}
 .rev.viac p{color:var(--muted)}
 
+/* Na telefóne ide cenník hneď za úvod — cena je to, podľa čoho sa človek rozhoduje,
+   a v úvode už nie je (tá istá informácia nikdy dvakrát). */
+.split{display:flex;flex-direction:column}
+.split>.sec-cena{order:-1}
 .cta{padding:36px 24px 32px;margin-top:48px;text-align:center}
 .cta .row{display:grid;gap:10px;margin-top:22px}
 .cta .row .btn{width:100%}
@@ -920,9 +950,9 @@ body{padding-bottom:92px}
 @media (min-width:900px){
   body{padding-bottom:0}
   .dock{display:none}
-  main{padding-bottom:0}
+  main{padding-bottom:96px}
   .crumbs{margin:24px 0 24px}
-  .hero{grid-template-columns:440px 1fr;gap:0 56px;padding-bottom:96px;align-items:start}
+  .hero{grid-template-columns:440px 1fr;grid-template-rows:auto 1fr;gap:0 56px;padding-bottom:96px;align-items:start}
   .hero-photo{display:contents}
   .hero-shot{grid-column:1;grid-row:1 / span 2;height:440px;border-radius:var(--r-big)}
   .hero-shot.bez{height:440px}
@@ -935,19 +965,12 @@ body{padding-bottom:92px}
   .meta .rate svg{width:19px;height:19px}
   .club-line{margin-top:12px;font-size:17px}
   .verified{font-size:15px;margin-top:20px}
-  .stats{margin-top:28px}
-  .stat{padding:24px 22px}
-  .stat .num{font-size:2.2rem;line-height:1.15}
-  .stat .lbl{margin-top:4px;font-size:15px;line-height:1.45}
   .actions{display:flex}
-  .note{margin-top:18px}
   .split{display:grid;grid-template-columns:1fr 396px;gap:56px;align-items:start;padding-bottom:96px}
+  .split>.sec-cena{order:0}
   .sec{margin-top:0}
   .bio{font-size:1.06rem;margin-top:18px;max-width:34rem}
   .sub{margin:36px 0 12px}
-  .place{flex-direction:row;max-width:34rem}
-  .place-map{width:168px;flex:0 0 168px;height:auto}
-  .place-body{padding:22px 24px}
   .price{padding:28px 28px 26px;margin-top:0}
   .price .cap{margin-bottom:20px}
   .prow{padding:13px 0}
@@ -967,6 +990,8 @@ body{padding-bottom:92px}
   .qr .box{width:184px;height:184px;padding:12px}
   .qr .cap{margin-top:12px}
 }
+/* QR je pre toho, kto stránku číta na počítači. Na telefóne ho nemá čím naskenovať. */
+@media (max-width:900px),(hover:none){.cta .qr{display:none}.cta{grid-template-columns:1fr}}
 
 /* Okno „Otvoriť v appke" (počítač) a panel obchodu (telefón) */
 .ov{position:fixed;inset:0;background:rgba(24,25,24,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
@@ -1110,19 +1135,24 @@ function strankaTrenera(coach, ctx) {
   const poskytovatel = SPORT_POSKYTOVATEL[sportyKodmi[0]] || 'tréner';
   const miestoSlovo = miestoSlovoPre(sportyKodmi);
   const kurt = sluzba ? '' : kurtText(sportyKodmiSkoro, miestoSlovo);
-  const sportOznacenie = spojSpojkou(sportNazvy.map((n) => n.toLowerCase()));
+  // Titulok a náhľad odkazu: najviac dva športy, inak má tréner s 24 športmi
+  // titulok na 300 znakov a Google ho aj tak utne.
+  const sportOznacenie = spojSpojkou(sportNazvy.slice(0, 2).map((n) => n.toLowerCase()));
   // Eyebrow a popisy: pri športe „Tréning tenisu“, pri službe stací názov
-  // služby samotný — „Fyzioterapia“, nie „Tréning fyzioterapie“.
+  // služby samotný — „Fyzioterapia“, nie „Tréning fyzioterapie“. Najviac tri
+  // športy; zvyšok je v štítkoch pod „+N ďalších“.
+  const prveKody = sportyKodmi.slice(0, MAX_SPORTOV);
   const cinnost = sluzba
-    ? spojSpojkou(sportNazvy)
-    : `Tréning ${spojSpojkou(sportyKodmi.map((k) => SPORT_GENITIV[k]))}`;
+    ? spojSpojkou(sportNazvy.slice(0, MAX_SPORTOV))
+    : `Tréning ${spojSpojkou(prveKody.map((k) => SPORT_GENITIV[k]))}`;
+  const miesto = miestoTrenera(coach);
 
   const title = `${coach.name} – ${sportOznacenie}, ${coach.city} | Matchball`;
   const popisCasti = [
     `${coach.name} — ${cinnost.toLowerCase()} v meste ${coach.city}.`,
-    miestoTrenera(coach) ? `Kde: ${miestoAMesto(coach)}.` : '',
+    miesto ? `Kde: ${miestoAMesto(coach)}.` : '',
     `Cena ${c.lacnejsiePasmo ? 'od ' : ''}${suma(c.odCena, cur).replace('\u00a0', ' ')}${sluzba ? '' : ' za hodinu'}.`,
-    `${sluzba ? 'Objednanie' : 'Rezervácia'} v appke Matchball, platba priamo ${sluzba ? 'poskytovateľovi' : 'trénerovi'}.`,
+    `${sluzba ? 'Objednáš sa' : 'Tréning si rezervuješ'} v appke Matchball.`,
   ].filter(Boolean);
   const popis = popisCasti.join(' ').slice(0, 300);
 
@@ -1133,11 +1163,11 @@ function strankaTrenera(coach, ctx) {
     '@type': 'Person',
     name: coach.name,
     url,
-    jobTitle: sluzba ? velkePismeno(poskytovatel) : `Tréner ${spojSpojkou(sportyKodmi.map((k) => SPORT_GENITIV[k]))}`,
+    jobTitle: sluzba ? velkePismeno(poskytovatel) : `Tréner ${spojSpojkou(prveKody.map((k) => SPORT_GENITIV[k]))}`,
     address: { '@type': 'PostalAddress', addressLocality: coach.city, addressCountry: cur === 'CZK' ? 'CZ' : 'SK' },
     ...(maFotku ? { image: `${WEB_ORIGIN}${fotka}` } : {}),
     ...(coach.bio ? { description: String(coach.bio).slice(0, 600) } : {}),
-    ...(miestoTrenera(coach) ? { workLocation: { '@type': 'Place', name: miestoTrenera(coach) } } : {}),
+    ...(miesto ? { workLocation: { '@type': 'Place', name: miesto } } : {}),
     ...(pocetHodnoteni > 0 && rating > 0 ? {
       aggregateRating: {
         '@type': 'AggregateRating',
@@ -1152,14 +1182,19 @@ function strankaTrenera(coach, ctx) {
   const qrVelky = qrSvg(zdielanyUrl, { size: 164, label: `QR kód na profil: ${coach.name}` });
   const qrMaly = qrSvg(zdielanyUrl, { size: 132, label: `QR kód na profil: ${coach.name}` });
 
-  const staty = [];
-  if (Number(coach.completed_lessons) > 0) {
-    staty.push({ num: String(coach.completed_lessons), lbl: sluzba ? 'odbavených klientov' : 'odtrénovaných tréningov' });
-  }
-  staty.push({
-    num: `${c.lacnejsiePasmo ? 'od ' : ''}${suma(c.odCena, cur)}`,
-    lbl: sluzba ? 'za úkon' : 'za hodinu tréningu',
-  });
+  // Úvod už nemá dlaždice s cenou a počtom tréningov: cena je v Cenníku
+  // a počet tréningov v riadku pod menom — tá istá informácia nikdy dvakrát.
+  // Z toho istého dôvodu zmizol blok „Kde trénujem“: zopakoval by riadok
+  // s miestom v úvode a adresu navyše dáta nemajú (RPC vydáva len
+  // `training_location`). Keď pribudne adresa, patrí sem.
+
+  // Štítky športov len pri viacerých športoch (jeden šport je v nadpise).
+  // Prvé tri sú vidno, zvyšok sa rozbalí z „+N ďalších“.
+  const stitky = sportyKodmi.length > 1
+    ? `<div class="pills" style="margin-top:14px">${prveKody.map((k) => sportPillHtml(k, 'pill pill-soft pill-sport')).join('')}${sportyKodmi.length > MAX_SPORTOV
+      ? `<details class="sporty-viac"><summary>+${sportyKodmi.length - MAX_SPORTOV} ďalších</summary><div class="pills">${sportyKodmi.slice(MAX_SPORTOV).map((k) => sportPillHtml(k, 'pill pill-soft pill-sport')).join('')}</div></details>`
+      : ''}</div>`
+    : '';
 
   const metaCasti = [];
   if (pocetHodnoteni > 0 && rating > 0) {
@@ -1231,24 +1266,20 @@ ${hlavicka('treneri')}
       </div>
       <div class="hero-cap">
         <h1>${esc(coach.name)}</h1>
-        <p class="cinnost">${esc(cinnost)} · ${esc(coach.city)}</p>
+        <p class="cinnost">${esc(cinnost)}${miesto ? '' : ` · ${esc(coach.city)}`}</p>
         ${meta ? `<div class="meta">${meta}</div>` : ''}
       </div>
     </div>
 
     <div class="hero-body">
-      ${miestoTrenera(coach) ? `<div class="club-line">${IKONA.pin}${esc(miestoAMesto(coach))}</div>` : ''}
-      <div class="pills" style="margin-top:14px">${sportyKodmi.map((k) => sportPillHtml(k, 'pill pill-soft pill-sport')).join('')}</div>
+      ${miesto ? `<div class="club-line">${IKONA.pin}${esc(miestoAMesto(coach))}</div>` : ''}
+      ${stitky}
       ${coach.verified ? `<div class="verified">${IKONA.fajka}Overený ${esc(poskytovatel)}</div>` : ''}
-      <div class="stats n${staty.length}" style="--n:${staty.length}">
-        ${staty.map((s) => `<div class="stat"><div class="num">${s.num}</div><div class="lbl">${s.lbl}</div></div>`).join('\n        ')}
-      </div>
       <div class="actions">
         <button class="btn btn-brand" type="button" data-otvor="rezervovat">${IKONA.kalendar}${sluzba ? 'Objednaj sa' : 'Rezervuj tréning'}</button>
         <button class="btn btn-line" type="button" data-otvor="sprava">${IKONA.sprava}Napíš správu</button>
         <button class="icon-btn" type="button" id="zdielat" title="Zdieľať profil" aria-label="Zdieľať profil">${IKONA.zdielat}</button>
       </div>
-      <p class="note">${sluzba ? 'Objednávaš sa' : 'Rezervuješ'} v appke Matchball. ${sluzba ? 'Poskytovateľovi' : 'Trénerovi'} platíš priamo, QR prevodom alebo v hotovosti.</p>
     </div>
   </div>
 
@@ -1256,17 +1287,9 @@ ${hlavicka('treneri')}
     <div>
       ${coach.bio ? `<div class="sec"><h2>O mne</h2><p class="bio">${esc(coach.bio)}</p></div>` : ''}
       ${pracovnyCas ? `<p class="sub">${sluzba ? 'Kedy ordinujem' : 'Kedy trénujem'}</p><div class="pills"><span class="pill">${pracovnyCas}</span></div>` : ''}
-      ${miestoTrenera(coach) ? `<p class="sub" id="miesto">${sluzba ? 'Kde ma nájdeš' : 'Kde trénujem'}</p>
-      <div class="place">
-        <div class="place-map"><div class="pinwrap">${IKONA.pin}</div></div>
-        <div class="place-body">
-          <div class="name">${esc(miestoTrenera(coach))}</div>
-          <div class="addr">${esc(coach.city)}</div>
-        </div>
-      </div>` : ''}
     </div>
 
-    <div class="sec">
+    <div class="sec sec-cena">
       <div class="price">
         <h3>Cenník</h3>
         <p class="cap">${sluzba ? 'za úkon' : 'za hodinu'}</p>
@@ -1493,9 +1516,7 @@ function skriptTrenera(coach, zdielanyUrl) {
 //  Adresár trénerov — CSS a HTML
 // ═══════════════════════════════════════════════════════════════════════════
 
-const CSS_ZOZNAM = `.sec-head{padding:24px 0 28px;max-width:44rem}
-.sec-head .lead{margin-top:16px}
-/* Filter: riadky výberu (šport, mesto) a riadok nástrojov. Čipy sú odkazy na
+const CSS_ZOZNAM = `/* Filter: riadky výberu (šport, mesto) a riadok nástrojov. Čipy sú odkazy na
    hotové podstránky, takže fungujú aj bez JavaScriptu. */
 .filters{display:grid;gap:14px;padding:18px 18px 16px;background:var(--surface);border:1px solid var(--line);
   border-radius:var(--r-card);margin-bottom:24px}
@@ -1576,14 +1597,16 @@ const CSS_ZOZNAM = `.sec-head{padding:24px 0 28px;max-width:44rem}
 .coach-photo .portret{width:100%;height:100%;object-fit:cover;object-position:center 22%}
 .coach-photo .inic{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;
   background:var(--brand);color:var(--on-brand);font-size:1.8rem;font-weight:700;letter-spacing:-.02em}
-.badge-verified{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:6px;
-  padding:6px 12px 6px 9px;border-radius:999px;background:var(--mint);color:var(--brand-text);font-size:13px;font-weight:600}
-.badge-verified svg{width:13px;height:13px;flex:0 0 13px}
+/* „Overený“ je riadok pod menom, nie odznak na fotke — na logu klubu by ho prekryl. */
+.coach-overeny{display:flex;align-items:center;gap:6px;margin-top:4px;color:var(--brand-text);font-size:14px;font-weight:600}
+.coach-overeny svg{width:14px;height:14px;flex:0 0 14px}
 .coach-body{padding:18px 22px 22px;display:flex;flex-direction:column;flex:1}
 .coach-sport{font-size:14px;font-weight:600;color:var(--brand-text);line-height:1.45;margin-bottom:6px}
-.coach-card h3 a::after{content:"";position:absolute;inset:0;z-index:1}
-.coach-card h3 a:focus-visible{outline:none}
-.coach-card:has(h3 a:focus-visible){outline:3px solid var(--brand-text);outline-offset:3px}
+/* Meno je h2 na zozname trénerov a h3 pod nadpisom sekcie na stránke mesta. */
+.coach-card :is(h2,h3){font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.coach-card :is(h2,h3) a::after{content:"";position:absolute;inset:0;z-index:1}
+.coach-card :is(h2,h3) a:focus-visible{outline:none}
+.coach-card:has(:is(h2,h3) a:focus-visible){outline:3px solid var(--brand-text);outline-offset:3px}
 .coach-meta{margin-top:6px;color:var(--muted);font-size:15px;line-height:1.5}
 .coach-meta b{color:var(--ink);font-weight:600}
 .coach-meta .hv{color:var(--brand-text)}
@@ -1631,8 +1654,6 @@ const CSS_ZOZNAM = `.sec-head{padding:24px 0 28px;max-width:44rem}
 .cta-dark-note{color:#fff;opacity:.92;font-size:15px;margin-top:14px}
 
 @media (min-width:900px){
-  .sec-head{padding:40px 0 40px}
-  .sec-head .lead{margin-top:20px}
   .filters{padding:20px 24px;margin-bottom:32px;gap:16px}
   .fbar{margin-bottom:32px;gap:12px}
   .vsetky{margin-bottom:96px}
@@ -1645,6 +1666,61 @@ const CSS_ZOZNAM = `.sec-head{padding:24px 0 28px;max-width:44rem}
   .cta-dark-actions{display:flex;gap:12px}
   .empty{padding:48px 40px;margin-bottom:96px}
 }`;
+
+// ═══════════════════════════════════════════════════════════════════════════
+//  Hlavička zoznamu — zelený panel s jednou snímkou appky
+//
+//  Rovnaká tvár ako hlavná stránka (DESIGN.md): plocha `--brand`, polomer 40,
+//  biely nadpis a jedna veta, vedľa skutočná snímka appky 2.0 v naklonenom
+//  iPhone. Telefón vybieha za spodný okraj panela, na telefóne je menší
+//  a orezaný. Používajú ju všetky zoznamy: tréneri, skupiny, mestá.
+// ═══════════════════════════════════════════════════════════════════════════
+
+const CSS_HLAVA_ZOZNAMU = `.lhead{display:grid;grid-template-columns:minmax(0,1fr);background:var(--brand);color:var(--on-brand);
+  border-radius:var(--r-big);overflow:hidden;overflow:clip;isolation:isolate;margin:4px 0 32px}
+.lhead-text{padding:36px 24px 4px;min-width:0}
+.lhead h1{color:#fff;overflow-wrap:anywhere}
+.lhead .lead{color:#fff;opacity:.94;margin-top:14px;max-width:26em}
+.lhead-media{position:relative;display:flex;justify-content:center;align-items:flex-start;height:250px;padding:28px 20px 0;
+  overflow:hidden;overflow:clip}
+/* Telefón — ten istý komponent ako na hlavnej stránke (index.html .phone). */
+.lhead .phone{position:relative;flex:none;width:min(220px,62%);background:#0A0B0A;border-radius:44px;padding:8px;
+  box-shadow:0 0 0 1.5px #5E635E,0 0 0 3px #1B1D1B,-28px 44px 60px -18px rgba(0,22,8,.55),-6px 10px 18px -6px rgba(0,22,8,.35);
+  transform:perspective(1800px) rotateY(-14deg) rotateX(5deg) rotate(6deg);transform-origin:50% 35%}
+.lhead .phone img{display:block;width:100%;height:auto;border-radius:36px;background:#F5F5F5}
+.lhead .phone::before{content:"";position:absolute;left:-4px;top:19%;width:3px;height:6%;border-radius:2px 0 0 2px;background:#2E312E}
+.lhead .phone::after{content:"";position:absolute;right:-4px;top:26%;width:3px;height:10%;border-radius:0 2px 2px 0;background:#2E312E}
+.lhead :focus-visible{outline-color:#fff}
+@media (min-width:900px){
+  .lhead{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);margin:8px 0 48px}
+  .lhead-text{padding:64px 0 64px 64px;align-self:center}
+  .lhead .lead{margin-top:18px}
+  .lhead-media{height:100%;min-height:340px;max-height:400px;padding-top:48px}
+  .lhead .phone{width:min(250px,82%);border-radius:50px;padding:9px}
+  .lhead .phone img{border-radius:41px}
+}
+@media (max-width:560px){.lhead{border-radius:32px}.lhead-text{padding:32px 22px 0}}`;
+
+/**
+ * Zelená hlavička zoznamu. `obrazok` je jedna z `img/v2-*.webp` (560 px šírka,
+ * výška podľa snímky), `alt` hovorí, čo je na snímke — je to obsah, nie ozdoba.
+ */
+function hlavickaZoznamu({ nadpis, veta, obrazok, alt, vyska = 1217 }) {
+  return `<header class="lhead">
+    <div class="lhead-text">
+      <h1>${esc(nadpis)}</h1>
+      <p class="lead">${esc(veta)}</p>
+    </div>
+    <div class="lhead-media">
+      <div class="phone"><img src="${obrazok}" alt="${esc(alt)}" width="560" height="${vyska}" decoding="async" fetchpriority="high"></div>
+    </div>
+  </header>`;
+}
+
+// Snímky appky pre jednotlivé zoznamy (alt ako na hlavnej stránke).
+const SNIMKA_TRENERI = { obrazok: '/img/v2-trener.webp', alt: 'Appka: profil trénerky s hodnotením, voľnými časmi a tlačidlom Rezervovať' };
+const SNIMKA_SKUPINY = { obrazok: '/img/v2-skupiny.webp', alt: 'Appka: zoznam skupín v meste s najbližším termínom a voľnými miestami' };
+const SNIMKA_MESTA = { obrazok: '/img/v2-ludia.webp', alt: 'Appka: ľudia v tvojom okolí s fotkou, športom a tlačidlom Pridať' };
 
 /** Tri kroky pod zoznamom: `kroky` sú trojice [nadpis, veta]. */
 function akoToFunguje(kroky) {
@@ -1671,7 +1747,7 @@ function inicialy(meno) {
   return pismena.join('');
 }
 
-function kartaTrenera(coach) {
+function kartaTrenera(coach, nadpisTag = 'h2') {
   const cur = coach.currency === 'CZK' ? 'CZK' : 'EUR';
   const sportyKodmi = sportyOf(coach);
   const c = cennik(coach, sportyKodmi);
@@ -1682,7 +1758,11 @@ function kartaTrenera(coach) {
   // Šport stojí na karte VŽDY: appka má 42 športov a „tréner" bez športu nič
   // nehovorí (kedysi sa tenis ako jediný šport nevypisoval). Je to text nad
   // menom, nie štítky — pri piatich športoch by z nich bola polovica karty.
-  const sportyText = sportyKodmi.map((k) => SPORT_NAZOV[k]).filter(Boolean).join(' · ');
+  // Najviac tri športy a „+N“ — pri 24 športoch by ich zoznam zabral pol karty.
+  const sportyText = [
+    ...sportyKodmi.slice(0, MAX_SPORTOV).map((k) => SPORT_NAZOV[k]).filter(Boolean),
+    ...(sportyKodmi.length > MAX_SPORTOV ? [`+${sportyKodmi.length - MAX_SPORTOV}`] : []),
+  ].join(' · ');
 
   const metaCasti = [];
   if (pocetH > 0 && rating > 0) metaCasti.push(`<span class="hv" aria-hidden="true">★</span> <b>${hodnotenie(rating)}</b> (${pocetH})`);
@@ -1704,11 +1784,11 @@ function kartaTrenera(coach) {
           ${maFotku
     ? `<img class="portret" src="${url}${coach.fotoSubor}" alt="" width="600" height="600" loading="lazy" decoding="async">`
     : `<span class="inic" aria-hidden="true">${esc(inicialy(coach.name))}</span>`}
-          ${coach.verified ? `<span class="badge-verified">${IKONA.fajka}Overený ${SPORT_POSKYTOVATEL[sportyKodmi[0]] || 'tréner'}</span>` : ''}
         </div>
         <div class="coach-body">
           <p class="coach-sport">${esc(sportyText)}</p>
-          <h3><a href="${url}">${esc(coach.name)}</a></h3>
+          <${nadpisTag}><a href="${url}">${esc(coach.name)}</a></${nadpisTag}>
+          ${coach.verified ? `<p class="coach-overeny">${IKONA.fajka}Overený ${SPORT_POSKYTOVATEL[sportyKodmi[0]] || 'tréner'}</p>` : ''}
           <p class="coach-meta">${metaCasti.join(' · ')}</p>
           <div class="coach-foot">
             <div class="coach-price"><b>${c.lacnejsiePasmo ? 'od ' : ''}${suma(c.odCena, cur)}</b><span>${c.sluzba ? 'za úkon' : 'za hodinu'}</span></div>
@@ -1735,18 +1815,18 @@ function strankaZoznamu({ mesto, sport, coaches, ostatneMesta, sportyVScope, spo
   const predpona = sportSlug ? `/treneri/${sportSlug}` : '/treneri';
   const url = jeMesto ? `${WEB_ORIGIN}${predpona}/${mesto.slug}/` : `${WEB_ORIGIN}${predpona}/`;
   const nadpis = sport
-    ? (jeMesto ? `Tréneri ${sportGenitiv} — ${mesto.name}` : `Tréneri ${sportGenitiv}`)
-    : (jeMesto ? `Tréneri — ${mesto.name}` : 'Tréneri');
+    ? (jeMesto ? `Tréneri ${sportGenitiv} ${vMeste(mesto)}` : `Tréneri ${sportGenitiv}`)
+    : (jeMesto ? `Tréneri ${vMeste(mesto)}` : 'Tréneri');
   const title = sport
     ? (jeMesto ? `Tréneri ${sportGenitiv} ${mesto.name} | Matchball` : `Tréneri ${sportGenitiv} na Slovensku a v Česku | Matchball`)
     : (jeMesto ? `Tréneri ${mesto.name} | Matchball` : 'Tréneri na Slovensku a v Česku | Matchball');
   const popis = sport
     ? (jeMesto
-      ? `${n} ${pocet(n, `tréner ${sportGenitiv}`, `tréneri ${sportGenitiv}`, `trénerov ${sportGenitiv}`)} v meste ${mesto.name}. Vyber si podľa hodnotenia a ceny, rezervuj termín v appke Matchball a zaplať trénerovi priamo.`
-      : `Tréneri ${sportGenitiv}, ktorých si vieš rezervovať cez appku Matchball. Vyber si podľa mesta, hodnotenia a ceny — trénerovi platíš priamo.`)
+      ? `${n} ${pocet(n, `tréner ${sportGenitiv}`, `tréneri ${sportGenitiv}`, `trénerov ${sportGenitiv}`)} v meste ${mesto.name}. Pozri si profily a hodnotenia a rezervuj si termín v appke Matchball.`
+      : `Tréneri ${sportGenitiv}, ktorých si vieš rezervovať cez appku Matchball. Vyber si podľa mesta a hodnotenia, rezervácia trvá minútu.`)
     : (jeMesto
-      ? `${n} ${pocet(n, 'tréner', 'tréneri', 'trénerov')} v meste ${mesto.name}. Vyber si podľa hodnotenia a ceny, rezervuj termín v appke Matchball a zaplať trénerovi priamo.`
-      : 'Tréneri, ktorých si vieš rezervovať cez appku Matchball. Vyber si podľa mesta, hodnotenia a ceny — trénerovi platíš priamo.');
+      ? `${n} ${pocet(n, 'tréner', 'tréneri', 'trénerov')} v meste ${mesto.name}. Pozri si profily a hodnotenia a rezervuj si termín v appke Matchball.`
+      : 'Tréneri, ktorých si vieš rezervovať cez appku Matchball. Vyber si podľa športu, mesta a hodnotenia, rezervácia trvá minútu.');
 
   // Veta pod nadpisom. Nie je to `popis`: ten je písaný pre výsledok vo
   // vyhľadávači (kľúčové slová, celá ponuka v jednej vete), kým tu už človek
@@ -1754,8 +1834,10 @@ function strankaZoznamu({ mesto, sport, coaches, ostatneMesta, sportyVScope, spo
   const koho = sport ? `trénera ${sportGenitiv}` : 'trénera';
   const uvod = n > 0
     ? (jeMesto
-      ? `Hľadáš ${koho} v meste ${mesto.name}? Tu sú všetci, aj s cenníkom a hodnoteniami.`
-      : `Hľadáš ${koho}? Vyber si mesto a pozri si cenník aj hodnotenia skôr, než niekomu napíšeš.`)
+      ? `Vyber si ${koho} ${vMeste(mesto)}. Rezervácia v appke trvá minútu.`
+      : (sport
+        ? `Vyber si ${koho} podľa mesta. Rezervácia v appke trvá minútu.`
+        : 'Vyber si trénera podľa športu a mesta. Rezervácia v appke trvá minútu.'))
     : (jeMesto
       ? `V meste ${mesto.name} tu zatiaľ ${koho} nemáme. Pribúdajú — skús iné mesto nižšie.`
       : `Verejnú stránku tu zatiaľ ${koho} nemá. Prví pribúdajú, skús to o pár dní.`);
@@ -1895,6 +1977,7 @@ ${PISMO}
 <style>
 ${CSS_ZAKLAD}
 ${CSS_ZOZNAM}
+${CSS_HLAVA_ZOZNAMU}
 </style>
 <script type="application/ld+json">${json(ld)}</script>
 <script src="/m.js" defer></script>
@@ -1907,25 +1990,22 @@ ${hlavicka('treneri')}
   <nav class="crumbs" aria-label="Drobčeková navigácia">
     ${crumbCasti.join('\n    ')}
   </nav>
-  <header class="sec-head">
-    <h1>${esc(nadpis)}</h1>
-    <p class="lead">${esc(uvod)}</p>
-  </header>
+  ${hlavickaZoznamu({ nadpis, veta: uvod, ...SNIMKA_TRENERI })}
 
   ${n > 0 ? `${filter}
 
   <p class="pocet-vysledkov"><span id="pocet-vysledkov">${n} ${pocet(n, 'tréner', 'tréneri', 'trénerov')}</span>${vyber ? ` · ${esc(vyber)}` : ''}</p>
 
   <div class="grid-coaches" id="mriezka">
-      ${coaches.map(kartaTrenera).join('\n      ')}
+      ${coaches.map((c) => kartaTrenera(c, 'h2')).join('\n      ')}
   </div>
   <p class="prazdno" id="ziadne" hidden>V tomto výbere nikto nie je. Skús vypnúť „Len overení“.</p>`
     : prazdny}
 
   ${n > 0 ? akoToFunguje([
-    ['Vyber si trénera', 'Pozri si šport, mesto, cenník aj hodnotenia. Všetko vidíš hneď tu, bez appky.'],
+    ['Vyber si trénera', 'Pozri si šport, mesto aj hodnotenia. Všetko vidíš hneď tu, bez appky.'],
     ['Pošli žiadosť o termín', 'V appke vyberieš deň, čas a počet hráčov. Trvá to minútu.'],
-    ['Tréner potvrdí', 'Dozvieš sa to hneď. Trénerovi platíš priamo, QR prevodom alebo v hotovosti.'],
+    ['Tréner potvrdí', 'Odpoveď príde hneď a termín ti naskočí v kalendári.'],
   ]) : ''}
 
   ${mestaPills && !vyberMesta ? `<section class="cities-block">
@@ -1939,14 +2019,14 @@ ${hlavicka('treneri')}
 
   ${krizovyOdkaz(
     jeMesto && skupinyMesta?.has(mesto.slug) ? `/skupiny/${mesto.slug}/` : '/skupiny/',
-    jeMesto ? `Hľadáš skupinu? Pozri si skupiny v meste ${mesto.name}` : 'Hľadáš skupinu, nie trénera?',
+    jeMesto ? `Hľadáš skupinu? Pozri si skupiny ${vMeste(mesto)}` : 'Hľadáš skupinu, nie trénera?',
     'Skupiny hrávajú pravidelne a berú nových hráčov.',
   )}
 
   <section class="cta-dark">
     <div class="cta-dark-text">
       <h2>Rezervuj si tréning.</h2>
-      <p class="lead">Stiahni si Matchball, vyber termín a trénerovi zaplať priamo, QR prevodom alebo v hotovosti.</p>
+      <p class="lead">Stiahni si Matchball a vyber si termín, ktorý ti sedí.</p>
       <p class="cta-dark-note">Trénuješ? Založ si v appke profil a pridaj fotku alebo pár viet o sebe. Po schválení ti verejná stránka vznikne sama.</p>
     </div>
     <div class="cta-dark-actions">
@@ -2048,7 +2128,7 @@ const CSS_SKUPINY = `.city-groups{margin-bottom:64px}
 .group-sport{font-size:14px;font-weight:600;color:var(--brand-text);line-height:1.45;margin-bottom:12px}
 .city-groups[hidden]{display:none}
 .group-head{display:flex;align-items:center;gap:14px}
-.group-head h3{overflow-wrap:anywhere}
+.group-head :is(h2,h3){overflow-wrap:anywhere;font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
 .group-avatar{width:58px;height:58px;flex:0 0 58px;border-radius:50%;object-fit:cover;background:var(--mint)}
 .group-avatar.znak{display:grid;place-items:center;color:var(--brand-text)}
 .group-avatar.znak svg{width:26px;height:26px}
@@ -2085,7 +2165,7 @@ function miestoText(g) {
   return (g.next_venue || '').trim() || null;
 }
 
-function kartaSkupiny(g) {
+function kartaSkupiny(g, nadpisTag = 'h3') {
   // Fotka skupiny (407), bez nej ikona športu na mätovom kruhu. Maskoti
   // (avatary zo starej zbierky) sa od 26. 11. 2026 nikde neukazujú ako
   // náhrada fotky — v appke ani tu. Organizátor len so svojou fotkou (408).
@@ -2107,7 +2187,7 @@ function kartaSkupiny(g) {
     ? `<img class="group-avatar" src="${foto}" alt="" width="224" height="224" loading="lazy">`
     : `<span class="group-avatar znak" aria-hidden="true">${ikonaPreSport(g.sport)}</span>`}
           <div>
-            <h3>${esc(g.name)}</h3>
+            <${nadpisTag}>${esc(g.name)}</${nadpisTag}>
             ${miesto ? `<p class="group-when">${miesto}</p>` : ''}
           </div>
         </div>
@@ -2139,7 +2219,7 @@ function strankaSkupin({ mesto, mestaPodla, maTrenerov }) {
   // Nadpis hovorí to isté slovo ako appka, hlavička aj pätička: skupina.
   // `title` a `description` nižšie držia aj „sparingové skupiny" — to je
   // to, čo ľudia píšu do vyhľadávača, a stránka o ten nález prísť nemá.
-  const nadpis = jeMesto ? `Skupiny — ${mesto.name}` : 'Skupiny';
+  const nadpis = jeMesto ? `Skupiny ${vMeste(mesto)}` : 'Skupiny';
   const title = jeMesto
     ? `Sparingové skupiny ${mesto.name} | Matchball`
     : 'Sparingové skupiny na Slovensku a v Česku | Matchball';
@@ -2157,8 +2237,8 @@ function strankaSkupin({ mesto, mestaPodla, maTrenerov }) {
   // skupiny", ktoré ľudia hľadajú), `uvod` človeku, ktorý už na stránke stojí.
   const uvod = n > 0
     ? (jeMesto
-      ? `Hľadáš skupinu v meste ${mesto.name}? Tieto hrávajú pravidelne a berú nových. Deň, čas aj úroveň vidíš vopred.`
-      : 'Hľadáš skupinu na šport? Tieto hrávajú pravidelne a berú nových hráčov. Vyber si mesto a pozri sa, kedy hrajú.')
+      ? 'Hrávajú pravidelne a berú nových hráčov. Deň, čas aj úroveň vidíš vopred.'
+      : 'Hrávajú pravidelne a berú nových hráčov. Vyber si mesto a pozri sa, kedy hrajú.')
     : (jeMesto
       ? `V meste ${mesto.name} zatiaľ skupinu nemáme. Založ svoju v appke a nechaj ju nájsť ďalších hráčov.`
       : 'Skupiny tu zatiaľ len vznikajú. Založ svoju v appke a nechaj ju nájsť ďalších hráčov.');
@@ -2249,12 +2329,12 @@ function strankaSkupin({ mesto, mestaPodla, maTrenerov }) {
 
   const sekcie = jeMesto
     ? `<div class="grid-groups solo">
-      ${skupiny.map(kartaSkupiny).join('\n      ')}
+      ${skupiny.map((g) => kartaSkupiny(g, 'h2')).join('\n      ')}
   </div>`
     : mestaPodla.map((m) => `<section class="city-groups">
     <h2>${esc(m.name)} <span>${pocetSkupin(m.skupiny.length)}</span></h2>
     <div class="grid-groups">
-      ${m.skupiny.map(kartaSkupiny).join('\n      ')}
+      ${m.skupiny.map((g) => kartaSkupiny(g, 'h3')).join('\n      ')}
     </div>
   </section>`).join('\n\n  ');
 
@@ -2278,6 +2358,7 @@ ${PISMO}
 <style>
 ${CSS_ZAKLAD}
 ${CSS_ZOZNAM}
+${CSS_HLAVA_ZOZNAMU}
 ${CSS_SKUPINY}
 </style>
 <script type="application/ld+json">${json(ld)}</script>
@@ -2295,10 +2376,7 @@ ${hlavicka('skupiny')}
     <span class="sep" aria-hidden="true">›</span>
     <span class="now" aria-current="page">${esc(mesto.name)}</span>` : '<span class="now" aria-current="page">Skupiny</span>'}
   </nav>
-  <header class="sec-head">
-    <h1>${esc(nadpis)}</h1>
-    <p class="lead">${esc(uvod)}</p>
-  </header>
+  ${hlavickaZoznamu({ nadpis, veta: uvod, ...SNIMKA_SKUPINY })}
 
   ${n > 0 ? `${filter}
   ${sekcie}` : prazdny}
@@ -2306,7 +2384,7 @@ ${hlavicka('skupiny')}
   ${n > 0 ? akoToFunguje([
     ['Nájdi skupinu', 'Pozri si deň, čas a úroveň. Hraj tam, kde ti to sadne.'],
     ['Požiadaj o členstvo', 'Organizátor žiadosť prijme a si v skupine aj v jej chate.'],
-    ['Hrajte', 'Kurt zaplatí jeden, ostatní mu pošlú svoje podiely cez QR ešte v šatni.'],
+    ['Hrajte', 'Termín aj chat máte v appke na jednom mieste.'],
   ]) : ''}
 
   ${mestaPills ? `<section class="cities-block">
@@ -2318,7 +2396,7 @@ ${hlavicka('skupiny')}
 
   ${krizovyOdkaz(
     jeMesto && maTrenerov ? `/treneri/${mesto.slug}/` : '/treneri/',
-    jeMesto ? `Chceš sa zlepšiť? Pozri si trénerov v meste ${mesto.name}` : 'Chceš sa zlepšiť?',
+    jeMesto ? `Chceš sa zlepšiť? Pozri si trénerov ${vMeste(mesto)}` : 'Chceš sa zlepšiť?',
     'Tréner ti ukáže, čo v hre opraviť. Termín si rezervuješ v appke.',
   )}
 
@@ -2328,7 +2406,7 @@ ${hlavicka('skupiny')}
       <p class="lead">${n > 0
     ? 'Otvor v appke Hľadať › Skupiny, pošli žiadosť o členstvo a hraj.'
     : 'Otvor v appke Skupiny, založ novú a pozvi, s kým hrávaš. Ďalší si ťa nájdu sami.'}</p>
-      <p class="cta-dark-note">Cez Matchball v skupine neprejde ani cent — svoj podiel pošleš organizátorovi priamo.</p>
+      <p class="cta-dark-note">Pridať sa je zadarmo.</p>
     </div>
     <div class="cta-dark-actions">
       <a class="btn btn-store" href="${APP_STORE}">${IKONA.apple}Stiahnuť pre iPhone</a>
@@ -2449,10 +2527,10 @@ function miestoTrenera(coach) {
   const p = String(coach.training_location || '').replace(/\s+/g, ' ').trim();
   const c = String(coach.city || '').replace(/\s+/g, ' ').trim();
   if (!p) return null;
-  if (!c) return p;
+  if (!c) return bezEmoji(p) || null;
   if (toIsteMesto(normMiesto(p), normMiesto(c))) return null;
   const slovaMesta = normMiesto(c).split(' ');
-  const casti = p.split(',').map((cast) => orezOddelovace(bezMestaVCasti(cast.trim(), slovaMesta))).filter(Boolean);
+  const casti = bezEmoji(p).split(',').map((cast) => orezOddelovace(bezMestaVCasti(cast.trim(), slovaMesta))).filter(Boolean);
   return casti.length ? casti.join(', ') : null;
 }
 
@@ -2491,7 +2569,7 @@ const CSS_MESTO = `.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1
 .mesta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-bottom:64px}
 .mesto-karta{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:20px 22px}
 .mesto-karta:hover{border-color:var(--brand-text)}
-.mesto-karta h3{font-size:22px}
+.mesto-karta h2{font-size:22px;line-height:1.25}
 .mesto-karta p{color:var(--muted);margin-top:6px;font-size:15px}
 .mesto-karta .sp{color:var(--brand-text);font-weight:600;font-size:14px;margin-top:12px}
 
@@ -2561,20 +2639,6 @@ function faqLd(otazky) {
   };
 }
 
-/** Rozpätie cien trénerov v meste („18 až 25 €"), alebo null. */
-function rozpatieCien(coaches) {
-  const ceny = coaches
-    .filter((c) => !jeSluzba(sportyOf(c)))
-    .map((c) => ({ cena: cennik(c, sportyOf(c)).odCena, cur: c.currency === 'CZK' ? 'CZK' : 'EUR' }))
-    .filter((x) => Number.isFinite(x.cena) && x.cena > 0);
-  if (!ceny.length) return null;
-  const cur = ceny[0].cur;
-  const zMeny = ceny.filter((x) => x.cur === cur).map((x) => x.cena);
-  const min = Math.min(...zMeny);
-  const max = Math.max(...zMeny);
-  return min === max ? suma(min, cur) : `${suma(min, cur).replace(/\s*(€|Kč|CZK)$/, '')} až ${suma(max, cur)}`;
-}
-
 function strankaMesta({ mesto, coaches, skupiny, maChat }) {
   const url = `${WEB_ORIGIN}/mesta/${mesto.slug}/`;
   const kde = vMeste(mesto);
@@ -2589,9 +2653,10 @@ function strankaMesta({ mesto, coaches, skupiny, maChat }) {
   if (nS) casti.push(pocetSkupin(nS));
   const popis = `${casti.join(' a ')} ${kde}${nSp ? ` — ${sportyKody.slice(0, 4).map((k) => SPORT_NAZOV[k].toLowerCase()).join(', ')}${nSp > 4 ? ' a ďalšie' : ''}` : ''}. Nájdi trénera, skupinu alebo ľudí na šport v appke Matchball, zadarmo.`;
 
-  const ceny = rozpatieCien(coaches);
   const otazky = [];
-  if (ceny) otazky.push([`Koľko stojí tréner ${kde}?`, `Tréneri na Matchballe ${kde} berú ${ceny} za hodinu. Platíš priamo trénerovi, QR prevodom alebo v hotovosti.`]);
+  // Hráč na webe o platení nečíta (Martin, 3. 12. 2026) — namiesto „Koľko
+  // stojí tréner…" je otázka, ako sa k tréningu dostane.
+  if (nT) otazky.push([`Ako si rezervujem tréning ${kde}?`, 'V appke vyberieš trénera, deň a čas. Tréner termín potvrdí.']);
   otazky.push([`Ako nájdem ${kde} niekoho na šport?`, `Stiahni si Matchball, vyber šport a mesto. Uvidíš trénerov, skupiny aj ľudí, ktorí hrajú to isté${maChat ? `, a môžeš napísať do chatu ${mesto.name}` : ''}. Všetko je zadarmo.`]);
   otazky.push(['Môžem založiť vlastnú skupinu?', `Áno. V appke ťukni na Založiť skupinu, vyber šport, miesto a čas. Kto sa chce pridať, pošle žiadosť a ty ho prijmeš.`]);
 
@@ -2644,7 +2709,7 @@ function strankaMesta({ mesto, coaches, skupiny, maChat }) {
     faqLd(otazky),
   ];
 
-  return `${hlavaDokumentu({ title, popis, url, ogNadpis: nadpis, css: `${CSS_ZOZNAM}\n${CSS_SKUPINY}\n${CSS_MESTO}`, ld })}
+  return `${hlavaDokumentu({ title, popis, url, ogNadpis: nadpis, css: `${CSS_ZOZNAM}\n${CSS_HLAVA_ZOZNAMU}\n${CSS_SKUPINY}\n${CSS_MESTO}`, ld })}
 <body>
 <a class="skip" href="#obsah">Preskočiť na obsah</a>
 ${hlavicka('mesta')}
@@ -2657,10 +2722,7 @@ ${hlavicka('mesta')}
     ${sep}
     <span class="now" aria-current="page">${esc(mesto.name)}</span>
   </nav>
-  <header class="sec-head">
-    <h1>${esc(nadpis)}</h1>
-    <p class="lead">Tréneri, skupiny a ľudia, s ktorými si zahráš. Všetko ${esc(kde)} na jednom mieste.</p>
-  </header>
+  ${hlavickaZoznamu({ nadpis, veta: `Tréneri, skupiny a ľudia, s ktorými si zahráš. Všetko ${kde} na jednom mieste.`, ...SNIMKA_MESTA })}
 
   ${statky.length ? `<div class="stats">
     ${statky.join('\n    ')}
@@ -2669,14 +2731,14 @@ ${hlavicka('mesta')}
   ${nT ? `<section class="blok">
     <div class="blok-head"><h2>Tréneri ${esc(kde)}</h2><a href="/treneri/${mesto.slug}/">${nT > 3 ? `Všetkých ${nT}` : 'Zoznam'} →</a></div>
     <div class="grid-coaches">
-      ${coaches.slice(0, 3).map(kartaTrenera).join('\n      ')}
+      ${coaches.slice(0, 3).map((c) => kartaTrenera(c, 'h3')).join('\n      ')}
     </div>
   </section>` : ''}
 
   ${nS ? `<section class="blok">
     <div class="blok-head"><h2>Skupiny ${esc(kde)}</h2><a href="/skupiny/${mesto.slug}/">${nS > 3 ? `Všetky ${nS}` : 'Zoznam'} →</a></div>
     <div class="grid-groups">
-      ${skupiny.slice(0, 3).map(kartaSkupiny).join('\n      ')}
+      ${skupiny.slice(0, 3).map((g) => kartaSkupiny(g, 'h3')).join('\n      ')}
     </div>
   </section>` : ''}
 
@@ -2713,7 +2775,7 @@ function strankaZoznamuMiest(mestaHub) {
     if (m.skupiny.length) casti.push(pocetSkupin(m.skupiny.length));
     const sporty = SPORT_ORDER.filter((k) => m.coaches.some((c) => c.sports.includes(k)) || m.skupiny.some((g) => g.sport === k));
     return `<a class="mesto-karta" href="/mesta/${m.slug}/">
-      <h3>${esc(m.name)}</h3>
+      <h2>${esc(m.name)}</h2>
       <p>${esc(casti.join(' · '))}</p>
       ${sporty.length ? `<p class="sp">${esc(sporty.slice(0, 3).map((k) => SPORT_NAZOV[k]).join(' · '))}${sporty.length > 3 ? ` a ${sporty.length - 3} ďalšie` : ''}</p>` : ''}
     </a>`;
@@ -2726,7 +2788,7 @@ function strankaZoznamuMiest(mestaHub) {
     numberOfItems: mestaHub.length,
     itemListElement: mestaHub.map((m, i) => ({ '@type': 'ListItem', position: i + 1, url: `${WEB_ORIGIN}/mesta/${m.slug}/`, name: m.name })),
   };
-  return `${hlavaDokumentu({ title: 'Šport podľa miest: tréneri a skupiny | Matchball', popis, url, ogNadpis: nadpis, css: `${CSS_ZOZNAM}\n${CSS_MESTO}`, ld })}
+  return `${hlavaDokumentu({ title: 'Šport podľa miest: tréneri a skupiny | Matchball', popis, url, ogNadpis: nadpis, css: `${CSS_ZOZNAM}\n${CSS_HLAVA_ZOZNAMU}\n${CSS_MESTO}`, ld })}
 <body>
 <a class="skip" href="#obsah">Preskočiť na obsah</a>
 ${hlavicka('mesta')}
@@ -2737,10 +2799,7 @@ ${hlavicka('mesta')}
     <span class="sep" aria-hidden="true">›</span>
     <span class="now" aria-current="page">Mestá</span>
   </nav>
-  <header class="sec-head">
-    <h1>Šport vo tvojom meste</h1>
-    <p class="lead">Vyber si mesto a pozri sa, kto tam trénuje a ktoré skupiny hrajú. Tvoje mesto tu nie je? Pribudne s prvým trénerom alebo skupinou.</p>
-  </header>
+  ${hlavickaZoznamu({ nadpis: 'Šport vo tvojom meste', veta: 'Vyber si mesto a pozri sa, kto tam trénuje a ktoré skupiny hrajú.', ...SNIMKA_MESTA })}
 
   <div class="mesta-grid">
     ${mestaHub.map(karta).join('\n    ')}
@@ -2883,16 +2942,20 @@ ${PATICKA}
 }
 
 /**
- * `404.html` — GitHub Pages ju servíruje pri každej neexistujúcej adrese.
- * Najčastejší prípad je `/t/<slug>`: tréner dal odkaz hneď po schválení, ale
- * stránka vznikne až v nočnom behu. Kto má appku, toho univerzálny odkaz pustí
- * rovno do nej; ostatní dostanú vysvetlenie a obchody, nie chybu.
+ * `404.html` — GitHub Pages ju servíruje pri KAŽDEJ neexistujúcej adrese:
+ * preklep, starý odkaz, mesto, ktoré zaniklo. Predvolene preto hovorí len
+ * „Túto stránku sme nenašli" a ponúkne cestu domov a appku, bez aktívnej
+ * položky v hlavičke.
+ *
+ * Jeden prípad je iný: `/t/<slug>` — tréner dal odkaz hneď po schválení, ale
+ * stránka vznikne až v nočnom behu. Tam malý skript prepne obsah na „Tréner je
+ * už v appke" a obchody. Kto má appku, toho univerzálny odkaz pustí rovno do nej.
  *
  * Servíruje sa na ľubovoľnej hĺbke adresy, preto sú všetky odkazy absolútne
  * (`/…`) a stránka sa nepíše do indexu (noindex, bez canonical).
  */
 function stranka404() {
-  const popis = 'Tréner je už v appke Matchball. Jeho stránka na webe sa ešte pripravuje.';
+  const popis = 'Túto stránku sme nenašli. Skús hlavnú stránku, alebo si rovno stiahni appku Matchball.';
   const css = `.nf{max-width:640px;margin:0 auto;padding:56px 0 72px;text-align:center}
 .nf-ico{width:76px;height:76px;margin:0 auto 22px;border-radius:50%;background:var(--mint);color:var(--brand-text);
   display:flex;align-items:center;justify-content:center}
@@ -2903,16 +2966,25 @@ function stranka404() {
 .nf .zpet{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;color:var(--brand-text);font-weight:600}
 .nf .zpet:hover{text-decoration:underline;text-underline-offset:4px}
 @media(min-width:640px){.nf{padding:88px 0 104px}.nf .row{flex-direction:row;max-width:none;justify-content:center}}`;
-  const hlava = hlavaDokumentu({ title: 'Tréner je už v appke | Matchball', popis, url: `${WEB_ORIGIN}/`, ogNadpis: 'Tréner je už v appke', css, ld: null })
+  const hlava = hlavaDokumentu({ title: 'Stránku sme nenašli | Matchball', popis, url: `${WEB_ORIGIN}/`, ogNadpis: 'Stránku sme nenašli', css, ld: null })
     .replace(/<link rel="canonical"[^>]*>\n/, '<meta name="robots" content="noindex">\n')
     .replace(/<meta property="og:url"[^>]*>\n/, '');
   return `${hlava}
 <body>
 <a class="skip" href="#obsah">Preskočiť na obsah</a>
-${hlavicka('treneri')}
+${hlavicka(null)}
 
 <main id="obsah" class="wrap">
-  <section class="nf">
+  <section class="nf" id="nf-vseobecne">
+    <div class="nf-ico" aria-hidden="true">${IKONA.pin}</div>
+    <h1>Túto stránku sme nenašli</h1>
+    <p class="lead">Skús hlavnú stránku, alebo si rovno stiahni appku.</p>
+    <div class="row">
+      <a class="btn btn-brand" href="/">Na hlavnú stránku</a>
+      <a class="btn btn-line" href="/stiahnut/">Stiahnuť</a>
+    </div>
+  </section>
+  <section class="nf" id="nf-trener" hidden>
     <div class="nf-ico" aria-hidden="true">${IKONA.fajka}</div>
     <h1>Tréner je už v appke Matchball</h1>
     <p class="lead">Jeho stránka na webe sa ešte pripravuje. V appke ho nájdeš hneď, vidíš voľné časy a rezervuješ jedným ťukom.</p>
@@ -2923,6 +2995,17 @@ ${hlavicka('treneri')}
     <a class="zpet" href="/treneri/">Pozrieť ostatných trénerov</a>
   </section>
 </main>
+<script>
+(function(){
+  if (location.pathname.indexOf('/t/') !== 0) return;
+  document.getElementById('nf-vseobecne').hidden = true;
+  document.getElementById('nf-trener').hidden = false;
+  document.title = 'Tréner je už v appke | Matchball';
+  [].forEach.call(document.querySelectorAll('a[href="/treneri/"]'), function(a){
+    if (a.closest('.nav-links,.mobile-menu')) a.setAttribute('aria-current', 'page');
+  });
+})();
+</script>
 
 ${PATICKA}
 </body>
@@ -3008,6 +3091,77 @@ async function nacitajChatyMiest(url, key) {
   } catch (e) {
     console.warn(`  ! chaty miest zlyhali: ${e && e.message ? e.message : e}`);
     return new Map();
+  }
+}
+
+/**
+ * Id účtov, ktoré sú testeri obchodov alebo naše testovacie účty — ich skupiny
+ * ani profily na verejný web nepatria.
+ *
+ * Pravidlo je prepis `public.is_test_account(email)` z migrácie 509 v repe
+ * appky: domény `@mb-test.sk` a `@cloudtestlabaccounts.com` plus výslovný
+ * zoznam `public.test_accounts` (tam je aj účet pre recenziu obchodov). Pri
+ * zmene funkcie v appke treba prepísať aj toto. Funkcia berie e-mail, nie
+ * riadok, takže sa nedá zavolať priamo cez PostgREST; dopyt nižšie preto
+ * vráti len id zhodných účtov — e-maily z databázy neodchádzajú (okrem
+ * zoznamu `test_accounts`, čo sú naše vlastné testovacie adresy).
+ *
+ * Vráti `null`, keď sa to nepodarilo: generátor potom nefiltruje nič a stránky
+ * vyjdú ako doteraz (lepšie testovacia skupina navyše než prázdny web).
+ */
+async function nacitajTestoveUcty(url, key) {
+  const zaklad = url.replace(/\/+$/, '');
+  const hlavicky = { apikey: key, Authorization: `Bearer ${key}` };
+  try {
+    let zoznam = [];
+    const r1 = await fetch(`${zaklad}/rest/v1/test_accounts?select=email`, { headers: hlavicky });
+    if (r1.ok) {
+      const d = await r1.json();
+      zoznam = (Array.isArray(d) ? d : []).map((x) => String(x.email || '').trim().toLowerCase())
+        // Do filtra PostgREST ide len bezpečný tvar adresy (bez čiarok a zátvoriek).
+        .filter((e) => /^[a-z0-9._+-]+@[a-z0-9.-]+$/.test(e));
+    } else {
+      console.warn(`  ! test_accounts: HTTP ${r1.status} — testeri sa spoznajú len podľa domény`);
+    }
+    const podmienky = [
+      'email.ilike.*@mb-test.sk',
+      'email.ilike.*@cloudtestlabaccounts.com',
+      ...zoznam.map((e) => `email.ilike.${e}`),
+    ];
+    const q = new URLSearchParams({ select: 'id', or: `(${podmienky.join(',')})` });
+    const r2 = await fetch(`${zaklad}/rest/v1/users?${q}`, { headers: hlavicky });
+    if (!r2.ok) {
+      console.warn(`  ! testovacie účty: HTTP ${r2.status} — ${(await r2.text()).slice(0, 200)}; filtrovať sa nebude`);
+      return null;
+    }
+    const d2 = await r2.json();
+    return new Set((Array.isArray(d2) ? d2 : []).map((x) => String(x.id)));
+  } catch (e) {
+    console.warn(`  ! testovacie účty zlyhali: ${e && e.message ? e.message : e} — filtrovať sa nebude`);
+    return null;
+  }
+}
+
+/**
+ * Id používateľov s overenou licenciou trénera (`coach_profiles.coach_license_verified`,
+ * to isté „Overený tréner“, ako vydáva `public_coach_pages`). Slúži na to, aby
+ * skupina s jediným členom zostala na webe, len keď ju vedie overený tréner.
+ * Pri chybe `null` — vtedy sa vezmú overení z dát trénerov.
+ */
+async function nacitajOverenych(url, key) {
+  try {
+    const res = await fetch(`${url.replace(/\/+$/, '')}/rest/v1/coach_profiles?select=user_id&coach_license_verified=is.true`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+    });
+    if (!res.ok) {
+      console.warn(`  ! overení tréneri: HTTP ${res.status} — vezmú sa z verejných stránok trénerov`);
+      return null;
+    }
+    const data = await res.json();
+    return new Set((Array.isArray(data) ? data : []).map((x) => String(x.user_id)));
+  } catch (e) {
+    console.warn(`  ! overení tréneri zlyhali: ${e && e.message ? e.message : e}`);
+    return null;
   }
 }
 
@@ -3141,9 +3295,11 @@ async function ogProTrenera(vyrobOg, coach) {
   const rating = Number(coach.avg_rating) || 0;
   const maHodnotenie = (Number(coach.review_count) || 0) > 0 && rating > 0;
   const poskytovatel = SPORT_POSKYTOVATEL[kody[0]] || 'tréner';
+  // Najviac tri športy, ako v nadpise profilu — 24 by sa do obrázka nezmestilo.
+  const prve = kody.slice(0, MAX_SPORTOV);
   const cinnost = sluzba
-    ? spojSpojkou(kody.map((k) => SPORT_NAZOV[k]))
-    : `Tréner ${spojSpojkou(kody.map((k) => SPORT_GENITIV[k]))}`;
+    ? spojSpojkou(prve.map((k) => SPORT_NAZOV[k]))
+    : `Tréner ${spojSpojkou(prve.map((k) => SPORT_GENITIV[k]))}`;
   const fotoCesta = coach.fotoSubor ? path.join(ROOT, 't', coach.slug, coach.fotoSubor) : null;
   const pipeline = await vyrobOg({
     meno: coach.name,
@@ -3186,6 +3342,10 @@ async function main() {
   let treneri;
   let skupinySurove = [];
   let chatyMiest = new Map();
+  // Testovacie účty (null = nepodarilo sa zistiť, nefiltruje sa) a overení
+  // tréneri (null = vezmú sa z dát trénerov).
+  let testoveUcty = null;
+  let overeni = null;
   if (fixture) {
     console.log(`Fixture: ${fixture}`);
     treneri = JSON.parse(fs.readFileSync(path.resolve(fixture), 'utf8'));
@@ -3193,6 +3353,12 @@ async function main() {
       console.log(`Fixture skupín: ${fixtureSkupiny}`);
       skupinySurove = JSON.parse(fs.readFileSync(path.resolve(fixtureSkupiny), 'utf8'));
     }
+    // Vo fixtúre sa tester označí priamo: `is_test_account` pri trénerovi,
+    // `organizer_is_test_account` pri skupine (RPC tieto polia nevydáva).
+    testoveUcty = new Set([
+      ...treneri.filter((c) => c && c.is_test_account).map((c) => String(c.id)),
+      ...skupinySurove.filter((g) => g && g.organizer_is_test_account && g.organizer_id).map((g) => String(g.organizer_id)),
+    ]);
   } else {
     if (!url || !key) {
       console.error('Chýba SUPABASE_URL alebo SUPABASE_SERVICE_KEY (alebo použi --fixture <súbor>).');
@@ -3201,12 +3367,20 @@ async function main() {
     treneri = await nacitajZoSupabase(url, key);
     skupinySurove = await nacitajSkupiny(url, key);
     chatyMiest = await nacitajChatyMiest(url, key);
+    testoveUcty = await nacitajTestoveUcty(url, key);
+    overeni = await nacitajOverenych(url, key);
   }
 
   // Bez slugu niet adresy; bez mena a mesta niet čo ukázať.
-  const platni = treneri.filter((c) => c && c.slug && /^[a-z0-9][a-z0-9-]*$/.test(String(c.slug)) && c.name && c.city);
-  const preskocene = treneri.length - platni.length;
+  const sUdajmi = treneri.filter((c) => c && c.slug && /^[a-z0-9][a-z0-9-]*$/.test(String(c.slug)) && c.name && c.city);
+  const preskocene = treneri.length - sUdajmi.length;
   if (preskocene > 0) console.warn(`Preskočených ${preskocene} trénerov bez slugu / mena / mesta.`);
+  // Testovací účet nemá verejnú stránku (`id` z RPC je id používateľa).
+  // Jeho starý priečinok v `t/` zmaže upratovanie nižšie.
+  const platni = sUdajmi.filter((c) => !(testoveUcty && testoveUcty.has(String(c.id))));
+  if (sUdajmi.length > platni.length) console.log(`Skrytých ${sUdajmi.length - platni.length} trénerov s testovacím účtom.`);
+  // Emoji z textu trénera web nevypisuje (miesto čistí `miestoTrenera`).
+  for (const c of platni) if (c.bio) c.bio = bezEmojiOdsek(c.bio);
 
   // Bez `sports` (starí tréneri spred migrácie 336, alebo neznáme kódy) je
   // jediný šport tenis — `sportyOf` túto normalizáciu robí pri každom čítaní,
@@ -3335,7 +3509,35 @@ async function main() {
   // Bez mesta a názvu niet čo ukázať; bez `city_key` by skupina nemala kam
   // patriť. Sport, ktorý generátor nepozná, sa berie ako tenis — rovnaká
   // úvaha ako pri trénerovi bez `sports`.
-  const skupiny = skupinySurove.filter((g) => g && g.name && g.city && slugify(g.city_key || g.city));
+  //
+  // Na verejný web ide len skupina, ktorá pôsobí živo (Martin, 3. 12. 2026):
+  // · organizátor nie je testovací účet (recenzent obchodov a pod.),
+  // · skupina má aspoň miesto, alebo čas (inak karta nehovorí nič),
+  // · skupina s jediným členom len vtedy, keď ju vedie overený tréner.
+  // Overení: z `coach_profiles`, keď sa to nepodarilo, z dát trénerov.
+  const overeniOrganizatori = overeni
+    ?? new Set(platni.filter((c) => c.verified).map((c) => String(c.id)));
+  const preskocDovod = (g) => {
+    if (testoveUcty && g.organizer_id && testoveUcty.has(String(g.organizer_id))) return 'testovací účet';
+    const maMiesto = !!miestoText(g);
+    const maCas = !!kedyText(g.recurrence) || !!g.next_starts_at;
+    if (!maMiesto && !maCas) return 'bez miesta a času';
+    if ((Number(g.members_count) || 0) <= 1 && !overeniOrganizatori.has(String(g.organizer_id))) return 'jediný člen';
+    return null;
+  };
+  const sUdajmiSkupiny = skupinySurove.filter((g) => g && g.name && g.city && slugify(g.city_key || g.city));
+  for (const g of sUdajmiSkupiny) {
+    if (g.venue) g.venue = bezEmoji(g.venue);
+    if (g.next_venue) g.next_venue = bezEmoji(g.next_venue);
+    if (g.description) g.description = bezEmojiOdsek(g.description);
+  }
+  const skryte = new Map();
+  const skupiny = sUdajmiSkupiny.filter((g) => {
+    const dovod = preskocDovod(g);
+    if (dovod) skryte.set(dovod, (skryte.get(dovod) || 0) + 1);
+    return !dovod;
+  });
+  if (skryte.size) console.log(`Skryté skupiny: ${[...skryte].map(([d, n]) => `${n}× ${d}`).join(', ')}`);
 
   // ── Fotky skupín ───────────────────────────────────────────────────────
   // Rovnaký sťahovač ako pri trénerovi: privátne vedierko, len keď je súbor
@@ -3367,7 +3569,7 @@ async function main() {
     const ok = await stiahniFotku({ url, key, photoPath: g.organizer_photo_path, cielovySubor: ciel, updatedAt: g.organizer_photo_updated_at });
     if (ok) g.orgFotoSubor = subor;
   }
-  const preskoceneSkupiny = skupinySurove.length - skupiny.length;
+  const preskoceneSkupiny = skupinySurove.length - sUdajmiSkupiny.length;
   if (preskoceneSkupiny > 0) console.warn(`Preskočených ${preskoceneSkupiny} skupín bez mena alebo mesta.`);
   for (const g of skupiny) {
     g.mestoSlug = slugify(g.city_key || g.city);
