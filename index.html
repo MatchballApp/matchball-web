@@ -254,8 +254,14 @@ p{margin:0}
 .coach-card{max-width:var(--max);margin:0 auto;background:var(--brand);color:#fff;border-radius:var(--r-big);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);overflow:hidden}
 .coach-text{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:clamp(40px,6vw,80px) clamp(24px,5vw,72px);align-self:center}
 .coach h2{font-size:clamp(40px,5.2vw,72px);line-height:1;letter-spacing:-.04em}
-.fee{display:flex;align-items:baseline;gap:.3em;margin:0 0 8px;line-height:.9;font-weight:700;font-size:clamp(22px,2.4vw,30px)}
-.fee b{font-size:clamp(96px,12vw,160px);font-weight:800;letter-spacing:-.05em}
+.fee{display:flex;flex-direction:column;margin:0 0 12px;font-weight:800;letter-spacing:-.04em;line-height:.95;font-size:clamp(40px,5.2vw,72px)}
+.fee b{font-size:clamp(110px,14vw,190px);font-weight:800;letter-spacing:-.05em;line-height:.85}
+.coach-card{position:relative;transition:filter .15s}
+.coach-card:hover{filter:brightness(.96)}
+.coach-cta{min-height:64px;padding:0 30px;font-size:20px;font-weight:700}
+.coach-cta::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.coach-cta svg{transition:transform .15s}
+.coach-card:hover .coach-cta svg{transform:translateX(3px)}
 .coach-actions{display:flex}
 /* Plocha s telefónom je priamo zelená karta; telefón vybieha za jej spodný okraj */
 .coach-media{position:relative;isolation:isolate;display:flex;justify-content:center;align-items:flex-start;padding:clamp(64px,7vw,104px) 20px 0;height:clamp(480px,44vw,600px);overflow:hidden;overflow:clip}
@@ -551,8 +557,8 @@ footer :focus-visible{outline-color:#4ADE80}
   <div class="coach-card on-brand">
     <div class="coach-text">
       <h2 id="trenerom-h">Trénuj a zarábaj</h2>
-      <p class="fee"><b>0&nbsp;€</b> <span>poplatok</span></p>
-      <div class="coach-actions"><a class="btn btn-white" href="/pre-trenerov/">Pre trénerov</a></div>
+      <p class="fee"><b>0&nbsp;€</b><span>poplatok</span></p>
+      <div class="coach-actions"><a class="btn btn-white coach-cta" href="/pre-trenerov/">Pre trénerov <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
     <div class="coach-media"><div class="phone"><img src="/img/v2-prijmy.webp" alt="Appka trénera: Príjmy za rok 2026, zarobené, vyplatené na účet a graf podľa mesiacov" width="560" height="1039" loading="lazy" decoding="async"></div></div>
   </div>
