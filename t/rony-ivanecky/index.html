@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rony Ivanecky – tenis, Senec | Matchball</title>
-<meta name="description" content="Rony Ivanecky — tréning tenisu v meste Senec. Kde: Slnečne Jazera · Senec. Cena 40 € za hodinu. Rezervácia v appke Matchball, platba priamo trénerovi.">
+<meta name="description" content="Rony Ivanecky — tréning tenisu v meste Senec. Kde: Slnečne Jazera · Senec. Cena 40 € za hodinu. Tréning si rezervuješ v appke Matchball.">
 <link rel="canonical" href="https://matchballapp.com/t/rony-ivanecky/">
 <link rel="icon" href="/favicon.ico?v=2612" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=2612">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://matchballapp.com/t/rony-ivanecky/">
 <meta property="og:title" content="Rony Ivanecky – tenis, Senec">
-<meta property="og:description" content="Rony Ivanecky — tréning tenisu v meste Senec. Kde: Slnečne Jazera · Senec. Cena 40 € za hodinu. Rezervácia v appke Matchball, platba priamo trénerovi.">
+<meta property="og:description" content="Rony Ivanecky — tréning tenisu v meste Senec. Kde: Slnečne Jazera · Senec. Cena 40 € za hodinu. Tréning si rezervuješ v appke Matchball.">
 <meta property="og:image" content="https://matchballapp.com/t/rony-ivanecky/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -135,6 +135,8 @@ footer :focus-visible{outline-color:#4ADE80}
 .cta .lead,.cta-dark .lead{color:#fff;opacity:.92}
 
 @media (max-width:960px){.foot-grid{grid-template-columns:1fr}}
+/* Na dotyk aspoň 44 px na odkaz (WCAG 2.5.8 / Apple HIG). */
+@media (max-width:900px),(hover:none){.foot-links a{display:flex;align-items:center;min-height:44px;padding:0}}
 @media (max-width:560px){body{font-size:16px}.lead{font-size:17px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 main{padding-bottom:64px}
@@ -163,20 +165,18 @@ main{padding-bottom:64px}
 .verified{display:inline-flex;align-items:center;gap:8px;padding:8px 15px 8px 11px;border-radius:999px;
   background:var(--mint);color:var(--brand-text);font-size:14px;font-weight:600;margin-top:16px}
 .verified svg{width:16px;height:16px;flex:0 0 16px}
-/* Stĺpcov je toľko, koľko je čísel. */
-.stats{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:1px;background:var(--line);
-  border-radius:var(--r-card);overflow:hidden;border:1px solid var(--line);margin-top:16px}
-.stat{background:var(--surface);padding:16px 12px}
-.stat .num{font-size:1.42rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.2;font-variant-numeric:tabular-nums}
-.stats.n1{display:inline-grid;min-width:11rem}
-.stats.n1 .stat{padding-right:28px}
-.stat .lbl{margin-top:2px;color:var(--muted);font-size:13px;line-height:1.35}
+/* Ďalšie športy pri tréneroch s mnohými športami — zbalené za jeden štítok. */
+.sporty-viac{flex:0 0 auto}
+.sporty-viac[open]{flex-basis:100%}
+.sporty-viac summary{list-style:none;cursor:pointer;padding:8px 15px;border-radius:999px;border:1px dashed var(--brand-text);
+  color:var(--brand-text);font-size:15px;font-weight:600;min-height:40px;display:inline-flex;align-items:center}
+.sporty-viac summary::-webkit-details-marker{display:none}
+.sporty-viac[open] summary{display:none}
 .actions{display:none;align-items:center;gap:12px;margin-top:26px}
 .icon-btn{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:transparent;
   display:grid;place-items:center;cursor:pointer;transition:filter .15s,background .15s}
 .icon-btn svg{width:20px;height:20px}
 .icon-btn:hover{background:var(--surface)}
-.note{margin-top:14px;color:var(--muted);font-size:14px;line-height:1.5}
 
 .sec{margin-top:48px}
 .bio{font-size:1rem;line-height:1.7;margin-top:14px;white-space:pre-line}
@@ -186,14 +186,6 @@ main{padding-bottom:64px}
 .pill-soft{background:var(--mint);border-color:transparent;color:var(--brand-text)}
 .pill-sport{display:inline-flex;align-items:center;gap:6px}
 .pill-sport svg{width:14px;height:14px;flex:0 0 14px}
-.place{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;display:flex;flex-direction:column}
-.place-map{height:88px;flex:0 0 88px;position:relative;background:var(--mint)}
-.place-map .pinwrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--on-brand);display:grid;place-items:center}
-.place-map .pinwrap svg{width:20px;height:20px}
-.place-body{padding:18px 20px}
-.place-body .name{font-weight:700;font-size:1.04rem;letter-spacing:-.01em}
-.place-body .addr{color:var(--muted);font-size:15px;margin-top:2px}
 
 .price{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:24px 20px 20px;margin-top:16px}
 .price h3{margin-bottom:2px;font-size:22px}
@@ -236,6 +228,10 @@ main{padding-bottom:64px}
 .rev.viac h3{margin-bottom:8px}
 .rev.viac p{color:var(--muted)}
 
+/* Na telefóne ide cenník hneď za úvod — cena je to, podľa čoho sa človek rozhoduje,
+   a v úvode už nie je (tá istá informácia nikdy dvakrát). */
+.split{display:flex;flex-direction:column}
+.split>.sec-cena{order:-1}
 .cta{padding:36px 24px 32px;margin-top:48px;text-align:center}
 .cta .row{display:grid;gap:10px;margin-top:22px}
 .cta .row .btn{width:100%}
@@ -258,9 +254,9 @@ body{padding-bottom:92px}
 @media (min-width:900px){
   body{padding-bottom:0}
   .dock{display:none}
-  main{padding-bottom:0}
+  main{padding-bottom:96px}
   .crumbs{margin:24px 0 24px}
-  .hero{grid-template-columns:440px 1fr;gap:0 56px;padding-bottom:96px;align-items:start}
+  .hero{grid-template-columns:440px 1fr;grid-template-rows:auto 1fr;gap:0 56px;padding-bottom:96px;align-items:start}
   .hero-photo{display:contents}
   .hero-shot{grid-column:1;grid-row:1 / span 2;height:440px;border-radius:var(--r-big)}
   .hero-shot.bez{height:440px}
@@ -273,19 +269,12 @@ body{padding-bottom:92px}
   .meta .rate svg{width:19px;height:19px}
   .club-line{margin-top:12px;font-size:17px}
   .verified{font-size:15px;margin-top:20px}
-  .stats{margin-top:28px}
-  .stat{padding:24px 22px}
-  .stat .num{font-size:2.2rem;line-height:1.15}
-  .stat .lbl{margin-top:4px;font-size:15px;line-height:1.45}
   .actions{display:flex}
-  .note{margin-top:18px}
   .split{display:grid;grid-template-columns:1fr 396px;gap:56px;align-items:start;padding-bottom:96px}
+  .split>.sec-cena{order:0}
   .sec{margin-top:0}
   .bio{font-size:1.06rem;margin-top:18px;max-width:34rem}
   .sub{margin:36px 0 12px}
-  .place{flex-direction:row;max-width:34rem}
-  .place-map{width:168px;flex:0 0 168px;height:auto}
-  .place-body{padding:22px 24px}
   .price{padding:28px 28px 26px;margin-top:0}
   .price .cap{margin-bottom:20px}
   .prow{padding:13px 0}
@@ -305,6 +294,8 @@ body{padding-bottom:92px}
   .qr .box{width:184px;height:184px;padding:12px}
   .qr .cap{margin-top:12px}
 }
+/* QR je pre toho, kto stránku číta na počítači. Na telefóne ho nemá čím naskenovať. */
+@media (max-width:900px),(hover:none){.cta .qr{display:none}.cta{grid-template-columns:1fr}}
 
 /* Okno „Otvoriť v appke" (počítač) a panel obchodu (telefón) */
 .ov{position:fixed;inset:0;background:rgba(24,25,24,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
@@ -393,24 +384,20 @@ body{padding-bottom:92px}
       </div>
       <div class="hero-cap">
         <h1>Rony Ivanecky</h1>
-        <p class="cinnost">Tréning tenisu · Senec</p>
+        <p class="cinnost">Tréning tenisu</p>
         
       </div>
     </div>
 
     <div class="hero-body">
       <div class="club-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-5.9 7-11.4a7 7 0 1 0-14 0c0 5.5 7 11.4 7 11.4z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>Slnečne Jazera · Senec</div>
-      <div class="pills" style="margin-top:14px"><span class="pill pill-soft pill-sport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"></circle><path d="M4.6 7c2.8 2.2 2.8 7.8 0 10M19.4 7c-2.8 2.2-2.8 7.8 0 10"></path></svg>Tenis</span></div>
       
-      <div class="stats n1" style="--n:1">
-        <div class="stat"><div class="num">40 €</div><div class="lbl">za hodinu tréningu</div></div>
-      </div>
+      
       <div class="actions">
         <button class="btn btn-brand" type="button" data-otvor="rezervovat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"></rect><path d="M8 2.8v4M16 2.8v4M3.5 10h17"></path></svg>Rezervuj tréning</button>
         <button class="btn btn-line" type="button" data-otvor="sprava"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.8a8.3 8.3 0 0 1-11.9 7.5L4 21l1.8-4.9A8.3 8.3 0 1 1 21 11.8z"></path></svg>Napíš správu</button>
         <button class="icon-btn" type="button" id="zdielat" title="Zdieľať profil" aria-label="Zdieľať profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V3.5"></path><path d="M8 7.2L12 3.2l4 4"></path><path d="M5 13.5v6a1.6 1.6 0 0 0 1.6 1.6h10.8a1.6 1.6 0 0 0 1.6-1.6v-6"></path></svg></button>
       </div>
-      <p class="note">Rezervuješ v appke Matchball. Trénerovi platíš priamo, QR prevodom alebo v hotovosti.</p>
     </div>
   </div>
 
@@ -418,17 +405,9 @@ body{padding-bottom:92px}
     <div>
       
       <p class="sub">Kedy trénujem</p><div class="pills"><span class="pill">08:00–22:00</span></div>
-      <p class="sub" id="miesto">Kde trénujem</p>
-      <div class="place">
-        <div class="place-map"><div class="pinwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-5.9 7-11.4a7 7 0 1 0-14 0c0 5.5 7 11.4 7 11.4z"></path><circle cx="12" cy="10" r="2.6"></circle></svg></div></div>
-        <div class="place-body">
-          <div class="name">Slnečne Jazera</div>
-          <div class="addr">Senec</div>
-        </div>
-      </div>
     </div>
 
-    <div class="sec">
+    <div class="sec sec-cena">
       <div class="price">
         <h3>Cenník</h3>
         <p class="cap">za hodinu</p>

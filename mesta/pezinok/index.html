@@ -131,10 +131,10 @@ footer :focus-visible{outline-color:#4ADE80}
 .cta .lead,.cta-dark .lead{color:#fff;opacity:.92}
 
 @media (max-width:960px){.foot-grid{grid-template-columns:1fr}}
+/* Na dotyk aspoň 44 px na odkaz (WCAG 2.5.8 / Apple HIG). */
+@media (max-width:900px),(hover:none){.foot-links a{display:flex;align-items:center;min-height:44px;padding:0}}
 @media (max-width:560px){body{font-size:16px}.lead{font-size:17px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
-.sec-head{padding:24px 0 28px;max-width:44rem}
-.sec-head .lead{margin-top:16px}
 /* Filter: riadky výberu (šport, mesto) a riadok nástrojov. Čipy sú odkazy na
    hotové podstránky, takže fungujú aj bez JavaScriptu. */
 .filters{display:grid;gap:14px;padding:18px 18px 16px;background:var(--surface);border:1px solid var(--line);
@@ -164,6 +164,47 @@ footer :focus-visible{outline-color:#4ADE80}
 @media (max-width:520px){.sort-wrap .sl{display:none}.sort-wrap{padding-left:10px}}
 .pocet-vysledkov{color:var(--muted);font-size:15px;margin-bottom:18px;font-variant-numeric:tabular-nums}
 
+/* Filter trénerov: lišta s dvoma výbermi (šport, mesto) a nástrojmi. Výber je
+   natívny <select> v tvare pilulky — na telefóne ho otvorí systém, klávesnicou
+   sa ovláda sám. Odkazy na všetky podstránky sú dole v <details>. */
+.fbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-bottom:24px}
+.fsel{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:56px;min-width:0;
+  padding:7px 44px 7px 20px;border-radius:999px;background:var(--surface);border:1px solid var(--line);cursor:pointer}
+.fsel:hover{border-color:var(--brand-text)}
+.fsel:focus-within{outline:3px solid var(--brand-text);outline-offset:3px}
+.fsel .fl{font-size:12px;font-weight:600;color:var(--muted);line-height:1.2}
+.fsel select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:600 16px Sora,sans-serif;
+  color:var(--ink);padding:0;margin:0;cursor:pointer;min-width:0;max-width:100%;text-overflow:ellipsis;outline:none}
+.fsel select option{font-weight:400;background:var(--surface);color:var(--ink)}
+.fsel::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;margin-top:-6px;
+  border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);pointer-events:none}
+.fbar .fpill{min-height:56px}
+.fbar .sort-wrap{min-height:56px;margin-left:auto}
+.fbar .sort-wrap select{min-height:54px}
+.fbar-lenoverit{margin-left:auto}
+@media (max-width:520px){
+  .fsel{flex:1 1 calc(50% - 5px);min-width:0;padding-left:14px;padding-right:32px}
+  .fsel::after{right:14px}
+  .fsel select{width:100%;font-size:15px}
+  .fbar .fpill,.fbar .sort-wrap{flex:1 1 calc(50% - 5px);min-width:0;justify-content:center;margin-left:0;padding-left:12px;padding-right:12px}
+  .fbar .sort-wrap select{width:100%;min-width:0}
+}
+/* Všetky športy a mestá — tichý zoznam odkazov (pre vyhľadávače aj pre ľudí). */
+.vsetky{margin-bottom:64px;border-top:1px solid var(--line)}
+.vsetky summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;cursor:pointer;
+  list-style:none;font-weight:600;font-size:16px}
+.vsetky summary::-webkit-details-marker{display:none}
+.vsetky summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
+  transform:rotate(45deg);margin:-4px 6px 0 0;flex:0 0 8px}
+.vsetky[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.vsetky summary:focus-visible{outline:3px solid var(--brand-text);outline-offset:3px;border-radius:12px}
+.vsetky h3{font-size:14px;font-weight:600;color:var(--muted);margin:8px 0 10px}
+.vsetky ul{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+.vsetky li a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:15px;text-decoration:none}
+.vsetky li a:hover{color:var(--brand-text);text-decoration:underline}
+.vsetky li a[aria-current="true"]{color:var(--brand-text);font-weight:600}
+.vsetky li span{color:var(--muted);margin-left:5px;font-variant-numeric:tabular-nums}
+
 /* Karta trénera: fotka (alebo iniciály), šport, meno, miesto, cena. Celá karta
    je jeden odkaz: nadpis má roztiahnutú klikaciu plochu. Karta nemá tieň,
    oddeľuje ju plocha a obrys. */
@@ -175,14 +216,16 @@ footer :focus-visible{outline-color:#4ADE80}
 .coach-photo .portret{width:100%;height:100%;object-fit:cover;object-position:center 22%}
 .coach-photo .inic{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;
   background:var(--brand);color:var(--on-brand);font-size:1.8rem;font-weight:700;letter-spacing:-.02em}
-.badge-verified{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:6px;
-  padding:6px 12px 6px 9px;border-radius:999px;background:var(--mint);color:var(--brand-text);font-size:13px;font-weight:600}
-.badge-verified svg{width:13px;height:13px;flex:0 0 13px}
+/* „Overený“ je riadok pod menom, nie odznak na fotke — na logu klubu by ho prekryl. */
+.coach-overeny{display:flex;align-items:center;gap:6px;margin-top:4px;color:var(--brand-text);font-size:14px;font-weight:600}
+.coach-overeny svg{width:14px;height:14px;flex:0 0 14px}
 .coach-body{padding:18px 22px 22px;display:flex;flex-direction:column;flex:1}
 .coach-sport{font-size:14px;font-weight:600;color:var(--brand-text);line-height:1.45;margin-bottom:6px}
-.coach-card h3 a::after{content:"";position:absolute;inset:0;z-index:1}
-.coach-card h3 a:focus-visible{outline:none}
-.coach-card:has(h3 a:focus-visible){outline:3px solid var(--brand-text);outline-offset:3px}
+/* Meno je h2 na zozname trénerov a h3 pod nadpisom sekcie na stránke mesta. */
+.coach-card :is(h2,h3){font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.coach-card :is(h2,h3) a::after{content:"";position:absolute;inset:0;z-index:1}
+.coach-card :is(h2,h3) a:focus-visible{outline:none}
+.coach-card:has(:is(h2,h3) a:focus-visible){outline:3px solid var(--brand-text);outline-offset:3px}
 .coach-meta{margin-top:6px;color:var(--muted);font-size:15px;line-height:1.5}
 .coach-meta b{color:var(--ink);font-weight:600}
 .coach-meta .hv{color:var(--brand-text)}
@@ -230,9 +273,9 @@ footer :focus-visible{outline-color:#4ADE80}
 .cta-dark-note{color:#fff;opacity:.92;font-size:15px;margin-top:14px}
 
 @media (min-width:900px){
-  .sec-head{padding:40px 0 40px}
-  .sec-head .lead{margin-top:20px}
   .filters{padding:20px 24px;margin-bottom:32px;gap:16px}
+  .fbar{margin-bottom:32px;gap:12px}
+  .vsetky{margin-bottom:96px}
   .frow{grid-template-columns:5.5rem 1fr;align-items:center;gap:12px}
   .fchips{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
   .grid-coaches{grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:96px}
@@ -242,6 +285,30 @@ footer :focus-visible{outline-color:#4ADE80}
   .cta-dark-actions{display:flex;gap:12px}
   .empty{padding:48px 40px;margin-bottom:96px}
 }
+.lhead{display:grid;grid-template-columns:minmax(0,1fr);background:var(--brand);color:var(--on-brand);
+  border-radius:var(--r-big);overflow:hidden;overflow:clip;isolation:isolate;margin:4px 0 32px}
+.lhead-text{padding:36px 24px 4px;min-width:0}
+.lhead h1{color:#fff;overflow-wrap:anywhere}
+.lhead .lead{color:#fff;opacity:.94;margin-top:14px;max-width:26em}
+.lhead-media{position:relative;display:flex;justify-content:center;align-items:flex-start;height:250px;padding:28px 20px 0;
+  overflow:hidden;overflow:clip}
+/* Telefón — ten istý komponent ako na hlavnej stránke (index.html .phone). */
+.lhead .phone{position:relative;flex:none;width:min(220px,62%);background:#0A0B0A;border-radius:44px;padding:8px;
+  box-shadow:0 0 0 1.5px #5E635E,0 0 0 3px #1B1D1B,-28px 44px 60px -18px rgba(0,22,8,.55),-6px 10px 18px -6px rgba(0,22,8,.35);
+  transform:perspective(1800px) rotateY(-14deg) rotateX(5deg) rotate(6deg);transform-origin:50% 35%}
+.lhead .phone img{display:block;width:100%;height:auto;border-radius:36px;background:#F5F5F5}
+.lhead .phone::before{content:"";position:absolute;left:-4px;top:19%;width:3px;height:6%;border-radius:2px 0 0 2px;background:#2E312E}
+.lhead .phone::after{content:"";position:absolute;right:-4px;top:26%;width:3px;height:10%;border-radius:0 2px 2px 0;background:#2E312E}
+.lhead :focus-visible{outline-color:#fff}
+@media (min-width:900px){
+  .lhead{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);margin:8px 0 48px}
+  .lhead-text{padding:64px 0 64px 64px;align-self:center}
+  .lhead .lead{margin-top:18px}
+  .lhead-media{height:100%;min-height:340px;max-height:400px;padding-top:48px}
+  .lhead .phone{width:min(250px,82%);border-radius:50px;padding:9px}
+  .lhead .phone img{border-radius:41px}
+}
+@media (max-width:560px){.lhead{border-radius:32px}.lhead-text{padding:32px 22px 0}}
 .city-groups{margin-bottom:64px}
 .city-groups h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:18px}
 .city-groups h2 span{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0}
@@ -252,7 +319,7 @@ footer :focus-visible{outline-color:#4ADE80}
 .group-sport{font-size:14px;font-weight:600;color:var(--brand-text);line-height:1.45;margin-bottom:12px}
 .city-groups[hidden]{display:none}
 .group-head{display:flex;align-items:center;gap:14px}
-.group-head h3{overflow-wrap:anywhere}
+.group-head :is(h2,h3){overflow-wrap:anywhere;font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
 .group-avatar{width:58px;height:58px;flex:0 0 58px;border-radius:50%;object-fit:cover;background:var(--mint)}
 .group-avatar.znak{display:grid;place-items:center;color:var(--brand-text)}
 .group-avatar.znak svg{width:26px;height:26px}
@@ -299,7 +366,7 @@ footer :focus-visible{outline-color:#4ADE80}
 .mesta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-bottom:64px}
 .mesto-karta{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:20px 22px}
 .mesto-karta:hover{border-color:var(--brand-text)}
-.mesto-karta h3{font-size:22px}
+.mesto-karta h2{font-size:22px;line-height:1.25}
 .mesto-karta p{color:var(--muted);margin-top:6px;font-size:15px}
 .mesto-karta .sp{color:var(--brand-text);font-weight:600;font-size:14px;margin-top:12px}
 
@@ -314,7 +381,7 @@ footer :focus-visible{outline-color:#4ADE80}
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Šport v Pezinku","url":"https://matchballapp.com/mesta/pezinok/","about":{"@type":"City","name":"Pezinok"},"hasPart":[{"@type":"WebPage","url":"https://matchballapp.com/t/peter-gric/","name":"Peter Grič"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Koľko stojí tréner v Pezinku?","acceptedAnswer":{"@type":"Answer","text":"Tréneri na Matchballe v Pezinku berú 30 € za hodinu. Platíš priamo trénerovi, QR prevodom alebo v hotovosti."}},{"@type":"Question","name":"Ako nájdem v Pezinku niekoho na šport?","acceptedAnswer":{"@type":"Answer","text":"Stiahni si Matchball, vyber šport a mesto. Uvidíš trénerov, skupiny aj ľudí, ktorí hrajú to isté. Všetko je zadarmo."}},{"@type":"Question","name":"Môžem založiť vlastnú skupinu?","acceptedAnswer":{"@type":"Answer","text":"Áno. V appke ťukni na Založiť skupinu, vyber šport, miesto a čas. Kto sa chce pridať, pošle žiadosť a ty ho prijmeš."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ako si rezervujem tréning v Pezinku?","acceptedAnswer":{"@type":"Answer","text":"V appke vyberieš trénera, deň a čas. Tréner termín potvrdí."}},{"@type":"Question","name":"Ako nájdem v Pezinku niekoho na šport?","acceptedAnswer":{"@type":"Answer","text":"Stiahni si Matchball, vyber šport a mesto. Uvidíš trénerov, skupiny aj ľudí, ktorí hrajú to isté. Všetko je zadarmo."}},{"@type":"Question","name":"Môžem založiť vlastnú skupinu?","acceptedAnswer":{"@type":"Answer","text":"Áno. V appke ťukni na Založiť skupinu, vyber šport, miesto a čas. Kto sa chce pridať, pošle žiadosť a ty ho prijmeš."}}]}</script>
 <script src="/m.js" defer></script>
 </head>
 <body>
@@ -365,9 +432,14 @@ footer :focus-visible{outline-color:#4ADE80}
     <span class="sep" aria-hidden="true">›</span>
     <span class="now" aria-current="page">Pezinok</span>
   </nav>
-  <header class="sec-head">
-    <h1>Šport v Pezinku</h1>
-    <p class="lead">Tréneri, skupiny a ľudia, s ktorými si zahráš. Všetko v Pezinku na jednom mieste.</p>
+  <header class="lhead">
+    <div class="lhead-text">
+      <h1>Šport v Pezinku</h1>
+      <p class="lead">Tréneri, skupiny a ľudia, s ktorými si zahráš. Všetko v Pezinku na jednom mieste.</p>
+    </div>
+    <div class="lhead-media">
+      <div class="phone"><img src="/img/v2-ludia.webp" alt="Appka: ľudia v tvojom okolí s fotkou, športom a tlačidlom Pridať" width="560" height="1217" decoding="async" fetchpriority="high"></div>
+    </div>
   </header>
 
   <div class="stats">
@@ -381,11 +453,11 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="0" data-hodnotenie="0.00" data-pocet="0" data-cena="30.00" data-meno="Peter Grič">
         <div class="coach-photo">
           <img class="portret" src="/t/peter-gric/foto.jpg" alt="" width="600" height="600" loading="lazy" decoding="async">
-          
         </div>
         <div class="coach-body">
           <p class="coach-sport">Tenis</p>
           <h3><a href="/t/peter-gric/">Peter Grič</a></h3>
+          
           <p class="coach-meta">VTC · Pezinok</p>
           <div class="coach-foot">
             <div class="coach-price"><b>30 €</b><span>za hodinu</span></div>
@@ -411,7 +483,7 @@ footer :focus-visible{outline-color:#4ADE80}
   <section class="blok">
     <div class="blok-head"><h2>Časté otázky</h2></div>
     <div class="faq">
-      <details open><summary>Koľko stojí tréner v Pezinku?</summary><p>Tréneri na Matchballe v Pezinku berú 30 € za hodinu. Platíš priamo trénerovi, QR prevodom alebo v hotovosti.</p></details>
+      <details open><summary>Ako si rezervujem tréning v Pezinku?</summary><p>V appke vyberieš trénera, deň a čas. Tréner termín potvrdí.</p></details>
       <details><summary>Ako nájdem v Pezinku niekoho na šport?</summary><p>Stiahni si Matchball, vyber šport a mesto. Uvidíš trénerov, skupiny aj ľudí, ktorí hrajú to isté. Všetko je zadarmo.</p></details>
       <details><summary>Môžem založiť vlastnú skupinu?</summary><p>Áno. V appke ťukni na Založiť skupinu, vyber šport, miesto a čas. Kto sa chce pridať, pošle žiadosť a ty ho prijmeš.</p></details>
     </div>

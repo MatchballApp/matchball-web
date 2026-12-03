@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tréner je už v appke | Matchball</title>
-<meta name="description" content="Tréner je už v appke Matchball. Jeho stránka na webe sa ešte pripravuje.">
+<title>Stránku sme nenašli | Matchball</title>
+<meta name="description" content="Túto stránku sme nenašli. Skús hlavnú stránku, alebo si rovno stiahni appku Matchball.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico?v=2612" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=2612">
@@ -12,8 +12,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png?v=2612">
 <meta name="theme-color" content="#0E8533">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Tréner je už v appke | Matchball">
-<meta property="og:description" content="Tréner je už v appke Matchball. Jeho stránka na webe sa ešte pripravuje.">
+<meta property="og:title" content="Stránku sme nenašli | Matchball">
+<meta property="og:description" content="Túto stránku sme nenašli. Skús hlavnú stránku, alebo si rovno stiahni appku Matchball.">
 <meta property="og:image" content="https://matchballapp.com/og.jpg?v=2612">
 <meta property="og:locale" content="sk_SK">
 <meta name="twitter:card" content="summary_large_image">
@@ -130,6 +130,8 @@ footer :focus-visible{outline-color:#4ADE80}
 .cta .lead,.cta-dark .lead{color:#fff;opacity:.92}
 
 @media (max-width:960px){.foot-grid{grid-template-columns:1fr}}
+/* Na dotyk aspoň 44 px na odkaz (WCAG 2.5.8 / Apple HIG). */
+@media (max-width:900px),(hover:none){.foot-links a{display:flex;align-items:center;min-height:44px;padding:0}}
 @media (max-width:560px){body{font-size:16px}.lead{font-size:17px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 .nf{max-width:640px;margin:0 auto;padding:56px 0 72px;text-align:center}
@@ -156,7 +158,7 @@ footer :focus-visible{outline-color:#4ADE80}
     </a>
     <div class="nav-links">
       <a href="/mesta/">Mestá</a>
-      <a href="/treneri/" aria-current="page">Tréneri</a>
+      <a href="/treneri/">Tréneri</a>
       <a href="/skupiny/">Skupiny</a>
       <a href="/pre-trenerov/">Pre trénerov</a>
     </div>
@@ -166,7 +168,7 @@ footer :focus-visible{outline-color:#4ADE80}
 </div>
 <div class="mobile-menu" id="mobileMenu">
   <a href="/mesta/">Mestá</a>
-  <a href="/treneri/" aria-current="page">Tréneri</a>
+  <a href="/treneri/">Tréneri</a>
   <a href="/skupiny/">Skupiny</a>
   <a href="/pre-trenerov/">Pre trénerov</a>
   <a class="btn btn-brand" href="/stiahnut/">Stiahnuť appku</a>
@@ -187,7 +189,16 @@ footer :focus-visible{outline-color:#4ADE80}
 </script>
 
 <main id="obsah" class="wrap">
-  <section class="nf">
+  <section class="nf" id="nf-vseobecne">
+    <div class="nf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-5.9 7-11.4a7 7 0 1 0-14 0c0 5.5 7 11.4 7 11.4z"></path><circle cx="12" cy="10" r="2.6"></circle></svg></div>
+    <h1>Túto stránku sme nenašli</h1>
+    <p class="lead">Skús hlavnú stránku, alebo si rovno stiahni appku.</p>
+    <div class="row">
+      <a class="btn btn-brand" href="/">Na hlavnú stránku</a>
+      <a class="btn btn-line" href="/stiahnut/">Stiahnuť</a>
+    </div>
+  </section>
+  <section class="nf" id="nf-trener" hidden>
     <div class="nf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.5 4.5 10.5-10.5"></path></svg></div>
     <h1>Tréner je už v appke Matchball</h1>
     <p class="lead">Jeho stránka na webe sa ešte pripravuje. V appke ho nájdeš hneď, vidíš voľné časy a rezervuješ jedným ťukom.</p>
@@ -198,6 +209,17 @@ footer :focus-visible{outline-color:#4ADE80}
     <a class="zpet" href="/treneri/">Pozrieť ostatných trénerov</a>
   </section>
 </main>
+<script>
+(function(){
+  if (location.pathname.indexOf('/t/') !== 0) return;
+  document.getElementById('nf-vseobecne').hidden = true;
+  document.getElementById('nf-trener').hidden = false;
+  document.title = 'Tréner je už v appke | Matchball';
+  [].forEach.call(document.querySelectorAll('a[href="/treneri/"]'), function(a){
+    if (a.closest('.nav-links,.mobile-menu')) a.setAttribute('aria-current', 'page');
+  });
+})();
+</script>
 
 <footer id="kontakt">
   <div class="wrap">

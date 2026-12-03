@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tréneri na Slovensku a v Česku | Matchball</title>
-<meta name="description" content="Tréneri, ktorých si vieš rezervovať cez appku Matchball. Vyber si podľa mesta, hodnotenia a ceny — trénerovi platíš priamo.">
+<meta name="description" content="Tréneri, ktorých si vieš rezervovať cez appku Matchball. Vyber si podľa športu, mesta a hodnotenia, rezervácia trvá minútu.">
 <link rel="canonical" href="https://matchballapp.com/treneri/">
 <link rel="icon" href="/favicon.ico?v=2612" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=2612">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://matchballapp.com/treneri/">
 <meta property="og:title" content="Tréneri | Matchball">
-<meta property="og:description" content="Tréneri, ktorých si vieš rezervovať cez appku Matchball. Vyber si podľa mesta, hodnotenia a ceny — trénerovi platíš priamo.">
+<meta property="og:description" content="Tréneri, ktorých si vieš rezervovať cez appku Matchball. Vyber si podľa športu, mesta a hodnotenia, rezervácia trvá minútu.">
 <meta property="og:image" content="https://matchballapp.com/og.jpg?v=2612">
 <meta property="og:locale" content="sk_SK">
 <meta name="twitter:card" content="summary_large_image">
@@ -131,10 +131,10 @@ footer :focus-visible{outline-color:#4ADE80}
 .cta .lead,.cta-dark .lead{color:#fff;opacity:.92}
 
 @media (max-width:960px){.foot-grid{grid-template-columns:1fr}}
+/* Na dotyk aspoň 44 px na odkaz (WCAG 2.5.8 / Apple HIG). */
+@media (max-width:900px),(hover:none){.foot-links a{display:flex;align-items:center;min-height:44px;padding:0}}
 @media (max-width:560px){body{font-size:16px}.lead{font-size:17px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
-.sec-head{padding:24px 0 28px;max-width:44rem}
-.sec-head .lead{margin-top:16px}
 /* Filter: riadky výberu (šport, mesto) a riadok nástrojov. Čipy sú odkazy na
    hotové podstránky, takže fungujú aj bez JavaScriptu. */
 .filters{display:grid;gap:14px;padding:18px 18px 16px;background:var(--surface);border:1px solid var(--line);
@@ -216,14 +216,16 @@ footer :focus-visible{outline-color:#4ADE80}
 .coach-photo .portret{width:100%;height:100%;object-fit:cover;object-position:center 22%}
 .coach-photo .inic{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;
   background:var(--brand);color:var(--on-brand);font-size:1.8rem;font-weight:700;letter-spacing:-.02em}
-.badge-verified{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:6px;
-  padding:6px 12px 6px 9px;border-radius:999px;background:var(--mint);color:var(--brand-text);font-size:13px;font-weight:600}
-.badge-verified svg{width:13px;height:13px;flex:0 0 13px}
+/* „Overený“ je riadok pod menom, nie odznak na fotke — na logu klubu by ho prekryl. */
+.coach-overeny{display:flex;align-items:center;gap:6px;margin-top:4px;color:var(--brand-text);font-size:14px;font-weight:600}
+.coach-overeny svg{width:14px;height:14px;flex:0 0 14px}
 .coach-body{padding:18px 22px 22px;display:flex;flex-direction:column;flex:1}
 .coach-sport{font-size:14px;font-weight:600;color:var(--brand-text);line-height:1.45;margin-bottom:6px}
-.coach-card h3 a::after{content:"";position:absolute;inset:0;z-index:1}
-.coach-card h3 a:focus-visible{outline:none}
-.coach-card:has(h3 a:focus-visible){outline:3px solid var(--brand-text);outline-offset:3px}
+/* Meno je h2 na zozname trénerov a h3 pod nadpisom sekcie na stránke mesta. */
+.coach-card :is(h2,h3){font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.coach-card :is(h2,h3) a::after{content:"";position:absolute;inset:0;z-index:1}
+.coach-card :is(h2,h3) a:focus-visible{outline:none}
+.coach-card:has(:is(h2,h3) a:focus-visible){outline:3px solid var(--brand-text);outline-offset:3px}
 .coach-meta{margin-top:6px;color:var(--muted);font-size:15px;line-height:1.5}
 .coach-meta b{color:var(--ink);font-weight:600}
 .coach-meta .hv{color:var(--brand-text)}
@@ -271,8 +273,6 @@ footer :focus-visible{outline-color:#4ADE80}
 .cta-dark-note{color:#fff;opacity:.92;font-size:15px;margin-top:14px}
 
 @media (min-width:900px){
-  .sec-head{padding:40px 0 40px}
-  .sec-head .lead{margin-top:20px}
   .filters{padding:20px 24px;margin-bottom:32px;gap:16px}
   .fbar{margin-bottom:32px;gap:12px}
   .vsetky{margin-bottom:96px}
@@ -285,6 +285,30 @@ footer :focus-visible{outline-color:#4ADE80}
   .cta-dark-actions{display:flex;gap:12px}
   .empty{padding:48px 40px;margin-bottom:96px}
 }
+.lhead{display:grid;grid-template-columns:minmax(0,1fr);background:var(--brand);color:var(--on-brand);
+  border-radius:var(--r-big);overflow:hidden;overflow:clip;isolation:isolate;margin:4px 0 32px}
+.lhead-text{padding:36px 24px 4px;min-width:0}
+.lhead h1{color:#fff;overflow-wrap:anywhere}
+.lhead .lead{color:#fff;opacity:.94;margin-top:14px;max-width:26em}
+.lhead-media{position:relative;display:flex;justify-content:center;align-items:flex-start;height:250px;padding:28px 20px 0;
+  overflow:hidden;overflow:clip}
+/* Telefón — ten istý komponent ako na hlavnej stránke (index.html .phone). */
+.lhead .phone{position:relative;flex:none;width:min(220px,62%);background:#0A0B0A;border-radius:44px;padding:8px;
+  box-shadow:0 0 0 1.5px #5E635E,0 0 0 3px #1B1D1B,-28px 44px 60px -18px rgba(0,22,8,.55),-6px 10px 18px -6px rgba(0,22,8,.35);
+  transform:perspective(1800px) rotateY(-14deg) rotateX(5deg) rotate(6deg);transform-origin:50% 35%}
+.lhead .phone img{display:block;width:100%;height:auto;border-radius:36px;background:#F5F5F5}
+.lhead .phone::before{content:"";position:absolute;left:-4px;top:19%;width:3px;height:6%;border-radius:2px 0 0 2px;background:#2E312E}
+.lhead .phone::after{content:"";position:absolute;right:-4px;top:26%;width:3px;height:10%;border-radius:0 2px 2px 0;background:#2E312E}
+.lhead :focus-visible{outline-color:#fff}
+@media (min-width:900px){
+  .lhead{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);margin:8px 0 48px}
+  .lhead-text{padding:64px 0 64px 64px;align-self:center}
+  .lhead .lead{margin-top:18px}
+  .lhead-media{height:100%;min-height:340px;max-height:400px;padding-top:48px}
+  .lhead .phone{width:min(250px,82%);border-radius:50px;padding:9px}
+  .lhead .phone img{border-radius:41px}
+}
+@media (max-width:560px){.lhead{border-radius:32px}.lhead-text{padding:32px 22px 0}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Tréneri","url":"https://matchballapp.com/treneri/","numberOfItems":24,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://matchballapp.com/t/daniel-liptak/","name":"Daniel Lipták"},{"@type":"ListItem","position":2,"url":"https://matchballapp.com/t/igor-cur/","name":"Igor Cur"},{"@type":"ListItem","position":3,"url":"https://matchballapp.com/t/matus-polacek/","name":"Matúš Poláček"},{"@type":"ListItem","position":4,"url":"https://matchballapp.com/t/pavol-svec/","name":"Pavol Švec"},{"@type":"ListItem","position":5,"url":"https://matchballapp.com/t/frantisek-saroch/","name":"Frantisek Saroch"},{"@type":"ListItem","position":6,"url":"https://matchballapp.com/t/alex-kalina/","name":"Alex Kalina"},{"@type":"ListItem","position":7,"url":"https://matchballapp.com/t/dominika-hrabovska/","name":"Dominika Hrabovská"},{"@type":"ListItem","position":8,"url":"https://matchballapp.com/t/erno-molnar/","name":"Ernő Molnár"},{"@type":"ListItem","position":9,"url":"https://matchballapp.com/t/jan-novosad/","name":"Jan Novosad"},{"@type":"ListItem","position":10,"url":"https://matchballapp.com/t/jozef-kosturik/","name":"Jozef Kosturik"},{"@type":"ListItem","position":11,"url":"https://matchballapp.com/t/lenka-virklerova/","name":"Lenka Virklerová"},{"@type":"ListItem","position":12,"url":"https://matchballapp.com/t/lubos-oppenberger/","name":"Ľuboš Oppenberger"},{"@type":"ListItem","position":13,"url":"https://matchballapp.com/t/lukas-konarek/","name":"Lukas Konarek"},{"@type":"ListItem","position":14,"url":"https://matchballapp.com/t/martin-mucha/","name":"Martin Mucha"},{"@type":"ListItem","position":15,"url":"https://matchballapp.com/t/michal-macak/","name":"Michal Macák"},{"@type":"ListItem","position":16,"url":"https://matchballapp.com/t/milan-lietava/","name":"Milan Lietava"},{"@type":"ListItem","position":17,"url":"https://matchballapp.com/t/miriam/","name":"MIRIAM"},{"@type":"ListItem","position":18,"url":"https://matchballapp.com/t/peter-gric/","name":"Peter Grič"},{"@type":"ListItem","position":19,"url":"https://matchballapp.com/t/peter-vrba/","name":"Peter Vrba"},{"@type":"ListItem","position":20,"url":"https://matchballapp.com/t/rony-ivanecky/","name":"Rony Ivanecky"},{"@type":"ListItem","position":21,"url":"https://matchballapp.com/t/slavomir-daniel/","name":"Slavomír Daniel"},{"@type":"ListItem","position":22,"url":"https://matchballapp.com/t/tenisovy-klub-dubravka/","name":"Tenisovy Klub DÚBRAVKA"},{"@type":"ListItem","position":23,"url":"https://matchballapp.com/t/tomas-jez/","name":"Tomáš Jež"},{"@type":"ListItem","position":24,"url":"https://matchballapp.com/t/tomas-kalnicky/","name":"Tomáš Kalnicky"}]}</script>
 <script src="/m.js" defer></script>
@@ -335,9 +359,14 @@ footer :focus-visible{outline-color:#4ADE80}
     <span class="sep" aria-hidden="true">›</span>
     <span class="now" aria-current="page">Tréneri</span>
   </nav>
-  <header class="sec-head">
-    <h1>Tréneri</h1>
-    <p class="lead">Hľadáš trénera? Vyber si mesto a pozri si cenník aj hodnotenia skôr, než niekomu napíšeš.</p>
+  <header class="lhead">
+    <div class="lhead-text">
+      <h1>Tréneri</h1>
+      <p class="lead">Vyber si trénera podľa športu a mesta. Rezervácia v appke trvá minútu.</p>
+    </div>
+    <div class="lhead-media">
+      <div class="phone"><img src="/img/v2-trener.webp" alt="Appka: profil trénerky s hodnotením, voľnými časmi a tlačidlom Rezervovať" width="560" height="1217" decoding="async" fetchpriority="high"></div>
+    </div>
   </header>
 
   <div class="fbar" role="group" aria-label="Filter trénerov">
@@ -410,11 +439,11 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="1" data-hodnotenie="0.00" data-pocet="0" data-cena="15.00" data-meno="Daniel Lipták">
         <div class="coach-photo">
           <img class="portret" src="/t/daniel-liptak/foto.jpg" alt="" width="600" height="600" loading="lazy" decoding="async">
-          <span class="badge-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.5 4.5 10.5-10.5"></path></svg>Overený osobný tréner</span>
         </div>
         <div class="coach-body">
-          <p class="coach-sport">Fitnes · Funkčný tréning · Skupinové cvičenie · Box a kickbox</p>
-          <h3><a href="/t/daniel-liptak/">Daniel Lipták</a></h3>
+          <p class="coach-sport">Fitnes · Funkčný tréning · Skupinové cvičenie · +1</p>
+          <h2><a href="/t/daniel-liptak/">Daniel Lipták</a></h2>
+          <p class="coach-overeny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.5 4.5 10.5-10.5"></path></svg>Overený osobný tréner</p>
           <p class="coach-meta">Dojo Fit · Poprad</p>
           <div class="coach-foot">
             <div class="coach-price"><b>15 €</b><span>za hodinu</span></div>
@@ -425,11 +454,11 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="1" data-hodnotenie="0.00" data-pocet="0" data-cena="20.00" data-meno="Igor Cur">
         <div class="coach-photo">
           <span class="inic" aria-hidden="true">IC</span>
-          <span class="badge-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.5 4.5 10.5-10.5"></path></svg>Overený tréner</span>
         </div>
         <div class="coach-body">
           <p class="coach-sport">Box a kickbox</p>
-          <h3><a href="/t/igor-cur/">Igor Cur</a></h3>
+          <h2><a href="/t/igor-cur/">Igor Cur</a></h2>
+          <p class="coach-overeny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.5 4.5 10.5-10.5"></path></svg>Overený tréner</p>
           <p class="coach-meta">Košice</p>
           <div class="coach-foot">
             <div class="coach-price"><b>20 €</b><span>za hodinu</span></div>
@@ -440,11 +469,11 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="1" data-hodnotenie="0.00" data-pocet="0" data-cena="25.00" data-meno="Matúš Poláček">
         <div class="coach-photo">
           <span class="inic" aria-hidden="true">MP</span>
-          <span class="badge-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.5 4.5 10.5-10.5"></path></svg>Overený tréner</span>
         </div>
         <div class="coach-body">
           <p class="coach-sport">Bedminton</p>
-          <h3><a href="/t/matus-polacek/">Matúš Poláček</a></h3>
+          <h2><a href="/t/matus-polacek/">Matúš Poláček</a></h2>
+          <p class="coach-overeny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.5 4.5 10.5-10.5"></path></svg>Overený tréner</p>
           <p class="coach-meta">NTC, Tennis komplex, Kalimero · Košice</p>
           <div class="coach-foot">
             <div class="coach-price"><b>25 €</b><span>za hodinu</span></div>
@@ -455,11 +484,11 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="1" data-hodnotenie="0.00" data-pocet="0" data-cena="20.00" data-meno="Pavol Švec">
         <div class="coach-photo">
           <img class="portret" src="/t/pavol-svec/foto.jpg" alt="" width="600" height="600" loading="lazy" decoding="async">
-          <span class="badge-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.5 4.5 10.5-10.5"></path></svg>Overený tréner</span>
         </div>
         <div class="coach-body">
           <p class="coach-sport">Box a kickbox</p>
-          <h3><a href="/t/pavol-svec/">Pavol Švec</a></h3>
+          <h2><a href="/t/pavol-svec/">Pavol Švec</a></h2>
+          <p class="coach-overeny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.5 4.5 10.5-10.5"></path></svg>Overený tréner</p>
           <p class="coach-meta">Unique Fight Club · Nitra</p>
           <div class="coach-foot">
             <div class="coach-price"><b>20 €</b><span>za hodinu</span></div>
@@ -470,11 +499,11 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="0" data-hodnotenie="5.00" data-pocet="2" data-cena="12.00" data-meno="Frantisek Saroch">
         <div class="coach-photo">
           <img class="portret" src="/t/frantisek-saroch/foto.jpg" alt="" width="600" height="600" loading="lazy" decoding="async">
-          
         </div>
         <div class="coach-body">
           <p class="coach-sport">Bedminton</p>
-          <h3><a href="/t/frantisek-saroch/">Frantisek Saroch</a></h3>
+          <h2><a href="/t/frantisek-saroch/">Frantisek Saroch</a></h2>
+          
           <p class="coach-meta"><span class="hv" aria-hidden="true">★</span> <b>5,0</b> (2) · NTC · Košice</p>
           <div class="coach-foot">
             <div class="coach-price"><b>12 €</b><span>za hodinu</span></div>
@@ -485,12 +514,12 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="0" data-hodnotenie="0.00" data-pocet="0" data-cena="20.00" data-meno="Alex Kalina">
         <div class="coach-photo">
           <img class="portret" src="/t/alex-kalina/foto.jpg" alt="" width="600" height="600" loading="lazy" decoding="async">
-          
         </div>
         <div class="coach-body">
-          <p class="coach-sport">Futbal · Futsal · Volejbal · Plážový volejbal · Basketbal · Hádzaná · Florbal · Hokej · Fitnes · Funkčný tréning · Skupinové cvičenie · Kondičná príprava · Joga · Pilates · Box a kickbox · Bojové umenia · Sebaobrana · Beh · Lyžovanie · Snowboard · Korčuľovanie · Fyzioterapia · Masáže · Výživové poradenstvo · Športová psychológia · Servis výstroja</p>
-          <h3><a href="/t/alex-kalina/">Alex Kalina</a></h3>
-          <p class="coach-meta">💪= Fitness Centrá 🏀=E-Škola, ZŠ Sama Chalúpku, ŠH PD, Poprípade Dohoda. · Prievidza</p>
+          <p class="coach-sport">Futbal · Futsal · Volejbal · +23</p>
+          <h2><a href="/t/alex-kalina/">Alex Kalina</a></h2>
+          
+          <p class="coach-meta">Fitness Centrá, E-Škola, ZŠ Sama Chalúpku, ŠH PD, Poprípade Dohoda. · Prievidza</p>
           <div class="coach-foot">
             <div class="coach-price"><b>20 €</b><span>za hodinu</span></div>
             <span class="btn btn-brand btn-sm" aria-hidden="true">Pozri profil</span>
@@ -500,11 +529,11 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="0" data-hodnotenie="0.00" data-pocet="0" data-cena="18.00" data-meno="Dominika Hrabovská">
         <div class="coach-photo">
           <img class="portret" src="/t/dominika-hrabovska/foto.jpg" alt="" width="600" height="600" loading="lazy" decoding="async">
-          
         </div>
         <div class="coach-body">
           <p class="coach-sport">Fitnes · Funkčný tréning</p>
-          <h3><a href="/t/dominika-hrabovska/">Dominika Hrabovská</a></h3>
+          <h2><a href="/t/dominika-hrabovska/">Dominika Hrabovská</a></h2>
+          
           <p class="coach-meta">Fitcentrumsport, Baddy fitness · Košice</p>
           <div class="coach-foot">
             <div class="coach-price"><b>18 €</b><span>za hodinu</span></div>
@@ -515,11 +544,11 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="0" data-hodnotenie="0.00" data-pocet="0" data-cena="3.00" data-meno="Ernő Molnár">
         <div class="coach-photo">
           <span class="inic" aria-hidden="true">EM</span>
-          
         </div>
         <div class="coach-body">
           <p class="coach-sport">Šach</p>
-          <h3><a href="/t/erno-molnar/">Ernő Molnár</a></h3>
+          <h2><a href="/t/erno-molnar/">Ernő Molnár</a></h2>
+          
           <p class="coach-meta">Komárňanský Šachový Club · Komárno</p>
           <div class="coach-foot">
             <div class="coach-price"><b>3 €</b><span>za hodinu</span></div>
@@ -530,11 +559,11 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="0" data-hodnotenie="0.00" data-pocet="0" data-cena="30.00" data-meno="Jan Novosad">
         <div class="coach-photo">
           <span class="inic" aria-hidden="true">JN</span>
-          
         </div>
         <div class="coach-body">
-          <p class="coach-sport">Fitnes · Funkčný tréning · Skupinové cvičenie · Kondičná príprava · Bojové umenia · Športová psychológia</p>
-          <h3><a href="/t/jan-novosad/">Jan Novosad</a></h3>
+          <p class="coach-sport">Fitnes · Funkčný tréning · Skupinové cvičenie · +3</p>
+          <h2><a href="/t/jan-novosad/">Jan Novosad</a></h2>
+          
           <p class="coach-meta">City Sport Club (SADOP - Dom Techniky) · Žilina</p>
           <div class="coach-foot">
             <div class="coach-price"><b>30 €</b><span>za hodinu</span></div>
@@ -545,11 +574,11 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="0" data-hodnotenie="0.00" data-pocet="0" data-cena="15.00" data-meno="Jozef Kosturik">
         <div class="coach-photo">
           <img class="portret" src="/t/jozef-kosturik/foto.jpg" alt="" width="600" height="600" loading="lazy" decoding="async">
-          
         </div>
         <div class="coach-body">
           <p class="coach-sport">Nohejbal</p>
-          <h3><a href="/t/jozef-kosturik/">Jozef Kosturik</a></h3>
+          <h2><a href="/t/jozef-kosturik/">Jozef Kosturik</a></h2>
+          
           <p class="coach-meta">Nohejbalový klub · Ružomberok</p>
           <div class="coach-foot">
             <div class="coach-price"><b>15 €</b><span>za hodinu</span></div>
@@ -560,11 +589,11 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="0" data-hodnotenie="0.00" data-pocet="0" data-cena="25.00" data-meno="Lenka Virklerová">
         <div class="coach-photo">
           <img class="portret" src="/t/lenka-virklerova/foto.jpg" alt="" width="600" height="600" loading="lazy" decoding="async">
-          
         </div>
         <div class="coach-body">
           <p class="coach-sport">Tenis</p>
-          <h3><a href="/t/lenka-virklerova/">Lenka Virklerová</a></h3>
+          <h2><a href="/t/lenka-virklerova/">Lenka Virklerová</a></h2>
+          
           <p class="coach-meta">TK PROFI · Senec</p>
           <div class="coach-foot">
             <div class="coach-price"><b>25 €</b><span>za hodinu</span></div>
@@ -575,11 +604,11 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="0" data-hodnotenie="0.00" data-pocet="0" data-cena="20.00" data-meno="Ľuboš Oppenberger">
         <div class="coach-photo">
           <img class="portret" src="/t/lubos-oppenberger/foto.jpg" alt="" width="600" height="600" loading="lazy" decoding="async">
-          
         </div>
         <div class="coach-body">
           <p class="coach-sport">Stolný tenis</p>
-          <h3><a href="/t/lubos-oppenberger/">Ľuboš Oppenberger</a></h3>
+          <h2><a href="/t/lubos-oppenberger/">Ľuboš Oppenberger</a></h2>
+          
           <p class="coach-meta">CVČ STK Štúrova Ulica · Nové Mesto nad Váhom</p>
           <div class="coach-foot">
             <div class="coach-price"><b>20 €</b><span>za hodinu</span></div>
@@ -590,11 +619,11 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="0" data-hodnotenie="0.00" data-pocet="0" data-cena="25.00" data-meno="Lukas Konarek">
         <div class="coach-photo">
           <img class="portret" src="/t/lukas-konarek/foto.jpg" alt="" width="600" height="600" loading="lazy" decoding="async">
-          
         </div>
         <div class="coach-body">
           <p class="coach-sport">Bedminton</p>
-          <h3><a href="/t/lukas-konarek/">Lukas Konarek</a></h3>
+          <h2><a href="/t/lukas-konarek/">Lukas Konarek</a></h2>
+          
           <p class="coach-meta">Relax Triblavinska, Dunajska Luzna, Malinovo · Bratislava</p>
           <div class="coach-foot">
             <div class="coach-price"><b>25 €</b><span>za hodinu</span></div>
@@ -605,11 +634,11 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="0" data-hodnotenie="0.00" data-pocet="0" data-cena="15.00" data-meno="Martin Mucha">
         <div class="coach-photo">
           <img class="portret" src="/t/martin-mucha/foto.jpg" alt="" width="600" height="600" loading="lazy" decoding="async">
-          
         </div>
         <div class="coach-body">
           <p class="coach-sport">Stolný tenis</p>
-          <h3><a href="/t/martin-mucha/">Martin Mucha</a></h3>
+          <h2><a href="/t/martin-mucha/">Martin Mucha</a></h2>
+          
           <p class="coach-meta">Ntc · Košice</p>
           <div class="coach-foot">
             <div class="coach-price"><b>15 €</b><span>za hodinu</span></div>
@@ -620,11 +649,11 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="0" data-hodnotenie="0.00" data-pocet="0" data-cena="5.00" data-meno="Michal Macák">
         <div class="coach-photo">
           <span class="inic" aria-hidden="true">MM</span>
-          
         </div>
         <div class="coach-body">
           <p class="coach-sport">Bojové umenia</p>
-          <h3><a href="/t/michal-macak/">Michal Macák</a></h3>
+          <h2><a href="/t/michal-macak/">Michal Macák</a></h2>
+          
           <p class="coach-meta">Habu Dojo · Bratislava</p>
           <div class="coach-foot">
             <div class="coach-price"><b>5 €</b><span>za hodinu</span></div>
@@ -635,11 +664,11 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="0" data-hodnotenie="0.00" data-pocet="0" data-cena="25.00" data-meno="Milan Lietava">
         <div class="coach-photo">
           <span class="inic" aria-hidden="true">ML</span>
-          
         </div>
         <div class="coach-body">
           <p class="coach-sport">Florbal</p>
-          <h3><a href="/t/milan-lietava/">Milan Lietava</a></h3>
+          <h2><a href="/t/milan-lietava/">Milan Lietava</a></h2>
+          
           <p class="coach-meta">Grasshoppers · Žilina</p>
           <div class="coach-foot">
             <div class="coach-price"><b>25 €</b><span>za hodinu</span></div>
@@ -650,11 +679,11 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="0" data-hodnotenie="0.00" data-pocet="0" data-cena="6.00" data-meno="MIRIAM">
         <div class="coach-photo">
           <img class="portret" src="/t/miriam/foto.jpg" alt="" width="600" height="600" loading="lazy" decoding="async">
-          
         </div>
         <div class="coach-body">
           <p class="coach-sport">Bedminton</p>
-          <h3><a href="/t/miriam/">MIRIAM</a></h3>
+          <h2><a href="/t/miriam/">MIRIAM</a></h2>
+          
           <p class="coach-meta">NTC · Košice</p>
           <div class="coach-foot">
             <div class="coach-price"><b>6 €</b><span>za hodinu</span></div>
@@ -665,11 +694,11 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="0" data-hodnotenie="0.00" data-pocet="0" data-cena="30.00" data-meno="Peter Grič">
         <div class="coach-photo">
           <img class="portret" src="/t/peter-gric/foto.jpg" alt="" width="600" height="600" loading="lazy" decoding="async">
-          
         </div>
         <div class="coach-body">
           <p class="coach-sport">Tenis</p>
-          <h3><a href="/t/peter-gric/">Peter Grič</a></h3>
+          <h2><a href="/t/peter-gric/">Peter Grič</a></h2>
+          
           <p class="coach-meta">VTC · Pezinok</p>
           <div class="coach-foot">
             <div class="coach-price"><b>30 €</b><span>za hodinu</span></div>
@@ -680,11 +709,11 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="0" data-hodnotenie="0.00" data-pocet="0" data-cena="20.00" data-meno="Peter Vrba">
         <div class="coach-photo">
           <span class="inic" aria-hidden="true">PV</span>
-          
         </div>
         <div class="coach-body">
           <p class="coach-sport">Florbal</p>
-          <h3><a href="/t/peter-vrba/">Peter Vrba</a></h3>
+          <h2><a href="/t/peter-vrba/">Peter Vrba</a></h2>
+          
           <p class="coach-meta">Košice</p>
           <div class="coach-foot">
             <div class="coach-price"><b>20 €</b><span>za hodinu</span></div>
@@ -695,11 +724,11 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="0" data-hodnotenie="0.00" data-pocet="0" data-cena="40.00" data-meno="Rony Ivanecky">
         <div class="coach-photo">
           <span class="inic" aria-hidden="true">RI</span>
-          
         </div>
         <div class="coach-body">
           <p class="coach-sport">Tenis</p>
-          <h3><a href="/t/rony-ivanecky/">Rony Ivanecky</a></h3>
+          <h2><a href="/t/rony-ivanecky/">Rony Ivanecky</a></h2>
+          
           <p class="coach-meta">Slnečne Jazera · Senec</p>
           <div class="coach-foot">
             <div class="coach-price"><b>40 €</b><span>za hodinu</span></div>
@@ -710,11 +739,11 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="0" data-hodnotenie="0.00" data-pocet="0" data-cena="10.00" data-meno="Slavomír Daniel">
         <div class="coach-photo">
           <span class="inic" aria-hidden="true">SD</span>
-          
         </div>
         <div class="coach-body">
           <p class="coach-sport">Bedminton</p>
-          <h3><a href="/t/slavomir-daniel/">Slavomír Daniel</a></h3>
+          <h2><a href="/t/slavomir-daniel/">Slavomír Daniel</a></h2>
+          
           <p class="coach-meta">Natejovce · Poprad</p>
           <div class="coach-foot">
             <div class="coach-price"><b>10 €</b><span>za hodinu</span></div>
@@ -725,11 +754,11 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="0" data-hodnotenie="0.00" data-pocet="0" data-cena="28.00" data-meno="Tenisovy Klub DÚBRAVKA">
         <div class="coach-photo">
           <img class="portret" src="/t/tenisovy-klub-dubravka/foto.jpg" alt="" width="600" height="600" loading="lazy" decoding="async">
-          
         </div>
         <div class="coach-body">
           <p class="coach-sport">Tenis</p>
-          <h3><a href="/t/tenisovy-klub-dubravka/">Tenisovy Klub DÚBRAVKA</a></h3>
+          <h2><a href="/t/tenisovy-klub-dubravka/">Tenisovy Klub DÚBRAVKA</a></h2>
+          
           <p class="coach-meta">Dúbravské športové centrum · Bratislava</p>
           <div class="coach-foot">
             <div class="coach-price"><b>28 €</b><span>za hodinu</span></div>
@@ -740,11 +769,11 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="0" data-hodnotenie="0.00" data-pocet="0" data-cena="3.00" data-meno="Tomáš Jež">
         <div class="coach-photo">
           <span class="inic" aria-hidden="true">TJ</span>
-          
         </div>
         <div class="coach-body">
           <p class="coach-sport">Stolný tenis</p>
-          <h3><a href="/t/tomas-jez/">Tomáš Jež</a></h3>
+          <h2><a href="/t/tomas-jez/">Tomáš Jež</a></h2>
+          
           <p class="coach-meta">ŠKST · Spišské Vlachy</p>
           <div class="coach-foot">
             <div class="coach-price"><b>3 €</b><span>za hodinu</span></div>
@@ -755,11 +784,11 @@ footer :focus-visible{outline-color:#4ADE80}
       <article class="coach-card" data-overeny="0" data-hodnotenie="0.00" data-pocet="0" data-cena="20.00" data-meno="Tomáš Kalnicky">
         <div class="coach-photo">
           <img class="portret" src="/t/tomas-kalnicky/foto.jpg" alt="" width="600" height="600" loading="lazy" decoding="async">
-          
         </div>
         <div class="coach-body">
           <p class="coach-sport">Florbal · Hokej · Korčuľovanie</p>
-          <h3><a href="/t/tomas-kalnicky/">Tomáš Kalnicky</a></h3>
+          <h2><a href="/t/tomas-kalnicky/">Tomáš Kalnicky</a></h2>
+          
           <p class="coach-meta">Martin</p>
           <div class="coach-foot">
             <div class="coach-price"><b>20 €</b><span>za hodinu</span></div>
@@ -773,9 +802,9 @@ footer :focus-visible{outline-color:#4ADE80}
   <section class="kroky">
     <h2>Ako to funguje</h2>
     <ol>
-      <li><b>Vyber si trénera</b><p>Pozri si šport, mesto, cenník aj hodnotenia. Všetko vidíš hneď tu, bez appky.</p></li>
+      <li><b>Vyber si trénera</b><p>Pozri si šport, mesto aj hodnotenia. Všetko vidíš hneď tu, bez appky.</p></li>
       <li><b>Pošli žiadosť o termín</b><p>V appke vyberieš deň, čas a počet hráčov. Trvá to minútu.</p></li>
-      <li><b>Tréner potvrdí</b><p>Dozvieš sa to hneď. Trénerovi platíš priamo, QR prevodom alebo v hotovosti.</p></li>
+      <li><b>Tréner potvrdí</b><p>Odpoveď príde hneď a termín ti naskočí v kalendári.</p></li>
     </ol>
   </section>
 
@@ -797,7 +826,7 @@ footer :focus-visible{outline-color:#4ADE80}
   <section class="cta-dark">
     <div class="cta-dark-text">
       <h2>Rezervuj si tréning.</h2>
-      <p class="lead">Stiahni si Matchball, vyber termín a trénerovi zaplať priamo, QR prevodom alebo v hotovosti.</p>
+      <p class="lead">Stiahni si Matchball a vyber si termín, ktorý ti sedí.</p>
       <p class="cta-dark-note">Trénuješ? Založ si v appke profil a pridaj fotku alebo pár viet o sebe. Po schválení ti verejná stránka vznikne sama.</p>
     </div>
     <div class="cta-dark-actions">

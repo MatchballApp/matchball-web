@@ -131,10 +131,10 @@ footer :focus-visible{outline-color:#4ADE80}
 .cta .lead,.cta-dark .lead{color:#fff;opacity:.92}
 
 @media (max-width:960px){.foot-grid{grid-template-columns:1fr}}
+/* Na dotyk aspoň 44 px na odkaz (WCAG 2.5.8 / Apple HIG). */
+@media (max-width:900px),(hover:none){.foot-links a{display:flex;align-items:center;min-height:44px;padding:0}}
 @media (max-width:560px){body{font-size:16px}.lead{font-size:17px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
-.sec-head{padding:24px 0 28px;max-width:44rem}
-.sec-head .lead{margin-top:16px}
 /* Filter: riadky výberu (šport, mesto) a riadok nástrojov. Čipy sú odkazy na
    hotové podstránky, takže fungujú aj bez JavaScriptu. */
 .filters{display:grid;gap:14px;padding:18px 18px 16px;background:var(--surface);border:1px solid var(--line);
@@ -216,14 +216,16 @@ footer :focus-visible{outline-color:#4ADE80}
 .coach-photo .portret{width:100%;height:100%;object-fit:cover;object-position:center 22%}
 .coach-photo .inic{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;
   background:var(--brand);color:var(--on-brand);font-size:1.8rem;font-weight:700;letter-spacing:-.02em}
-.badge-verified{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:6px;
-  padding:6px 12px 6px 9px;border-radius:999px;background:var(--mint);color:var(--brand-text);font-size:13px;font-weight:600}
-.badge-verified svg{width:13px;height:13px;flex:0 0 13px}
+/* „Overený“ je riadok pod menom, nie odznak na fotke — na logu klubu by ho prekryl. */
+.coach-overeny{display:flex;align-items:center;gap:6px;margin-top:4px;color:var(--brand-text);font-size:14px;font-weight:600}
+.coach-overeny svg{width:14px;height:14px;flex:0 0 14px}
 .coach-body{padding:18px 22px 22px;display:flex;flex-direction:column;flex:1}
 .coach-sport{font-size:14px;font-weight:600;color:var(--brand-text);line-height:1.45;margin-bottom:6px}
-.coach-card h3 a::after{content:"";position:absolute;inset:0;z-index:1}
-.coach-card h3 a:focus-visible{outline:none}
-.coach-card:has(h3 a:focus-visible){outline:3px solid var(--brand-text);outline-offset:3px}
+/* Meno je h2 na zozname trénerov a h3 pod nadpisom sekcie na stránke mesta. */
+.coach-card :is(h2,h3){font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.coach-card :is(h2,h3) a::after{content:"";position:absolute;inset:0;z-index:1}
+.coach-card :is(h2,h3) a:focus-visible{outline:none}
+.coach-card:has(:is(h2,h3) a:focus-visible){outline:3px solid var(--brand-text);outline-offset:3px}
 .coach-meta{margin-top:6px;color:var(--muted);font-size:15px;line-height:1.5}
 .coach-meta b{color:var(--ink);font-weight:600}
 .coach-meta .hv{color:var(--brand-text)}
@@ -271,8 +273,6 @@ footer :focus-visible{outline-color:#4ADE80}
 .cta-dark-note{color:#fff;opacity:.92;font-size:15px;margin-top:14px}
 
 @media (min-width:900px){
-  .sec-head{padding:40px 0 40px}
-  .sec-head .lead{margin-top:20px}
   .filters{padding:20px 24px;margin-bottom:32px;gap:16px}
   .fbar{margin-bottom:32px;gap:12px}
   .vsetky{margin-bottom:96px}
@@ -314,7 +314,7 @@ footer :focus-visible{outline-color:#4ADE80}
 .mesta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-bottom:64px}
 .mesto-karta{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:20px 22px}
 .mesto-karta:hover{border-color:var(--brand-text)}
-.mesto-karta h3{font-size:22px}
+.mesto-karta h2{font-size:22px;line-height:1.25}
 .mesto-karta p{color:var(--muted);margin-top:6px;font-size:15px}
 .mesto-karta .sp{color:var(--brand-text);font-weight:600;font-size:14px;margin-top:12px}
 
