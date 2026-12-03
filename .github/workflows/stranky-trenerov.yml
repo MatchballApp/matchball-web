@@ -49,8 +49,10 @@ jobs:
           # zoznam sparingových skupín a dlaždice miest na hlavnej stránke.
           # `404.html` je stránka „Tréner je už v appke“ pre odkazy na trénerov,
           # ktorým stránka ešte nevznikla; `t/<slug>/og.jpg` je obrázok do správy.
-          # `avatary/` sa negeneruje — maskoti sú v repe natrvalo.
-          git add -A t treneri skupiny sitemap.xml index.html 404.html .well-known .nojekyll
+          # `mesta` a `pre-trenerov` generátor píše od 17. 10. 2026, ale do commitu
+          # sa nedostávali — na webe tak ostávala verzia z posledného ručného
+          # behu (29. 11. 2026 ešte s platbou kartou a balíčkami).
+          git add -A t treneri skupiny mesta pre-trenerov sitemap.xml index.html 404.html .well-known .nojekyll
           # Generátor je idempotentný, takže vo väčšine nocí niet čo commitnúť —
           # bez tejto poistky by `git commit` spadol na prázdnom indexe a celý
           # beh by sa tváril ako chyba.

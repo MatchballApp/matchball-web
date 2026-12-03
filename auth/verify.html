@@ -3,22 +3,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Matchball — potvrdenie e-mailu</title>
-<link rel="icon" href="/favicon-m.ico" sizes="48x48">
-<link rel="apple-touch-icon" sizes="180x180" href="/icon-m-180.png">
-<meta name="theme-color" content="#071A13">
+<link rel="icon" href="/favicon.ico?v=2611" sizes="48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png?v=2611">
+<meta name="theme-color" content="#181918">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Ten istý vzhľad ako matchballapp.com od 17. 9. 2026 — svetlá stránka,
-   zelená z loga, písmo Outfit. Bez tmavého režimu: web má jednu identitu. */
-:root{--ink:#071A13;--paper:#F5F8F5;--card:#FFFFFF;--green:#15803D;
-  --green-soft:#E9F5ED;--fg:#0F1F17;--muted:#47594F;--line:#DFE8E2}
+/* Ten istý vzhľad ako matchballapp.com a appka (identita 25. 11. 2026) —
+   svetlá stránka, sýta zelená, nadpisy Sora. Bez tmavého režimu: web má
+   jednu identitu. */
+:root{--brand:#0E8533;--ink:#181918;--paper:#F4F5F4;--card:#FFFFFF;--green:#0B7A2D;
+  --green-soft:#E3F5E8;--fg:#181818;--muted:#4A4D4A;--line:#DFE2DF}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--fg);
-  font-family:"Outfit",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;
   display:flex;flex-direction:column;align-items:center;min-height:100vh}
+h1,h2,h3,.brand,.znacka{font-family:"Sora",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 img{display:block;max-width:100%}
 .znacka{display:flex;align-items:center;gap:10px;padding:26px 20px 0;
   font-weight:700;font-size:1.06rem;letter-spacing:-.02em;text-decoration:none;color:inherit}
@@ -30,7 +32,7 @@ h1{font-size:clamp(1.5rem,5vw,1.9rem);font-weight:800;letter-spacing:-.028em;
   word-spacing:.05em;line-height:1.12;margin:0 0 .6rem}
 p{margin:0 0 .9rem;color:var(--muted)}
 </style>
-<a class="znacka" href="/"><img src="/logo-m.webp" alt="" width="192" height="192"><span>Matchball</span></a>
+<a class="znacka" href="/"><img src="/logo.webp?v=2611" alt="" width="192" height="192"><span>Matchball</span></a>
 <main>
   <div id="state">
     <p>Overujem…</p>

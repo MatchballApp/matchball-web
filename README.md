@@ -8,34 +8,47 @@ v súkromnom repozitári `MatchballApp/matchball`.
 
 ## Kde je zdroj vzhľadu
 
-Hlavná stránka (`index.html`) sa píše v repe appky, v `web/index.html`, a sem
-sa kopíruje hotová — aj s `logo.webp`, `logo.png`, `og.jpg`, `favicon.ico`,
-`icon-*.png` a `img/*.webp`. **Tá kópia je zdroj pravdy o dizajne**: paleta
-(zelená `#1E9E52` / `#15803D`, limetka `#51E041`, tmavozelená `#071A13`, modrá
-`#1378ED`), písmo Outfit, plávajúca tmavá sklenená hlavička, guľaté tlačidlá
-a tmavá pätička. Podstránky (generátor nižšie, `legal/`, `g/`, `i/`, `auth/`)
-majú vlastné inline CSS, ale rovnaké tokeny a rovnakú hlavičku s pätičkou —
-pri zmene vzhľadu hlavnej stránky ich treba prepísať s ňou.
+Hlavná stránka (`index.html`) sa píše tu. **Dizajn ide podľa appky**
+(identita z 25. 11. 2026, `src/theme/colors.ts` a `fonts.ts` v repe appky):
+sýta zelená `#0E8533` ako výplň s bielym písmom (`--brand`), `#0B7A2D` na
+zelený text na svetlom, `#4ADE80` na tmavom, mätová `#E3F5E8`, tmavá
+`#181918`, nadpisy Sora, text systémovým písmom, plávajúca tmavá sklenená
+hlavička, guľaté tlačidlá a tmavá pätička. Podstránky (generátor nižšie,
+`g/`, `i/`, `auth/`, `stiahnut/`, `video/`) majú vlastné inline CSS, ale
+rovnaké tokeny a rovnakú hlavičku s pätičkou — pri zmene vzhľadu hlavnej
+stránky ich treba prepísať s ňou. `legal/` generuje repo appky
+(`scripts/build-legal-page.mjs`) a má zatiaľ starú paletu aj písmo.
 
-`avatar-zastupny.webp` je zástupná fotka trénera a partie: tmavozelený štvorec
-so srdcom, ktorý `object-fit:cover` oreže na čistý kruh. Samotné `logo.webp` je
-priehľadné srdce — v okrúhlom rámčeku by z neho ostali odseknuté krídla.
+### Logo a ikony (od 29. 11. 2026)
+
+Biele M z dvoch postáv v zelenom kruhu, vyrobené z `assets/icon.png` appky:
+`logo.webp`/`logo.png` (kruh, priehľadné okolie), `favicon.ico` (16/32/48,
+kruh), `icon-32.png` (kruh), `icon-180/192/512.png` (plný štvorec — iOS a
+Android si rohy orežú samy), `og.jpg` (1200×630, zelená plocha, M a nápis).
+HTML na ne odkazuje s `?v=2611`, aby prehliadače a siete zahodili staré
+logo z vyrovnávacej pamäte. Staré mená (`logo-m.*`, `icon-m-*`, `icon-srdce-*`,
+`favicon-m.ico`, `favicon-srdce.ico`, `og-m.jpg`, `avatar-zastupny*.webp`)
+nesú TEN ISTÝ nový obsah — kvôli cudzím odkazom, starým zdieľaniam a
+`legal/`, ktoré na `-m` súbory odkazuje. Nemazať.
+
+Bez fotky ukazuje web iniciály na mätovom kruhu (tréner, recenzent) alebo
+ikonu športu (partia) — maskoti ani zástupná fotka sa ako náhrada fotky
+nepoužívajú (appka od 26. 11. 2026 tiež nie).
 
 Dôvod: ten istý text musí byť v aplikácii aj na webe. Keby sa udržiavali
 zvlášť, po prvej zmene by sa rozišli — a rozpor medzi tým, čo sľubujeme
 na webe a čo v aplikácii, je pri kontrole to najhoršie, čo môže nastať.
 
-## Systém vzhľadu (revízia 9. 10. 2026)
+## Systém vzhľadu (revízia 9. 10. 2026, identita 29. 11. 2026)
 
-Jedna myšlienka: **spájanie**. Nesie ju prechod z loga (modrá `#1378ED` →
-tyrkysová → zelená), v CSS ako `--grad` (na svetlom) a `--grad-on-dark` (na
-tmavom). Je to **akcent, nie farba akcie**: druhá veta sloganu, čiarka pred
-nadpisom sekcie, čísla pilierov, „ball" v mene značky a žiara tmavých panelov.
-Akcie ostávajú zelené ako v appke (`#15803D`, na tmavom limetka `#51E041`).
+Modro-zelený prechod starého loga skončil 29. 11. 2026: `--grad` a
+`--grad-on-dark` ostali ako tokeny, ale sú plná zelená (`#0B7A2D`, na tmavom
+`#4ADE80`), aby triedy `.grad` netreba prepisovať v HTML. Meno značky je
+jedno slovo bez „ball" v prechode.
 
 - **Hlavná stránka**: úvod (slogan + video) → tri piliere (spoluhráč, partia,
-  tréner; mestá dopĺňa generátor) → odmeny → 42 športov → pre trénerov →
-  zdravie a služby → férové podmienky (štyri fakty + platby) → výzva.
+  tréner; mestá dopĺňa generátor) → darčeky → 42 športov → pre trénerov →
+  zdravie a služby → férové podmienky (štyri fakty, QR, hotovosť, kurt) → výzva.
   Tmavé plochy sú zaoblené panely (`.panel.on-dark`), úvod je zaoblený dole.
 - **Podstránky z generátora** majú tie isté tokeny v `CSS_ZAKLAD`, tú istú
   hlavičku (aj s menu na telefóne) a pätičku. Pri zmene tokenov na hlavnej
@@ -117,10 +130,9 @@ Generátor z neho stavia `SPORT_ORDER`/`SPORT_NAZOV`/`SPORT_GENITIV`/`SPORT_SLUG
 aj zoznam služieb (`SPORT_DRUH`); cenník služby (fyzioterapia a pod.) číta
 z `pricing_by_sport[<kód>].items`, nie z hodinových pásiem.
 
-Maskoti skupín v `avatary/` sú zmenšené kópie (320 px) `src/assets/avatars/` z repa
-appky (224 px, JPEG). Generátor ich nesťahuje — sú v repe natrvalo a odkazuje
-sa na ne podľa `avatar_id`. Keď v appke pribudne nový maskot, treba jeho
-obrázok doniesť sem, inak karta skupiny ukáže logo.
+Maskoti v `avatary/` (staré avatary appky) generátor od 29. 11. 2026
+nepoužíva — partia bez fotky má ikonu športu, organizátor bez fotky nič.
+Súbory ostali v repe len pre prípadné staré odkazy.
 
 QR kód sa kreslí pri generovaní (`scripts/qrcode.js`, kópia balíka
 `qrcode-generator`, MIT). Zámerne, nie cez cudziu QR službu: kto si otvorí
