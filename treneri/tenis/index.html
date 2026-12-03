@@ -164,6 +164,47 @@ footer :focus-visible{outline-color:#4ADE80}
 @media (max-width:520px){.sort-wrap .sl{display:none}.sort-wrap{padding-left:10px}}
 .pocet-vysledkov{color:var(--muted);font-size:15px;margin-bottom:18px;font-variant-numeric:tabular-nums}
 
+/* Filter trénerov: lišta s dvoma výbermi (šport, mesto) a nástrojmi. Výber je
+   natívny <select> v tvare pilulky — na telefóne ho otvorí systém, klávesnicou
+   sa ovláda sám. Odkazy na všetky podstránky sú dole v <details>. */
+.fbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-bottom:24px}
+.fsel{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:56px;min-width:0;
+  padding:7px 44px 7px 20px;border-radius:999px;background:var(--surface);border:1px solid var(--line);cursor:pointer}
+.fsel:hover{border-color:var(--brand-text)}
+.fsel:focus-within{outline:3px solid var(--brand-text);outline-offset:3px}
+.fsel .fl{font-size:12px;font-weight:600;color:var(--muted);line-height:1.2}
+.fsel select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:600 16px Sora,sans-serif;
+  color:var(--ink);padding:0;margin:0;cursor:pointer;min-width:0;max-width:100%;text-overflow:ellipsis;outline:none}
+.fsel select option{font-weight:400;background:var(--surface);color:var(--ink)}
+.fsel::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;margin-top:-6px;
+  border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);pointer-events:none}
+.fbar .fpill{min-height:56px}
+.fbar .sort-wrap{min-height:56px;margin-left:auto}
+.fbar .sort-wrap select{min-height:54px}
+.fbar-lenoverit{margin-left:auto}
+@media (max-width:520px){
+  .fsel{flex:1 1 calc(50% - 5px);min-width:0;padding-left:14px;padding-right:32px}
+  .fsel::after{right:14px}
+  .fsel select{width:100%;font-size:15px}
+  .fbar .fpill,.fbar .sort-wrap{flex:1 1 calc(50% - 5px);min-width:0;justify-content:center;margin-left:0;padding-left:12px;padding-right:12px}
+  .fbar .sort-wrap select{width:100%;min-width:0}
+}
+/* Všetky športy a mestá — tichý zoznam odkazov (pre vyhľadávače aj pre ľudí). */
+.vsetky{margin-bottom:64px;border-top:1px solid var(--line)}
+.vsetky summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;cursor:pointer;
+  list-style:none;font-weight:600;font-size:16px}
+.vsetky summary::-webkit-details-marker{display:none}
+.vsetky summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
+  transform:rotate(45deg);margin:-4px 6px 0 0;flex:0 0 8px}
+.vsetky[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.vsetky summary:focus-visible{outline:3px solid var(--brand-text);outline-offset:3px;border-radius:12px}
+.vsetky h3{font-size:14px;font-weight:600;color:var(--muted);margin:8px 0 10px}
+.vsetky ul{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+.vsetky li a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:15px;text-decoration:none}
+.vsetky li a:hover{color:var(--brand-text);text-decoration:underline}
+.vsetky li a[aria-current="true"]{color:var(--brand-text);font-weight:600}
+.vsetky li span{color:var(--muted);margin-left:5px;font-variant-numeric:tabular-nums}
+
 /* Karta trénera: fotka (alebo iniciály), šport, meno, miesto, cena. Celá karta
    je jeden odkaz: nadpis má roztiahnutú klikaciu plochu. Karta nemá tieň,
    oddeľuje ju plocha a obrys. */
@@ -233,6 +274,8 @@ footer :focus-visible{outline-color:#4ADE80}
   .sec-head{padding:40px 0 40px}
   .sec-head .lead{margin-top:20px}
   .filters{padding:20px 24px;margin-bottom:32px;gap:16px}
+  .fbar{margin-bottom:32px;gap:12px}
+  .vsetky{margin-bottom:96px}
   .frow{grid-template-columns:5.5rem 1fr;align-items:center;gap:12px}
   .fchips{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
   .grid-coaches{grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:96px}
@@ -299,56 +342,50 @@ footer :focus-visible{outline-color:#4ADE80}
     <p class="lead">Hľadáš trénera tenisu? Vyber si mesto a pozri si cenník aj hodnotenia skôr, než niekomu napíšeš.</p>
   </header>
 
-  <div class="filters">
-    <div class="frow">
-      <span class="flabel" id="f-sport">Šport</span>
-      <div class="fchips" role="group" aria-labelledby="f-sport">
-        <a class="fpill" href="/treneri/">Všetky <span class="n">24</span></a>
-        <a class="fpill" href="/treneri/tenis/" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"></circle><path d="M4.6 7c2.8 2.2 2.8 7.8 0 10M19.4 7c-2.8 2.2-2.8 7.8 0 10"></path></svg>Tenis <span class="n">4</span></a>
-        <a class="fpill" href="/treneri/bedminton/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.2" r="1.6"></circle><path d="M12 6v3M8.2 20.5L10.6 9M15.8 20.5L13.4 9M5.2 17L10 9M18.8 17L14 9"></path></svg>Bedminton <span class="n">5</span></a>
-        <a class="fpill" href="/treneri/stolny-tenis/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="9.5" r="6.3"></circle><path d="M14.7 13.8L20 19.5"></path></svg>Stolný tenis <span class="n">3</span></a>
-        <a class="fpill" href="/treneri/futbal/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"></circle><path d="M12 3.4v17.2M4 8.6h16M4 15.4h16"></path></svg>Futbal <span class="n">1</span></a>
-        <a class="fpill" href="/treneri/futsal/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"></circle><path d="M12 3.4v17.2M4 8.6h16M4 15.4h16"></path></svg>Futsal <span class="n">1</span></a>
-        <a class="fpill" href="/treneri/volejbal/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"></circle><path d="M12 3.4v17.2M4 8.6h16M4 15.4h16"></path></svg>Volejbal <span class="n">1</span></a>
-        <a class="fpill" href="/treneri/plazovy-volejbal/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"></circle><path d="M12 3.4v17.2M4 8.6h16M4 15.4h16"></path></svg>Plážový volejbal <span class="n">1</span></a>
-        <a class="fpill" href="/treneri/basketbal/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"></circle><path d="M12 3.4v17.2M4 8.6h16M4 15.4h16"></path></svg>Basketbal <span class="n">1</span></a>
-        <a class="fpill" href="/treneri/hadzana/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"></circle><path d="M12 3.4v17.2M4 8.6h16M4 15.4h16"></path></svg>Hádzaná <span class="n">1</span></a>
-        <a class="fpill" href="/treneri/florbal/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"></circle><path d="M12 3.4v17.2M4 8.6h16M4 15.4h16"></path></svg>Florbal <span class="n">4</span></a>
-        <a class="fpill" href="/treneri/hokej/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"></circle><path d="M12 3.4v17.2M4 8.6h16M4 15.4h16"></path></svg>Hokej <span class="n">2</span></a>
-        <a class="fpill" href="/treneri/nohejbal/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"></circle><path d="M12 3.4v17.2M4 8.6h16M4 15.4h16"></path></svg>Nohejbal <span class="n">1</span></a>
-        <a class="fpill" href="/treneri/fitnes/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v8M18 8v8M3 12h1.5M19.5 12H21M6 12h12"></path></svg>Fitnes <span class="n">4</span></a>
-        <a class="fpill" href="/treneri/funkcny-trening/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v8M18 8v8M3 12h1.5M19.5 12H21M6 12h12"></path></svg>Funkčný tréning <span class="n">4</span></a>
-        <a class="fpill" href="/treneri/skupinove-cvicenie/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v8M18 8v8M3 12h1.5M19.5 12H21M6 12h12"></path></svg>Skupinové cvičenie <span class="n">3</span></a>
-        <a class="fpill" href="/treneri/kondicna-priprava/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v8M18 8v8M3 12h1.5M19.5 12H21M6 12h12"></path></svg>Kondičná príprava <span class="n">2</span></a>
-        <a class="fpill" href="/treneri/joga/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v8M18 8v8M3 12h1.5M19.5 12H21M6 12h12"></path></svg>Joga <span class="n">1</span></a>
-        <a class="fpill" href="/treneri/pilates/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v8M18 8v8M3 12h1.5M19.5 12H21M6 12h12"></path></svg>Pilates <span class="n">1</span></a>
-        <a class="fpill" href="/treneri/box-a-kickbox/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v8M18 8v8M3 12h1.5M19.5 12H21M6 12h12"></path></svg>Box a kickbox <span class="n">4</span></a>
-        <a class="fpill" href="/treneri/bojove-umenia/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v8M18 8v8M3 12h1.5M19.5 12H21M6 12h12"></path></svg>Bojové umenia <span class="n">3</span></a>
-        <a class="fpill" href="/treneri/sebaobrana/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v8M18 8v8M3 12h1.5M19.5 12H21M6 12h12"></path></svg>Sebaobrana <span class="n">1</span></a>
-        <a class="fpill" href="/treneri/beh/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.4" r="2"></circle><path d="M12 8v5.4M12 13.4l-4 7M12 13.4l4 7M8.4 10l3.6 1.6 3.6-3"></path></svg>Beh <span class="n">1</span></a>
-        <a class="fpill" href="/treneri/lyzovanie/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.4" r="2"></circle><path d="M12 8v5.4M12 13.4l-4 7M12 13.4l4 7M8.4 10l3.6 1.6 3.6-3"></path></svg>Lyžovanie <span class="n">1</span></a>
-        <a class="fpill" href="/treneri/snowboard/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.4" r="2"></circle><path d="M12 8v5.4M12 13.4l-4 7M12 13.4l4 7M8.4 10l3.6 1.6 3.6-3"></path></svg>Snowboard <span class="n">1</span></a>
-        <a class="fpill" href="/treneri/korculovanie/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.4" r="2"></circle><path d="M12 8v5.4M12 13.4l-4 7M12 13.4l4 7M8.4 10l3.6 1.6 3.6-3"></path></svg>Korčuľovanie <span class="n">2</span></a>
-        <a class="fpill" href="/treneri/sach/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.4" r="2"></circle><path d="M12 8v5.4M12 13.4l-4 7M12 13.4l4 7M8.4 10l3.6 1.6 3.6-3"></path></svg>Šach <span class="n">1</span></a>
-        <a class="fpill" href="/treneri/fyzioterapia/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.8-9.3C.6 8 2.2 4.6 5.6 4.1c2-.3 3.7.6 4.4 2 .7-1.4 2.4-2.3 4.4-2 3.4.5 5 3.9 3.4 7.6C19.5 16.4 12 21 12 21z"></path></svg>Fyzioterapia <span class="n">1</span></a>
-        <a class="fpill" href="/treneri/masaze/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.8-9.3C.6 8 2.2 4.6 5.6 4.1c2-.3 3.7.6 4.4 2 .7-1.4 2.4-2.3 4.4-2 3.4.5 5 3.9 3.4 7.6C19.5 16.4 12 21 12 21z"></path></svg>Masáže <span class="n">1</span></a>
-        <a class="fpill" href="/treneri/vyzivove-poradenstvo/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.8-9.3C.6 8 2.2 4.6 5.6 4.1c2-.3 3.7.6 4.4 2 .7-1.4 2.4-2.3 4.4-2 3.4.5 5 3.9 3.4 7.6C19.5 16.4 12 21 12 21z"></path></svg>Výživové poradenstvo <span class="n">1</span></a>
-        <a class="fpill" href="/treneri/sportova-psychologia/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.8-9.3C.6 8 2.2 4.6 5.6 4.1c2-.3 3.7.6 4.4 2 .7-1.4 2.4-2.3 4.4-2 3.4.5 5 3.9 3.4 7.6C19.5 16.4 12 21 12 21z"></path></svg>Športová psychológia <span class="n">2</span></a>
-        <a class="fpill" href="/treneri/servis-vystroja/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.8-9.3C.6 8 2.2 4.6 5.6 4.1c2-.3 3.7.6 4.4 2 .7-1.4 2.4-2.3 4.4-2 3.4.5 5 3.9 3.4 7.6C19.5 16.4 12 21 12 21z"></path></svg>Servis výstroja <span class="n">1</span></a>
-      </div>
-    </div>
-    <div class="frow">
-      <span class="flabel" id="f-mesto">Mesto</span>
-      <div class="fchips" role="group" aria-labelledby="f-mesto">
-        <a class="fpill" href="/treneri/tenis/" aria-current="true">Všetky <span class="n">4</span></a>
-        <a class="fpill" href="/treneri/tenis/senec/">Senec <span class="n">2</span></a>
-        <a class="fpill" href="/treneri/tenis/bratislava/">Bratislava <span class="n">1</span></a>
-        <a class="fpill" href="/treneri/tenis/pezinok/">Pezinok <span class="n">1</span></a>
-      </div>
-    </div>
-    <div class="ftools">
-      
-      <label class="sort-wrap"><span class="sl">Zoradiť</span>
+  <div class="fbar" role="group" aria-label="Filter trénerov">
+    <label class="fsel" for="f-sport"><span class="fl">Šport</span>
+      <select id="f-sport" data-nav>
+        <option value="/treneri/">Všetky športy</option>
+        <option value="/treneri/tenis/" selected>Tenis</option>
+        <option value="/treneri/bedminton/">Bedminton</option>
+        <option value="/treneri/stolny-tenis/">Stolný tenis</option>
+        <option value="/treneri/futbal/">Futbal</option>
+        <option value="/treneri/futsal/">Futsal</option>
+        <option value="/treneri/volejbal/">Volejbal</option>
+        <option value="/treneri/plazovy-volejbal/">Plážový volejbal</option>
+        <option value="/treneri/basketbal/">Basketbal</option>
+        <option value="/treneri/hadzana/">Hádzaná</option>
+        <option value="/treneri/florbal/">Florbal</option>
+        <option value="/treneri/hokej/">Hokej</option>
+        <option value="/treneri/nohejbal/">Nohejbal</option>
+        <option value="/treneri/fitnes/">Fitnes</option>
+        <option value="/treneri/funkcny-trening/">Funkčný tréning</option>
+        <option value="/treneri/skupinove-cvicenie/">Skupinové cvičenie</option>
+        <option value="/treneri/kondicna-priprava/">Kondičná príprava</option>
+        <option value="/treneri/joga/">Joga</option>
+        <option value="/treneri/pilates/">Pilates</option>
+        <option value="/treneri/box-a-kickbox/">Box a kickbox</option>
+        <option value="/treneri/bojove-umenia/">Bojové umenia</option>
+        <option value="/treneri/sebaobrana/">Sebaobrana</option>
+        <option value="/treneri/beh/">Beh</option>
+        <option value="/treneri/lyzovanie/">Lyžovanie</option>
+        <option value="/treneri/snowboard/">Snowboard</option>
+        <option value="/treneri/korculovanie/">Korčuľovanie</option>
+        <option value="/treneri/sach/">Šach</option>
+        <option value="/treneri/fyzioterapia/">Fyzioterapia</option>
+        <option value="/treneri/masaze/">Masáže</option>
+        <option value="/treneri/vyzivove-poradenstvo/">Výživové poradenstvo</option>
+        <option value="/treneri/sportova-psychologia/">Športová psychológia</option>
+        <option value="/treneri/servis-vystroja/">Servis výstroja</option>
+      </select></label>
+    <label class="fsel" for="f-mesto"><span class="fl">Mesto</span>
+      <select id="f-mesto" data-nav>
+        <option value="/treneri/tenis/" selected>Všetky mestá</option>
+        <option value="/treneri/tenis/senec/">Senec</option>
+        <option value="/treneri/tenis/bratislava/">Bratislava</option>
+        <option value="/treneri/tenis/pezinok/">Pezinok</option>
+      </select></label>
+    <label class="sort-wrap"><span class="sl">Zoradiť</span>
         <select id="zoradenie" aria-label="Zoradiť">
           <option value="odporucane">Odporúčané</option>
           <option value="hodnotenie">Podľa hodnotenia</option>
@@ -356,7 +393,6 @@ footer :focus-visible{outline-color:#4ADE80}
           <option value="meno">Podľa mena</option>
         </select>
       </label>
-    </div>
   </div>
 
   <p class="pocet-vysledkov"><span id="pocet-vysledkov">4 tréneri</span> · Tenis</p>
@@ -436,6 +472,14 @@ footer :focus-visible{outline-color:#4ADE80}
 
   
 
+  <details class="vsetky">
+    <summary>Všetky športy a mestá</summary>
+    <h3>Športy</h3>
+    <ul><li><a href="/treneri/tenis/" aria-current="true">Tenis<span>4</span></a></li><li><a href="/treneri/bedminton/">Bedminton<span>5</span></a></li><li><a href="/treneri/stolny-tenis/">Stolný tenis<span>3</span></a></li><li><a href="/treneri/futbal/">Futbal<span>1</span></a></li><li><a href="/treneri/futsal/">Futsal<span>1</span></a></li><li><a href="/treneri/volejbal/">Volejbal<span>1</span></a></li><li><a href="/treneri/plazovy-volejbal/">Plážový volejbal<span>1</span></a></li><li><a href="/treneri/basketbal/">Basketbal<span>1</span></a></li><li><a href="/treneri/hadzana/">Hádzaná<span>1</span></a></li><li><a href="/treneri/florbal/">Florbal<span>4</span></a></li><li><a href="/treneri/hokej/">Hokej<span>2</span></a></li><li><a href="/treneri/nohejbal/">Nohejbal<span>1</span></a></li><li><a href="/treneri/fitnes/">Fitnes<span>4</span></a></li><li><a href="/treneri/funkcny-trening/">Funkčný tréning<span>4</span></a></li><li><a href="/treneri/skupinove-cvicenie/">Skupinové cvičenie<span>3</span></a></li><li><a href="/treneri/kondicna-priprava/">Kondičná príprava<span>2</span></a></li><li><a href="/treneri/joga/">Joga<span>1</span></a></li><li><a href="/treneri/pilates/">Pilates<span>1</span></a></li><li><a href="/treneri/box-a-kickbox/">Box a kickbox<span>4</span></a></li><li><a href="/treneri/bojove-umenia/">Bojové umenia<span>3</span></a></li><li><a href="/treneri/sebaobrana/">Sebaobrana<span>1</span></a></li><li><a href="/treneri/beh/">Beh<span>1</span></a></li><li><a href="/treneri/lyzovanie/">Lyžovanie<span>1</span></a></li><li><a href="/treneri/snowboard/">Snowboard<span>1</span></a></li><li><a href="/treneri/korculovanie/">Korčuľovanie<span>2</span></a></li><li><a href="/treneri/sach/">Šach<span>1</span></a></li><li><a href="/treneri/fyzioterapia/">Fyzioterapia<span>1</span></a></li><li><a href="/treneri/masaze/">Masáže<span>1</span></a></li><li><a href="/treneri/vyzivove-poradenstvo/">Výživové poradenstvo<span>1</span></a></li><li><a href="/treneri/sportova-psychologia/">Športová psychológia<span>2</span></a></li><li><a href="/treneri/servis-vystroja/">Servis výstroja<span>1</span></a></li></ul>
+    <h3>Mestá</h3>
+    <ul><li><a href="/treneri/tenis/senec/">Senec<span>2</span></a></li><li><a href="/treneri/tenis/bratislava/">Bratislava<span>1</span></a></li><li><a href="/treneri/tenis/pezinok/">Pezinok<span>1</span></a></li></ul>
+  </details>
+
   <a class="krizom" href="/skupiny/">
     <span class="txt"><b>Hľadáš skupinu, nie trénera?</b><span>Skupiny hrávajú pravidelne a berú nových hráčov.</span></span>
     <span class="sip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15M13.5 6l6 6-6 6"></path></svg></span>
@@ -497,6 +541,9 @@ footer :focus-visible{outline-color:#4ADE80}
 <script>
 (function(){
   'use strict';
+  [].forEach.call(document.querySelectorAll('select[data-nav]'), function(sel){
+    sel.addEventListener('change', function(){ window.location.href = sel.value; });
+  });
   var mriezka = document.getElementById('mriezka');
   if (!mriezka) return;
   var karty = [].slice.call(mriezka.children);

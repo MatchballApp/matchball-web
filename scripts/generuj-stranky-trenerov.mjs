@@ -1524,6 +1524,47 @@ const CSS_ZOZNAM = `.sec-head{padding:24px 0 28px;max-width:44rem}
 @media (max-width:520px){.sort-wrap .sl{display:none}.sort-wrap{padding-left:10px}}
 .pocet-vysledkov{color:var(--muted);font-size:15px;margin-bottom:18px;font-variant-numeric:tabular-nums}
 
+/* Filter trénerov: lišta s dvoma výbermi (šport, mesto) a nástrojmi. Výber je
+   natívny <select> v tvare pilulky — na telefóne ho otvorí systém, klávesnicou
+   sa ovláda sám. Odkazy na všetky podstránky sú dole v <details>. */
+.fbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-bottom:24px}
+.fsel{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:56px;min-width:0;
+  padding:7px 44px 7px 20px;border-radius:999px;background:var(--surface);border:1px solid var(--line);cursor:pointer}
+.fsel:hover{border-color:var(--brand-text)}
+.fsel:focus-within{outline:3px solid var(--brand-text);outline-offset:3px}
+.fsel .fl{font-size:12px;font-weight:600;color:var(--muted);line-height:1.2}
+.fsel select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:600 16px Sora,sans-serif;
+  color:var(--ink);padding:0;margin:0;cursor:pointer;min-width:0;max-width:100%;text-overflow:ellipsis;outline:none}
+.fsel select option{font-weight:400;background:var(--surface);color:var(--ink)}
+.fsel::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;margin-top:-6px;
+  border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);pointer-events:none}
+.fbar .fpill{min-height:56px}
+.fbar .sort-wrap{min-height:56px;margin-left:auto}
+.fbar .sort-wrap select{min-height:54px}
+.fbar-lenoverit{margin-left:auto}
+@media (max-width:520px){
+  .fsel{flex:1 1 calc(50% - 5px);min-width:0;padding-left:14px;padding-right:32px}
+  .fsel::after{right:14px}
+  .fsel select{width:100%;font-size:15px}
+  .fbar .fpill,.fbar .sort-wrap{flex:1 1 calc(50% - 5px);min-width:0;justify-content:center;margin-left:0;padding-left:12px;padding-right:12px}
+  .fbar .sort-wrap select{width:100%;min-width:0}
+}
+/* Všetky športy a mestá — tichý zoznam odkazov (pre vyhľadávače aj pre ľudí). */
+.vsetky{margin-bottom:64px;border-top:1px solid var(--line)}
+.vsetky summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;cursor:pointer;
+  list-style:none;font-weight:600;font-size:16px}
+.vsetky summary::-webkit-details-marker{display:none}
+.vsetky summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
+  transform:rotate(45deg);margin:-4px 6px 0 0;flex:0 0 8px}
+.vsetky[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.vsetky summary:focus-visible{outline:3px solid var(--brand-text);outline-offset:3px;border-radius:12px}
+.vsetky h3{font-size:14px;font-weight:600;color:var(--muted);margin:8px 0 10px}
+.vsetky ul{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+.vsetky li a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:15px;text-decoration:none}
+.vsetky li a:hover{color:var(--brand-text);text-decoration:underline}
+.vsetky li a[aria-current="true"]{color:var(--brand-text);font-weight:600}
+.vsetky li span{color:var(--muted);margin-left:5px;font-variant-numeric:tabular-nums}
+
 /* Karta trénera: fotka (alebo iniciály), šport, meno, miesto, cena. Celá karta
    je jeden odkaz: nadpis má roztiahnutú klikaciu plochu. Karta nemá tieň,
    oddeľuje ju plocha a obrys. */
@@ -1593,6 +1634,8 @@ const CSS_ZOZNAM = `.sec-head{padding:24px 0 28px;max-width:44rem}
   .sec-head{padding:40px 0 40px}
   .sec-head .lead{margin-top:20px}
   .filters{padding:20px 24px;margin-bottom:32px;gap:16px}
+  .fbar{margin-bottom:32px;gap:12px}
+  .vsetky{margin-bottom:96px}
   .frow{grid-template-columns:5.5rem 1fr;align-items:center;gap:12px}
   .fchips{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
   .grid-coaches{grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:96px}
@@ -1743,58 +1786,65 @@ function strankaZoznamu({ mesto, sport, coaches, ostatneMesta, sportyVScope, spo
   // vtedy musí byť cesta späť na „Všetky". Jediný šport bez výberu NIE JE
   // filter a nekreslí sa: šport je napísaný na karte trénera.
   const pocetSportu = (k) => (sportPocty && sportPocty.get(k)) || 0;
-  const vsetciVRozsahu = (sportPocty && sportPocty.get('*')) || n;
-  const cip = (href, text, pocetN, aktivny, ikona = '') =>
-    `<a class="fpill" href="${href}"${aktivny ? ' aria-current="true"' : ''}>${ikona}${esc(text)}${pocetN ? ` <span class="n">${pocetN}</span>` : ''}</a>`;
-  const riadokSportov = (sportyVScope.length >= 2 || sport)
-    ? `<div class="frow">
-      <span class="flabel" id="f-sport">Šport</span>
-      <div class="fchips" role="group" aria-labelledby="f-sport">
-        ${[
-      cip(jeMesto ? `/treneri/${mesto.slug}/` : '/treneri/', 'Všetky', vsetciVRozsahu, !sport),
-      ...sportyVScope.map((k) => cip(
-        jeMesto ? `/treneri/${SPORT_SLUG[k]}/${mesto.slug}/` : `/treneri/${SPORT_SLUG[k]}/`,
-        SPORT_NAZOV[k], pocetSportu(k), sport === k, ikonaPreSport(k))),
-    ].join('\n        ')}
-      </div>
-    </div>`
+  const hrefSportu = (k) => (jeMesto ? `/treneri/${SPORT_SLUG[k]}/${mesto.slug}/` : `/treneri/${SPORT_SLUG[k]}/`);
+  const hrefVsetkySporty = jeMesto ? `/treneri/${mesto.slug}/` : '/treneri/';
+  const hrefMesta = (m) => `${predpona}/${m.slug}/`;
+  // V možnostiach nie sú počty: pilulka by po výbere ukazovala „Tenis (4)“.
+  // Počty sú v zbalenom zozname odkazov dole.
+  const moznost = (href, text, vybrane) =>
+    `<option value="${href}"${vybrane ? ' selected' : ''}>${esc(text)}</option>`;
+  const vyberPill = (id, popisok, moznosti) =>
+    `<label class="fsel" for="${id}"><span class="fl">${popisok}</span>
+      <select id="${id}" data-nav>
+        ${moznosti.join('\n        ')}
+      </select></label>`;
+  // Výber sa kreslí, keď je z čoho vyberať (aspoň dve možnosti), alebo keď už
+  // na stránke športu / mesta stojíme — vtedy musí byť cesta späť na „Všetky“.
+  const sportyVyber = (sport && !sportyVScope.includes(sport)) ? [...sportyVScope, sport] : sportyVScope;
+  const vyberSportu = (sportyVScope.length >= 2 || sport)
+    ? vyberPill('f-sport', 'Šport', [
+      moznost(hrefVsetkySporty, 'Všetky športy', !sport),
+      ...sportyVyber.map((k) => moznost(hrefSportu(k), SPORT_NAZOV[k], sport === k)),
+    ])
     : '';
-  // Čipy miest: mestá, kde v tomto rozsahu (šport alebo všetko) niekto je.
-  // Rovnaké pravidlo — aspoň dve mestá, alebo už v meste stojíme.
-  const vsetciVoVsetkychMestach = ostatneMesta.reduce((acc, m) => acc + m.count, 0);
-  const riadokMiest = (ostatneMesta.length >= 2 || jeMesto)
-    ? `<div class="frow">
-      <span class="flabel" id="f-mesto">Mesto</span>
-      <div class="fchips" role="group" aria-labelledby="f-mesto">
-        ${[
-      cip(`${predpona}/`, 'Všetky', vsetciVoVsetkychMestach, !jeMesto),
-      ...ostatneMesta.map((m) => cip(`${predpona}/${m.slug}/`, m.name, m.count, jeMesto && m.slug === mesto.slug)),
-    ].join('\n        ')}
-      </div>
-    </div>`
+  const vyberMesta = (ostatneMesta.length >= 2 || jeMesto)
+    ? vyberPill('f-mesto', 'Mesto', [
+      moznost(`${predpona}/`, 'Všetky mestá', !jeMesto),
+      ...ostatneMesta.map((m) => moznost(hrefMesta(m), m.name, jeMesto && m.slug === mesto.slug)),
+    ])
     : '';
-  // Nástroje: prepínač „Len overení" má zmysel, len keď niečo skryje a niečo
+  // Nástroje: prepínač „Len overení“ má zmysel, len keď niečo skryje a niečo
   // nechá; zoradenie až od dvoch kariet.
   const overenych = coaches.filter((c) => c.verified).length;
   const maPrepinac = overenych > 0 && overenych < n;
   const maZoradenie = n >= 2;
-  const riadokNastrojov = (maPrepinac || maZoradenie)
-    ? `<div class="ftools">
-      ${maPrepinac ? '<button class="fpill" type="button" id="len-overeni" aria-pressed="false"><span class="switch" aria-hidden="true"></span>Len overení</button>' : ''}
-      ${maZoradenie ? `<label class="sort-wrap"><span class="sl">Zoradiť</span>
+  const nastroje = [
+    maPrepinac ? '<button class="fpill" type="button" id="len-overeni" aria-pressed="false"><span class="switch" aria-hidden="true"></span>Len overení</button>' : '',
+    maZoradenie ? `<label class="sort-wrap"><span class="sl">Zoradiť</span>
         <select id="zoradenie" aria-label="Zoradiť">
           <option value="odporucane">Odporúčané</option>
           <option value="hodnotenie">Podľa hodnotenia</option>
           <option value="cena">Od najlacnejších</option>
           <option value="meno">Podľa mena</option>
         </select>
-      </label>` : ''}
-    </div>`
-    : '';
-  const filter = (riadokSportov || riadokMiest || riadokNastrojov)
-    ? `<div class="filters">
-    ${[riadokSportov, riadokMiest, riadokNastrojov].filter(Boolean).join('\n    ')}
+      </label>` : '',
+  ].filter(Boolean);
+  const filter = (vyberSportu || vyberMesta || nastroje.length)
+    ? `<div class="fbar" role="group" aria-label="Filter trénerov">
+    ${[vyberSportu, vyberMesta, ...nastroje].filter(Boolean).join('\n    ')}
   </div>`
+    : '';
+  // Všetky odkazy na podstránky športov a miest — zbalené, ale v HTML, aby ich
+  // našli vyhľadávače aj ten, komu nejde JavaScript.
+  const odkazyZoznam = (polozky) => `<ul>${polozky.join('')}</ul>`;
+  const odkazSportu = (k) => `<li><a href="${hrefSportu(k)}"${sport === k ? ' aria-current="true"' : ''}>${esc(SPORT_NAZOV[k])}${pocetSportu(k) ? `<span>${pocetSportu(k)}</span>` : ''}</a></li>`;
+  const odkazMesta = (m) => `<li><a href="${hrefMesta(m)}"${jeMesto && m.slug === mesto.slug ? ' aria-current="true"' : ''}>${esc(m.name)}<span>${m.count}</span></a></li>`;
+  const vsetkyOdkazy = (sportyVyber.length || ostatneMesta.length)
+    ? `<details class="vsetky">
+    <summary>Všetky športy a mestá</summary>
+    ${sportyVyber.length ? `<h3>Športy</h3>\n    ${odkazyZoznam(sportyVyber.map(odkazSportu))}` : ''}
+    ${ostatneMesta.length ? `<h3>Mestá</h3>\n    ${odkazyZoznam(ostatneMesta.map(odkazMesta))}` : ''}
+  </details>`
     : '';
   // Čo je práve vybrané, slovom — pod filtrom pri počte výsledkov.
   const vyber = [sportNazov, jeMesto ? mesto.name : null].filter(Boolean).join(' · ');
@@ -1878,12 +1928,14 @@ ${hlavicka('treneri')}
     ['Tréner potvrdí', 'Dozvieš sa to hneď. Trénerovi platíš priamo, QR prevodom alebo v hotovosti.'],
   ]) : ''}
 
-  ${mestaPills && !riadokMiest ? `<section class="cities-block">
+  ${mestaPills && !vyberMesta ? `<section class="cities-block">
     <h2>Mestá</h2>
     <div class="cities-pills">
         ${mestaPills}
     </div>
   </section>` : ''}
+
+  ${n > 0 ? vsetkyOdkazy : ''}
 
   ${krizovyOdkaz(
     jeMesto && skupinyMesta?.has(mesto.slug) ? `/skupiny/${mesto.slug}/` : '/skupiny/',
@@ -1920,6 +1972,9 @@ ${n > 0 ? `<script>\n${SKRIPT_ZOZNAMU}\n</script>` : ''}
  */
 const SKRIPT_ZOZNAMU = `(function(){
   'use strict';
+  [].forEach.call(document.querySelectorAll('select[data-nav]'), function(sel){
+    sel.addEventListener('change', function(){ window.location.href = sel.value; });
+  });
   var mriezka = document.getElementById('mriezka');
   if (!mriezka) return;
   var karty = [].slice.call(mriezka.children);
