@@ -51,7 +51,7 @@ nad nadpismi, bez zvýraznenia jedného slova inou farbou.
 - Medzi sekciami 96–128 px na desktope, 64 px na telefóne.
 - Polomer: 12 (čipy, tlačidlá sú celé guľaté), 24 (karty), 40 (veľké
   zelené plochy), 44 (rám telefónu).
-- Jeden tieň len pod telefónom: `0 30px 60px -20px rgba(14,40,22,.35)`.
+- Jeden tieň len pod telefónom.
   Karty tieň nemajú, oddeľuje ich plocha.
 
 ## Komponenty
@@ -64,13 +64,19 @@ nad nadpismi, bez zvýraznenia jedného slova inou farbou.
   `--brand-text` s odsadením 3 px, na zelenej biely.
 - **Čip mesta** (`a.city-chip`, plní generátor): `--mint` plocha, číslo
   v `--brand-text`.
-- **Telefón**: skutočná snímka appky 2.0 v ráme `--surface` s polomerom 44.
+- **Telefón**: skutočná snímka appky 2.0 v čiernom ráme iPhonu, naklonená o ~6°
+  s ľahkou perspektívou na tmavozelenom paneli (ako obrázky v App Store);
+  spodok telefónu ide cez okraj panela. Na telefóne bez vodorovného posunu.
 - **Hlavička**: rovnaká ako na podstránkach (logo M + Matchball, Stiahnuť,
   menu). **Pätička**: tmavá `#181918` v oboch režimoch.
 
 ## Obrázky
 
-- Snímky appky 2.0 (`img/v2-*.webp`, 560 px šírka), nikdy prekreslené.
+- Snímky appky 2.0 (`img/v2-*.webp`, 560 px šírka), nikdy prekreslené. Hráčom
+  nikdy obrazovky o platení; tréner môže vidieť Príjmy (`v2-prijmy`).
+- Fotky športov (`img/sport-*.webp`, 4 : 5) z Pexels License, len s názvom
+  športu, nikdy ako odporúčanie; zdroje v `img/ZDROJE.md`. Ľudia z obrázka
+  do App Store (`img/ludia-padel.webp`).
 - Avatary zo zbierky (`img/avatary/*.webp`, karty 240 px) — len v sekcii
   Darčeky.
 - Ikony: tenké čiarové SVG (stroke 2), žiadne emoji.
