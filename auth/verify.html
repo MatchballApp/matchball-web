@@ -5,31 +5,51 @@
 <title>Matchball — potvrdenie e-mailu</title>
 <link rel="icon" href="/favicon.ico?v=2611" sizes="48x48">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png?v=2611">
-<meta name="theme-color" content="#181918">
+<meta name="theme-color" content="#0E8533">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Ten istý vzhľad ako matchballapp.com a appka (identita 25. 11. 2026) —
    svetlá stránka, sýta zelená, nadpisy Sora. Bez tmavého režimu: web má
    jednu identitu. */
-:root{--brand:#0E8533;--ink:#181918;--paper:#F4F5F4;--card:#FFFFFF;--green:#0B7A2D;
-  --green-soft:#E3F5E8;--fg:#181818;--muted:#4A4D4A;--line:#DFE2DF}
+:root{
+  /* Tokeny ako v DESIGN.md a na hlavnej stránke (index.html), vrátane tmavého režimu. */
+  --brand:#0E8533; --on-brand:#FFFFFF; --brand-text:#0B7A2D; --mint:#E3F5E8;
+  --bg:#F4F5F4; --surface:#FFFFFF; --surface-alt:#EEF0EE; --line:#DFE2DF;
+  --ink:#181818; --muted:#4A4D4A; --gold:#F5B700; --night:#181918;
+  --r-chip:12px; --r-card:24px; --r-big:40px; --r-phone:44px;
+  --phone-shadow:0 30px 60px -20px rgba(14,40,22,.35);
+  /* Staršie názvy, na ktoré odkazuje zvyšok štýlu tejto stránky. */
+  --paper:var(--bg); --card:var(--surface); --fg:var(--ink);
+  --green:var(--brand-text); --green-text:var(--brand-text); --green-dark:var(--brand-text); --green-soft:var(--mint);
+  --lime:#4ADE80; --on-dark-muted:#B9BDB9;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --brand-text:#4ADE80; --mint:#1E3326; --bg:#181918; --surface:#232523;
+    --surface-alt:#2B2D2B; --line:#343734; --ink:#FFFFFF; --muted:#B9BDB9; --gold:#FFD34D;
+    --phone-shadow:0 30px 60px -20px rgba(0,0,0,.6);
+    color-scheme:dark;
+  }
+}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--fg);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;
-  display:flex;flex-direction:column;align-items:center;min-height:100vh}
+  display:flex;flex-direction:column;align-items:center;min-height:100vh;font-family:Sora,system-ui,-apple-system,"Segoe UI",sans-serif}
 h1,h2,h3,.brand,.znacka{font-family:"Sora",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 img{display:block;max-width:100%}
 .znacka{display:flex;align-items:center;gap:10px;padding:26px 20px 0;
-  font-weight:700;font-size:1.06rem;letter-spacing:-.02em;text-decoration:none;color:inherit}
-.znacka img{width:30px;height:30px;flex:0 0 30px}
+  font-weight:800;font-size:18px;letter-spacing:-.01em;text-decoration:none;color:inherit}
+.znacka img{width:34px;height:34px;flex:0 0 34px}
 main{width:100%;max-width:30rem;margin:auto;padding:36px 20px 64px;text-align:center}
 .icon{width:72px;height:72px;margin:0 auto 18px;border-radius:50%;
-  background:var(--green-soft);display:grid;place-items:center;font-size:2rem;line-height:1}
-h1{font-size:clamp(1.5rem,5vw,1.9rem);font-weight:800;letter-spacing:-.028em;
-  word-spacing:.05em;line-height:1.12;margin:0 0 .6rem}
+  background:var(--mint);color:var(--brand-text);display:grid;place-items:center}
+.icon svg{width:34px;height:34px}
+h1{font-size:clamp(1.5rem,5vw,1.9rem);font-weight:800;letter-spacing:-.03em;
+  line-height:1.12;margin:0 0 .6rem}
 p{margin:0 0 .9rem;color:var(--muted)}
 </style>
 <a class="znacka" href="/"><img src="/logo.webp?v=2611" alt="" width="192" height="192"><span>Matchball</span></a>
@@ -68,6 +88,8 @@ const lang = (navigator.language || 'sk').slice(0, 2);
 const t = TEXT[lang] || TEXT.sk;
 
 const el = document.getElementById('state');
+const WARN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>';
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5 10.5-10.5"/></svg>';
 function show(icon, title, msg) {
   el.innerHTML = `<div class="icon">${icon}</div><h1>${title}</h1><p>${msg}</p>`;
 }
@@ -79,12 +101,12 @@ const linkError = params.get('error') || params.get('error_code');
 
 async function run() {
   if (linkError || !access_token) {
-    show('⚠️', t.expiredTitle, t.expiredMsg);
+    show(WARN, t.expiredTitle, t.expiredMsg);
     return;
   }
   const { error: sessionError } = await supabase.auth.setSession({ access_token, refresh_token });
   if (sessionError) {
-    show('⚠️', t.expiredTitle, t.expiredMsg);
+    show(WARN, t.expiredTitle, t.expiredMsg);
     return;
   }
   // mark_email_verified (migrácia 267) si sám overí, že táto relácia vznikla
@@ -92,10 +114,10 @@ async function run() {
   // nič nemôže podvrhnúť, presne ako appka.
   const { error: rpcError } = await supabase.rpc('mark_email_verified');
   if (rpcError) {
-    show('⚠️', t.expiredTitle, t.expiredMsg);
+    show(WARN, t.expiredTitle, t.expiredMsg);
     return;
   }
-  show('✓', t.doneTitle, t.doneMsg);
+  show(CHECK, t.doneTitle, t.doneMsg);
 }
 run();
 </script>

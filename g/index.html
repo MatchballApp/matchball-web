@@ -9,22 +9,36 @@
 <link rel="icon" href="/favicon.ico?v=2611" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=2611">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png?v=2611">
-<meta name="theme-color" content="#181918">
+<meta name="theme-color" content="#0E8533">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Vzhľad je ten istý ako matchballapp.com a appka (identita 25. 11. 2026):
    nadpisy Sora, sýta zelená #0E8533 s bielym písmom, tmavá #181918,
    guľaté tlačidlá.
    Stránka je svetlá aj v tmavom režime — web má jednu identitu a nekreslí
    sa dvakrát pre `prefers-color-scheme`. */
-:root{--brand:#0E8533;
-  --ink:#181918;--paper:#F4F5F4;--card:#FFFFFF;
-  --green:#0B7A2D;--green-dark:#0A6B27;--green-soft:#E3F5E8;
-  --lime:#4ADE80;--fg:#181818;--muted:#4A4D4A;--line:#DFE2DF;
-  --on-dark-muted:#A9ADA9;
-  --ease:cubic-bezier(.22,1,.36,1);
+:root{
+  /* Tokeny ako v DESIGN.md a na hlavnej stránke (index.html), vrátane tmavého režimu. */
+  --brand:#0E8533; --on-brand:#FFFFFF; --brand-text:#0B7A2D; --mint:#E3F5E8;
+  --bg:#F4F5F4; --surface:#FFFFFF; --surface-alt:#EEF0EE; --line:#DFE2DF;
+  --ink:#181818; --muted:#4A4D4A; --gold:#F5B700; --night:#181918;
+  --r-chip:12px; --r-card:24px; --r-big:40px; --r-phone:44px;
+  --phone-shadow:0 30px 60px -20px rgba(14,40,22,.35);
+  /* Staršie názvy, na ktoré odkazuje zvyšok štýlu tejto stránky. */
+  --paper:var(--bg); --card:var(--surface); --fg:var(--ink);
+  --green:var(--brand-text); --green-text:var(--brand-text); --green-dark:var(--brand-text); --green-soft:var(--mint);
+  --lime:#4ADE80; --on-dark-muted:#B9BDB9;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --brand-text:#4ADE80; --mint:#1E3326; --bg:#181918; --surface:#232523;
+    --surface-alt:#2B2D2B; --line:#343734; --ink:#FFFFFF; --muted:#B9BDB9; --gold:#FFD34D;
+    --phone-shadow:0 30px 60px -20px rgba(0,0,0,.6);
+    color-scheme:dark;
+  }
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -92,22 +106,39 @@ footer a:hover{color:#fff}
 footer :focus-visible{outline-color:var(--lime)}
 [hidden]{display:none!important}
 
-/* ── Spoločná koža malých stránok (revízia 9. 10. 2026) ──────
+/* ── Spoločná koža malých stránok (revízia 3. 12. 2026) ──────
    `/stiahnut/`, `/video/`, `/i/` a `/g/` sú jedna obrazovka s jednou akciou
-   a vyzerajú rovnako: logo M v zelenom kruhu a meno jedným slovom, čisté
-   svetlé pozadie ako v appke (od 29. 11. 2026, identita z 25. 11.) a tie
-   isté tlačidlá. Tento blok je vo všetkých štyroch súboroch ROVNAKÝ (okrem
+   a vyzerajú rovnako ako hlavná stránka: tokeny z DESIGN.md (zelená #0E8533
+   len ako výplň s bielym písmom, zelený text #0B7A2D / #4ADE80, tmavý režim
+   podľa telefónu), písmo Sora, guľaté tlačidlá 52 px, karty bez tieňa,
+   tmavá pätička. Tento blok je vo všetkých štyroch súboroch ROVNAKÝ (okrem
    `.darcky` na pozvánke) — pri zmene ho prepíš všade. */
-.znacka{min-height:44px;padding-top:26px;font-size:1.12rem}
-h1{text-wrap:balance}
+body{font-family:Sora,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400}
+.znacka{min-height:44px;padding-top:26px;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.znacka img{width:34px;height:34px;flex:0 0 34px}
+h1{font-weight:800;letter-spacing:-.03em;word-spacing:0;text-wrap:balance}
 p{text-wrap:pretty}
-.btn{min-height:54px;padding-top:0;padding-bottom:0}
-.btn:active{transform:scale(.98)}
-footer a{display:inline-block;padding:11px 4px}
+p.lead{font-size:19px;line-height:1.5}
+.btn{min-height:52px;padding:0 22px;border:2px solid transparent;background:var(--brand);color:var(--on-brand);
+  font-size:16px;font-weight:600;box-shadow:none;transition:filter .15s,background .15s}
+.btn:hover{transform:none;background:var(--brand);filter:brightness(.93)}
+.btn:active{transform:none}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.ghost:hover{background:var(--surface);border-color:var(--line);filter:none}
+.code{background:var(--mint);border:0;border-radius:var(--r-card)}
+.code .lbl{font-size:14px;letter-spacing:0;text-transform:none}
+.qr,.perks{box-shadow:none;border-radius:var(--r-card)}
+.note.err{color:#B3261E}
+footer{background:var(--night);color:#B9BDB9}
+footer a{display:inline-block;padding:11px 4px;color:#B9BDB9}
+footer a:hover{color:#fff}
+footer :focus-visible{outline-color:#4ADE80}
+@media (prefers-color-scheme:dark){.note.err{color:#FF8A80}}
 @media (min-width:700px){
   main{padding-top:38px}
   h1{font-size:2.5rem}
 }
+@media (max-width:560px){p.lead{font-size:17px}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.001ms!important}
 }

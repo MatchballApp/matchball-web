@@ -17,7 +17,7 @@ hlavička, guľaté tlačidlá a tmavá pätička. Podstránky (generátor niž�
 `g/`, `i/`, `auth/`, `stiahnut/`, `video/`) majú vlastné inline CSS, ale
 rovnaké tokeny a rovnakú hlavičku s pätičkou — pri zmene vzhľadu hlavnej
 stránky ich treba prepísať s ňou. `legal/` generuje repo appky
-(`scripts/build-legal-page.mjs`) a má zatiaľ starú paletu aj písmo.
+(`scripts/build-legal-page.mjs`); `legal/zmazanie-uctu.html` je písaná ručne.
 
 ### Logo a ikony (od 29. 11. 2026)
 
@@ -41,7 +41,7 @@ na webe a čo v aplikácii, je pri kontrole to najhoršie, čo môže nastať.
 
 ## Systém vzhľadu (2.0, december 2026)
 
-Zdroj pravdy je **`DESIGN.md`** (tokeny z appky 2.0: zelená `#0E8533` výplň s bielym písmom, `#0B7A2D` zelený text, svetlé plochy, Sora). Hlavná stránka je svetlá so zelenými kartami; stena avatarov v sekcii Darčeky je jediný výrazný prvok. Podstránky treba zladiť s `DESIGN.md` (ďalší krok). Starší popis nižšie platí pre podstránky, kým sa nezladia.
+Zdroj pravdy je **`DESIGN.md`** (tokeny z appky 2.0: zelená `#0E8533` výplň s bielym písmom, `#0B7A2D` zelený text, svetlé plochy, Sora). Hlavná stránka je svetlá so zelenými kartami; stena avatarov v sekcii Darčeky je jediný výrazný prvok. Podstránky (generátor, `stiahnut/`, `video/`, `i/`, `g/`, `auth/`, `legal/`) sú od 3. 12. 2026 zladené s `DESIGN.md`; starší popis nižšie je historický.
 
 ## Systém vzhľadu (revízia 9. 10. 2026, identita 29. 11. 2026)
 

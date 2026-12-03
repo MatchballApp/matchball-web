@@ -563,7 +563,7 @@ const FAVICONY = `<link rel="icon" href="/favicon.ico?v=2611" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=2611">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2611">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png?v=2611">
-<meta name="theme-color" content="#181918">`;
+<meta name="theme-color" content="#0E8533">`;
 
 // Náhľad odkazu. Jeden obrázok pre celý web — ten istý, aký má hlavná stránka.
 // (Stránka trénera si ho prepíše jeho fotkou; kto fotku nemá, dostane tento.)
@@ -578,7 +578,7 @@ const OG_VYSKA = 630;
 
 const PISMO = `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet">`;
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">`;
 
 /**
  * Lišta. Presne tie isté odkazy v tom istom poradí ako na domovskej stránke —
@@ -596,10 +596,9 @@ const PISMO = `<link rel="preconnect" href="https://fonts.googleapis.com">
  * ňou začína tou istou položkou.
  */
 function hlavicka(kde = null) {
-  const akt = (co) => (co === kde ? ' class="aktivna" aria-current="page"' : '');
-  const aktM = (co) => (co === kde ? ' aria-current="page"' : '');
+  const akt = (co) => (co === kde ? ' aria-current="page"' : '');
   return `<div class="nav-shell">
-  <nav class="nav" aria-label="Hlavná navigácia">
+  <nav class="nav" id="nav" aria-label="Hlavná navigácia">
     <a class="brand" href="/">
       <img class="mark" src="/logo.webp?v=2611" alt="" width="192" height="192">
       <span>Matchball</span>
@@ -610,59 +609,58 @@ function hlavicka(kde = null) {
       <a href="/skupiny/"${akt('skupiny')}>Skupiny</a>
       <a href="/pre-trenerov/"${akt('pre-trenerov')}>Pre trénerov</a>
     </div>
-    <a class="btn btn-lime btn-sm nav-cta" href="/stiahnut/">Stiahnuť</a>
+    <a class="btn btn-sm nav-cta" href="/stiahnut/">Stiahnuť</a>
     <button class="nav-burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
   </nav>
 </div>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="/mesta/"${aktM('mesta')}>Mestá</a>
-  <a href="/treneri/"${aktM('treneri')}>Tréneri</a>
-  <a href="/skupiny/"${aktM('skupiny')}>Skupiny</a>
-  <a href="/pre-trenerov/"${aktM('pre-trenerov')}>Pre trénerov</a>
-  <a class="btn btn-lime" href="/stiahnut/">Stiahnuť appku</a>
+  <a href="/mesta/"${akt('mesta')}>Mestá</a>
+  <a href="/treneri/"${akt('treneri')}>Tréneri</a>
+  <a href="/skupiny/"${akt('skupiny')}>Skupiny</a>
+  <a href="/pre-trenerov/"${akt('pre-trenerov')}>Pre trénerov</a>
+  <a class="btn btn-brand" href="/stiahnut/">Stiahnuť appku</a>
 </div>
 <script>
 (function(){
   var b=document.getElementById('burger'),m=document.getElementById('mobileMenu');
   if(!b||!m)return;
-  function zavri(){b.setAttribute('aria-expanded','false');m.classList.remove('open');document.body.style.overflow='';}
+  function zavri(){b.setAttribute('aria-expanded','false');m.classList.remove('open');}
   b.addEventListener('click',function(){
-    if(b.getAttribute('aria-expanded')==='true'){zavri();return;}
-    b.setAttribute('aria-expanded','true');m.classList.add('open');document.body.style.overflow='hidden';
+    var o=!m.classList.contains('open');
+    m.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));
+    if(o)m.querySelector('a').focus();
   });
   m.addEventListener('click',function(e){if(e.target.closest('a'))zavri();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')zavri();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){zavri();b.focus();}});
 })();
 </script>`;
 }
 
-const PATICKA = `<footer>
+const PATICKA = `<footer id="kontakt">
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="brand" href="/" style="font-size:1.2rem">
+        <a class="brand" href="/">
           <img class="mark" src="/logo.webp?v=2611" alt="" width="192" height="192" loading="lazy" decoding="async">
           <span>Matchball</span>
         </a>
-        <p class="foot-slogan">Šport nás spája. <b>My spájame vás.</b></p>
-        <p class="foot-about">Nájdi spoluhráča, skupinu alebo trénera na svoj šport v tvojom meste. Viac ako 40 športov a služieb, zadarmo pre hráčov aj trénerov.</p>
+        <p class="foot-slogan">Šport nás spája. My spájame vás.</p>
+        <p class="foot-about">Spoluhráči, skupiny a tréneri v tvojom meste. Viac ako 40 športov a služieb, zadarmo pre hráčov aj trénerov.</p>
       </div>
       <div>
-        <h4 class="foot-h">Stránka</h4>
+        <h3 class="foot-h">Stránka</h3>
         <div class="foot-links">
-          <a href="/video/">Video</a>
-          <a href="/#hracom">Pre hráčov</a>
           <a href="/#spoluhraci">Spoluhráči</a>
           <a href="/#skupiny">Skupiny</a>
-          <a href="/pre-trenerov/">Pre trénerov</a>
-          <a href="/#sluzby">Zdravie a služby</a>
-          <a href="/#ceny">Platby</a>
+          <a href="/#trenerom">Pre trénerov</a>
+          <a href="/#darceky">Darčeky</a>
+          <a href="/treneri/">Tréneri</a>
+          <a href="/video/">Video</a>
         </div>
       </div>
       <div>
-        <h4 class="foot-h">Zoznamy a kontakt</h4>
+        <h3 class="foot-h">Zoznamy a kontakt</h3>
         <div class="foot-links">
-          <a href="/mesta/">Šport podľa miest</a>
           <a href="/treneri/">Tréneri podľa miest</a>
           <a href="/skupiny/">Skupiny podľa miest</a>
           <a href="/stiahnut/">Stiahnuť appku</a>
@@ -673,7 +671,7 @@ const PATICKA = `<footer>
       </div>
     </div>
     <div class="foot-bottom">
-      <span>Matchball — Martin Mucha · Košice, Slovensko · IČO&nbsp;57&nbsp;799&nbsp;032</span>
+      <span>Matchball, Martin Mucha, Košice, Slovensko, IČO&nbsp;57&nbsp;799&nbsp;032</span>
       <span>© 2026 Matchball</span>
     </div>
   </div>
@@ -685,454 +683,317 @@ const PATICKA = `<footer>
  * Mobil je základ, desktop je nadstavba v `@media (min-width:900px)`: návrhy
  * boli dva (Main.dc.html 1440 px, Mobil.dc.html 390 px), stránka je jedna.
  */
-const CSS_ZAKLAD = `:root{--brand:#0E8533;
-  /* Tá istá paleta ako hlavná stránka a appka (identita 25. 11. 2026,
-     src/theme/colors.ts): \`--brand\` #0E8533 je VÝPLŇ s bielym písmom
-     (tlačidlá), \`--green\` #0B7A2D zelený TEXT na svetlom (5 : 1),
-     \`--lime\` #4ADE80 zelená na tmavom, mätová #E3F5E8, tmavá #181918. */
-  --ink:#181918;--ink-soft:#202220;--ink-3:#2A2C2A;
-  --paper:#F4F5F4;--card:#FFFFFF;
-  --green:#0B7A2D;--green-dark:#0A6B27;--green-soft:#E3F5E8;
-  --lime:#4ADE80;--lime-dim:#BBF7D0;--blue:#1378ED;
-  --fg:#181818;--muted:#4A4D4A;--line:#DFE2DF;
-  --on-dark:#F1F2F1;--on-dark-muted:#A9ADA9;
-  --gold:#E8B23A;
-  --focus:#0B7A2D;
-  --radius-xl:30px;--radius-lg:24px;--radius-md:16px;
-  --shadow-soft:0 1px 2px rgba(24,25,24,.05),0 14px 34px -16px rgba(24,25,24,.18);
-  --shadow-lift:0 2px 6px rgba(24,25,24,.07),0 28px 56px -20px rgba(24,25,24,.28);
-  --ease:cubic-bezier(.22,1,.36,1);--max:1200px;
-  /* Bývalý modro-zelený prechod starého loga. Od 29. 11. 2026 plná zelená,
-     aby pravidlá, ktoré ho používajú (čiarka pred nadpisom, žiara panelov),
-     netreba prepisovať po jednom. */
-  --grad:linear-gradient(92deg,#0B7A2D 0%,#0B7A2D 100%);
-  --grad-on-dark:linear-gradient(92deg,#4ADE80 0%,#4ADE80 100%);
-  --blue-soft:#EEF0EE;
+const CSS_ZAKLAD = `:root{
+  /* Tokeny ako v DESIGN.md a na hlavnej stránke (index.html). */
+  --brand:#0E8533; --on-brand:#FFFFFF; --brand-text:#0B7A2D; --mint:#E3F5E8;
+  --bg:#F4F5F4; --surface:#FFFFFF; --surface-alt:#EEF0EE; --line:#DFE2DF;
+  --ink:#181818; --muted:#4A4D4A; --gold:#F5B700; --night:#181918;
+  --r-chip:12px; --r-card:24px; --r-big:40px; --r-phone:44px;
+  --max:1200px; --pad:clamp(20px,4vw,40px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --brand-text:#4ADE80; --mint:#1E3326; --bg:#181918; --surface:#232523;
+    --surface-alt:#2B2D2B; --line:#343734; --ink:#FFFFFF; --muted:#B9BDB9; --gold:#FFD34D;
+    color-scheme:dark;
+  }
 }
 *,*::before,*::after{box-sizing:border-box}
-/* Hlavička stránku prekrýva, takže kotva (#pridat-sa) musí zastaviť pod ňou. */
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:104px}
-body{margin:0;background:var(--paper);color:var(--fg);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  font-size:17px;line-height:1.65;font-weight:400;-webkit-font-smoothing:antialiased;
-  overflow-x:hidden;display:flex;flex-direction:column;min-height:100vh;
-  padding-top:80px}
-h1,h2,h3,.brand,.znacka{font-family:"Sora",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Sora,system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
 [hidden]{display:none!important}
-:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 20px;width:100%}
-h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.028em;word-spacing:.05em;line-height:1.06;text-wrap:balance}
-h1{font-size:clamp(2.2rem,6.4vw,3.6rem);font-weight:800;line-height:1.03}
-h2{font-size:clamp(1.7rem,3.6vw,2.5rem)}
-h3{font-size:1.16rem;line-height:1.26;letter-spacing:-.018em}
+:focus-visible{outline:3px solid var(--brand-text);outline-offset:3px;border-radius:6px}
+.on-brand :focus-visible,.cta :focus-visible,.cta-dark :focus-visible,.platby :focus-visible{outline-color:#fff}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad);width:100%}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.03em}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.1}
+h3{font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
 p{margin:0;text-wrap:pretty}
-.lead{font-size:1.05rem;color:var(--muted);line-height:1.6;max-width:38rem}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.78rem;font-weight:600;
-  letter-spacing:.15em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
-.eyebrow::before{content:"";width:26px;height:3px;border-radius:3px;background:var(--grad)}
-.skip{position:absolute;left:-9999px;top:0;padding:12px 18px;background:var(--ink);color:#fff;
-  border-radius:0 0 12px 0;z-index:200}
-.skip:focus{left:0}
+.lead{font-size:19px;line-height:1.5;color:var(--muted);max-width:34em}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);color:var(--ink);padding:10px 16px;border-radius:12px;z-index:100}
+.skip:focus{left:8px}
 
-/* ── Tlačidlá ───────────────────────────────────────────────
-   Jedna rodina ako na hlavnej stránke. Text sa vždy zmestí:
-   \`white-space:nowrap\` a krátke popisy, žiadne tri bodky. */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  padding:15px 26px;border-radius:999px;border:0;cursor:pointer;line-height:1.2;
-  font-weight:600;font-size:1rem;white-space:nowrap;text-decoration:none;
-  transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .2s}
-.btn-dark{background:var(--ink);color:#fff}
-.btn-dark:hover{transform:translateY(-2px);background:var(--ink-3)}
-.btn-green{background:var(--brand);color:#fff;box-shadow:0 10px 24px -12px rgba(14,133,51,.9)}
-.btn-green:hover{transform:translateY(-2px);background:var(--green-dark)}
-.btn-light{background:#fff;color:var(--fg);box-shadow:var(--shadow-soft)}
-.btn-light:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
-.btn-ghost{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.24)}
-.btn-ghost:hover{transform:translateY(-2px);background:rgba(255,255,255,.14)}
-.btn-lime{background:var(--brand);color:#fff;box-shadow:0 12px 28px -14px rgba(14,133,51,.9)}
-.btn-lime:hover{transform:translateY(-2px);background:#0F9439}
-.btn-sm{padding:0 19px;min-height:44px;font-size:.93rem}
+/* Tlačidlá — rovnaké ako na hlavnej stránke */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;
+  font:600 16px/1 Sora,sans-serif;white-space:nowrap;text-decoration:none;border:2px solid transparent;cursor:pointer;
+  transition:filter .15s,background .15s}
+.btn:hover{filter:brightness(.93)}
+.btn-brand{background:var(--brand);color:var(--on-brand)}
+.btn-line{border-color:var(--line);color:var(--ink);background:transparent}
+.btn-line:hover{background:var(--surface);filter:none}
+.btn-sm{min-height:42px;padding:0 18px;font-size:15px}
+.btn-store{background:#fff;color:#0A5C24}
+.btn-store-2{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-store-2:hover{background:rgba(255,255,255,.12);filter:none}
 .btn svg{width:19px;height:19px;flex:0 0 19px}
-.btn:active{transform:translateY(0) scale(.98)}
 
-/* ── Plávajúca hlavička ─────────────────────────────────────
-   Tmavý sklenený panel nad obsahom, rovnaký ako na hlavnej stránke. Tmavý je
-   zámerne: pilulka tak vyzerá rovnako nad svetlým zoznamom aj nad tmavou
-   fotkou trénera a nemusí sa pri rolovaní prezliekať. */
-.nav-shell{position:fixed;top:14px;left:0;right:0;z-index:80;padding:0 16px;pointer-events:none}
-.nav{max-width:min(1060px,100%);margin:0 auto;pointer-events:auto;
-  display:flex;align-items:center;gap:12px;
-  padding:9px 9px 9px 18px;border-radius:999px;
-  background:rgba(24,25,24,.88);
-  -webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);
-  border:1px solid rgba(255,255,255,.12);
-  box-shadow:0 10px 30px -14px rgba(24,25,24,.7);
-  color:#fff;--focus:var(--lime)}
-.brand{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:1.06rem;letter-spacing:-.02em}
-.brand .mark{width:30px;height:30px;flex:0 0 30px}
-.brand b{font-weight:inherit;color:#4ADE80}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){
-  .brand b{background:var(--grad-on-dark);-webkit-background-clip:text;background-clip:text;
-    -webkit-text-fill-color:transparent;color:transparent}
-}
-.nav-links{display:none;gap:4px;margin-left:auto}
-.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;color:rgba(255,255,255,.82);font-size:.94rem;
-  font-weight:500;transition:background .2s,color .2s}
-.nav-links a:hover{background:rgba(255,255,255,.1);color:#fff}
-/* Kde práve som. Nie ďalšia farba — len plná biela a pevnejší podklad, teda
-   to isté, čo robí prejdenie myšou, natrvalo. */
-.nav-links a.aktivna{background:rgba(255,255,255,.14);color:#fff;font-weight:600}
-.nav-cta{margin-left:auto}
-/* Menu na telefóne. Bez neho sa z podstránky nedalo prejsť z Trénerov na
-   Skupiny inak než cez pätičku. To isté tlačidlo a tá istá plachta ako na
-   hlavnej stránke. */
-.nav-burger{width:44px;height:44px;flex:0 0 44px;border-radius:999px;border:1px solid rgba(255,255,255,.2);
-  background:rgba(255,255,255,.06);cursor:pointer;position:relative;padding:0}
-.nav-burger span,.nav-burger::before,.nav-burger::after{
-  content:"";position:absolute;left:12px;width:20px;height:2px;border-radius:2px;background:#fff;
-  transition:transform .3s var(--ease),opacity .2s}
-.nav-burger span{top:21px}
-.nav-burger::before{top:15px}
-.nav-burger::after{top:27px}
-.nav-burger[aria-expanded="true"] span{opacity:0}
-.nav-burger[aria-expanded="true"]::before{transform:translateY(6px) rotate(45deg)}
-.nav-burger[aria-expanded="true"]::after{transform:translateY(-6px) rotate(-45deg)}
-.mobile-menu{position:fixed;inset:0;z-index:70;background:var(--ink);color:#fff;
-  display:flex;flex-direction:column;justify-content:center;gap:6px;padding:90px 28px 40px;
-  opacity:0;visibility:hidden;transform:translateY(-8px);
-  transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;--focus:var(--lime)}
-.mobile-menu.open{opacity:1;visibility:visible;transform:none}
-.mobile-menu a:not(.btn){font-size:1.5rem;font-weight:600;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1)}
-.mobile-menu a[aria-current="page"]{color:var(--lime)}
-.mobile-menu .btn{margin-top:26px}
+/* Hlavička — svetlá sklenená pilulka s obrysom, ako na hlavnej stránke */
+.nav-shell{position:sticky;top:0;z-index:50;padding:12px var(--pad) 0}
+.nav{max-width:var(--max);margin:0 auto;display:flex;align-items:center;gap:16px;padding:8px 8px 8px 14px;border-radius:999px;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.01em;min-height:44px}
+.brand .mark{width:34px;height:34px}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:var(--muted)}
+.nav-links a:hover,.nav-links a[aria-current="page"]{background:var(--surface-alt);color:var(--ink)}
+.nav-cta{background:var(--brand);color:#fff}
+.nav-burger{display:none;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;position:relative}
+.nav-burger span,.nav-burger span::before,.nav-burger span::after{position:absolute;left:13px;width:18px;height:2px;background:var(--ink);content:"";transition:transform .2s}
+.nav-burger span{top:21px}.nav-burger span::before{top:-6px;left:0}.nav-burger span::after{top:6px;left:0}
+.nav-burger[aria-expanded="true"] span{background:transparent}
+.nav-burger[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;top:76px;left:var(--pad);right:var(--pad);z-index:49;flex-direction:column;gap:4px;padding:12px;
+  border-radius:var(--r-card);background:var(--surface);border:1px solid var(--line)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:14px 16px;border-radius:14px;text-decoration:none;font-weight:600}
+.mobile-menu a:hover{background:var(--surface-alt)}
+.mobile-menu a[aria-current="page"]{color:var(--brand-text)}
+.mobile-menu .btn{justify-content:center;margin-top:6px;color:var(--on-brand)}
+.mobile-menu .btn:hover{background:var(--brand)}
+@media (max-width:860px){.nav-links{display:none}.nav-burger{display:block}.nav-cta{margin-left:auto}}
 
-/* ── Drobčeková navigácia ───────────────────────────────────── */
-.crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;color:var(--muted);font-size:.86rem;
-  margin:8px 0 0}
-.crumbs a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;
-  text-decoration-color:transparent;text-underline-offset:3px;transition:color .2s,text-decoration-color .2s}
-.crumbs a:hover{color:var(--green);text-decoration-color:currentColor}
+/* Drobčeková navigácia */
+.crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;color:var(--muted);font-size:14px;margin:8px 0 0}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px}
+.crumbs a:hover{color:var(--brand-text);text-decoration-color:currentColor}
 .crumbs .sep{opacity:.45}
-.crumbs .now{color:var(--fg);font-weight:600}
+.crumbs .now{color:var(--ink);font-weight:600}
 
-/* ── Prázdny stav ───────────────────────────────────────────
-   Zoznam bez položiek nie je prázdna stránka: povie, prečo tu nič nie je,
-   a ponúkne cestu ďalej. */
-.empty{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
-  box-shadow:var(--shadow-soft);padding:32px 24px;margin-bottom:44px;text-align:center}
-.empty h2{font-size:1.45rem}
+/* Prázdny stav */
+.empty{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:32px 24px;margin-bottom:64px;text-align:center}
+.empty h2{font-size:clamp(24px,3vw,30px)}
 .empty p{color:var(--muted);margin:10px auto 0;max-width:34rem}
 .empty .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
 
-/* ── Pätička ────────────────────────────────────────────────
-   Tmavý pás, ten istý materiál ako hlavička — na hlavnej stránke tiež. */
-footer{margin-top:auto;background:var(--ink);color:var(--on-dark);
-  padding:52px 0 32px;--focus:var(--lime)}
-footer .brand{font-size:1.2rem;color:#fff}
-.foot-grid{display:grid;gap:30px}
-.foot-h{margin:0 0 14px;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;
-  color:#fff;opacity:.7;font-weight:600}
-.foot-links{display:grid;gap:2px}
-.foot-links a{display:flex;align-items:center;min-height:44px;font-size:.96rem;color:var(--on-dark-muted);transition:color .2s}
-.foot-slogan{margin-top:16px;font-size:1.12rem;font-weight:700;letter-spacing:-.02em;line-height:1.3;color:#fff}
-.foot-slogan b{font-weight:inherit;color:#4ADE80}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){
-  .foot-slogan b{background:var(--grad-on-dark);-webkit-background-clip:text;background-clip:text;
-    -webkit-text-fill-color:transparent;color:transparent}
-}
+/* Pätička — tmavá v oboch režimoch */
+footer{margin-top:auto;background:var(--night);color:#F1F2F1;padding:64px 0 40px}
+footer .brand{color:#fff}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.foot-slogan{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:18px 0 10px;line-height:1.25}
+.foot-about{color:#B9BDB9;font-size:15px;max-width:30em}
+.foot-h{font-size:15px;font-weight:700;margin-bottom:12px;color:#fff;letter-spacing:0;text-transform:none}
+.foot-links{display:flex;flex-direction:column;gap:2px}
+.foot-links a{color:#B9BDB9;text-decoration:none;font-size:15px;padding:6px 0;min-height:32px}
 .foot-links a:hover{color:#fff}
-.foot-about{color:var(--on-dark-muted);font-size:.95rem;margin-top:8px;max-width:26rem}
-.foot-bottom{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
-  margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);
-  color:var(--on-dark-muted);font-size:.88rem}
+footer :focus-visible{outline-color:#4ADE80}
+.foot-bottom{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:#8F948F;font-size:14px}
 
-@media (min-width:900px){
-  body{padding-top:96px}
-  .nav{padding:10px 10px 10px 22px;gap:18px}
-  .brand{gap:11px;font-size:1.12rem}
-  .nav-links{display:flex}
-  .nav-cta{margin-left:4px}
-  .nav-burger,.mobile-menu{display:none}
-  .empty{padding:48px 40px;margin-bottom:64px}
-  .empty h2{font-size:1.8rem}
-  .lead{font-size:1.15rem}
-  .eyebrow{font-size:.8rem;margin-bottom:18px}
-  h3{font-size:1.3rem}
-  footer{padding:76px 0 44px}
-  .foot-grid{grid-template-columns:1.5fr 1fr 1fr;gap:40px}
-  .foot-about{font-size:.98rem}
-  .foot-links a{font-size:.98rem;min-height:36px}
-  .foot-bottom{margin-top:52px;padding-top:26px;font-size:.9rem}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
-}`;
+/* Zelená výzva — ten istý blok ako na hlavnej stránke (cta-card) */
+.cta,.cta-dark{background:var(--brand);color:var(--on-brand);border-radius:var(--r-big)}
+.cta h2,.cta-dark h2{color:#fff}
+.cta .lead,.cta-dark .lead{color:#fff;opacity:.92}
+
+@media (max-width:960px){.foot-grid{grid-template-columns:1fr}}
+@media (max-width:560px){body{font-size:16px}.lead{font-size:17px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}`;
 
 // ═══════════════════════════════════════════════════════════════════════════
 //  Stránka trénera — CSS
 // ═══════════════════════════════════════════════════════════════════════════
 
-const CSS_TRENER = `main{padding-bottom:96px}
-.crumbs{margin:6px 0 18px}
+const CSS_TRENER = `main{padding-bottom:64px}
+.crumbs{margin:6px 0 16px}
 
-/* Hero. Na mobile je fotka s prekrytým titulkom (Mobil.dc.html), na desktope
-   dvojstĺpec (Main.dc.html). Jedna značka pre oboje: pri 900 px sa obal fotky
-   zmení na „display:contents“ a jeho deti sa stanú priamymi bunkami mriežky —
-   nadpis tak prejde z vnútra fotky do vedľajšieho stĺpca bez toho, aby bol
-   v dokumente dvakrát. */
+/* Úvod. Na telefóne fotka a pod ňou meno, na počítači dvojstĺpec. Obal fotky
+   sa pri 900 px zmení na display:contents, takže nadpis prejde do vedľajšieho
+   stĺpca bez toho, aby bol v dokumente dvakrát. */
 .hero{display:grid;gap:0}
 .hero-photo{position:relative}
-.hero-shot{position:relative;border-radius:24px;overflow:hidden;height:min(360px,86vw);
-  box-shadow:0 3px 6px rgba(24,25,24,.06),0 26px 48px -22px rgba(24,25,24,.34)}
+.hero-shot{position:relative;border-radius:var(--r-card);overflow:hidden;height:min(360px,86vw);background:var(--surface-alt)}
 .hero-shot .foto{width:100%;height:100%;object-fit:cover;object-position:center 22%}
-/* Bez fotky: tmavý panel so žiarou značky a iniciálami — nie logo cez celú
-   plochu, ktoré na telefóne liezlo pod meno. */
-.hero-shot.bez{height:290px;background:var(--ink);display:flex;justify-content:center;padding-top:24px;
-  background-image:radial-gradient(circle at 82% 0%,rgba(74,222,128,.3),transparent 55%),
-    radial-gradient(circle at 0% 100%,rgba(14,133,51,.34),transparent 55%)}
-.hero-shot .inic{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;
-  background:var(--green-soft);color:var(--green);font-size:1.6rem;font-weight:700;letter-spacing:-.02em;
-  border:3px solid rgba(255,255,255,.9);box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
-.hero-shot.bez .hero-veil{display:none}
-.hero-veil{position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(14,15,14,0) 34%,rgba(14,15,14,.44) 62%,rgba(14,15,14,.88) 100%)}
-.hero-cap{position:absolute;left:22px;right:22px;bottom:20px;color:#fff}
-.hero-cap .eyebrow{color:var(--lime)}
-.hero-cap .eyebrow::before{background:var(--grad-on-dark)}
-.hero-cap h1{color:#fff;text-shadow:0 2px 18px rgba(14,15,14,.5)}
-.meta{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:9px;
-  color:rgba(255,255,255,.86);font-size:.92rem}
-.meta .rate{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:700}
-.meta .rate svg{width:16px;height:16px;color:var(--lime)}
-.meta .dot{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.5)}
-.club-line{display:flex;align-items:center;gap:7px;margin-top:16px;color:var(--muted);font-size:.94rem}
-.club-line svg{width:16px;height:16px;flex:0 0 16px;color:var(--green)}
+/* Bez fotky: iniciály na zelenom kruhu, ako v appke. */
+.hero-shot.bez{height:220px;display:flex;align-items:center;justify-content:center;background:var(--mint)}
+.hero-shot .inic{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;
+  background:var(--brand);color:var(--on-brand);font-size:2rem;font-weight:700;letter-spacing:-.02em}
+.hero-cap{padding-top:20px}
+.hero-cap h1{margin-bottom:6px}
+.cinnost{color:var(--muted);font-size:17px;font-weight:600}
+.meta{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:10px;color:var(--muted);font-size:15px}
+.meta .rate{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:700}
+.meta .rate svg{width:16px;height:16px;color:var(--brand-text)}
+.meta .dot{width:4px;height:4px;border-radius:50%;background:var(--line)}
+.club-line{display:flex;align-items:center;gap:8px;margin-top:16px;color:var(--muted);font-size:15px}
+.club-line svg{width:16px;height:16px;flex:0 0 16px;color:var(--brand-text)}
 .verified{display:inline-flex;align-items:center;gap:8px;padding:8px 15px 8px 11px;border-radius:999px;
-  background:var(--green-soft);border:1px solid rgba(14,133,51,.18);color:var(--green-dark);
-  font-size:.86rem;font-weight:600;margin-top:16px}
+  background:var(--mint);color:var(--brand-text);font-size:14px;font-weight:600;margin-top:16px}
 .verified svg{width:16px;height:16px;flex:0 0 16px}
-/* Stĺpcov je toľko, koľko je čísel: nový tréner má len cenu a prázdne bunky
-   vedľa nej vyzerali ako nenačítaný obsah. */
+/* Stĺpcov je toľko, koľko je čísel. */
 .stats{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:1px;background:var(--line);
-  border-radius:20px;overflow:hidden;border:1px solid var(--line);margin-top:16px}
-.stat{background:var(--card);padding:16px 12px}
-.stat .num{font-size:1.42rem;font-weight:700;letter-spacing:-.03em;color:var(--green);line-height:1.2;font-variant-numeric:tabular-nums}
+  border-radius:var(--r-card);overflow:hidden;border:1px solid var(--line);margin-top:16px}
+.stat{background:var(--surface);padding:16px 12px}
+.stat .num{font-size:1.42rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.2;font-variant-numeric:tabular-nums}
 .stats.n1{display:inline-grid;min-width:11rem}
 .stats.n1 .stat{padding-right:28px}
-.stat .lbl{margin-top:2px;color:var(--muted);font-size:.76rem;line-height:1.35}
+.stat .lbl{margin-top:2px;color:var(--muted);font-size:13px;line-height:1.35}
 .actions{display:none;align-items:center;gap:12px;margin-top:26px}
-.icon-btn{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:#fff;
-  display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-soft);
-  transition:transform .35s var(--ease),box-shadow .35s var(--ease),color .25s}
+.icon-btn{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:transparent;
+  display:grid;place-items:center;cursor:pointer;transition:filter .15s,background .15s}
 .icon-btn svg{width:20px;height:20px}
-.icon-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift);color:var(--green)}
-.note{margin-top:14px;color:var(--muted);font-size:.88rem;line-height:1.55}
+.icon-btn:hover{background:var(--surface)}
+.note{margin-top:14px;color:var(--muted);font-size:14px;line-height:1.5}
 
-.sec{margin-top:38px}
-.bio{font-size:1rem;line-height:1.72;margin-top:14px;white-space:pre-line}
-.sub{font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
-  margin:26px 0 12px}
+.sec{margin-top:48px}
+.bio{font-size:1rem;line-height:1.7;margin-top:14px;white-space:pre-line}
+.sub{font-size:14px;font-weight:600;color:var(--muted);margin:28px 0 10px}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
-.pill{padding:8px 15px;border-radius:999px;background:#fff;border:1px solid var(--line);
-  font-size:.9rem;font-weight:500;box-shadow:0 1px 2px rgba(24,25,24,.04)}
-.pill-soft{background:var(--green-soft);border-color:rgba(14,133,51,.16);color:var(--green-dark);font-weight:600}
+.pill{padding:8px 15px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:15px;font-weight:600}
+.pill-soft{background:var(--mint);border-color:transparent;color:var(--brand-text)}
 .pill-sport{display:inline-flex;align-items:center;gap:6px}
 .pill-sport svg{width:14px;height:14px;flex:0 0 14px}
-.place{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
-  overflow:hidden;box-shadow:var(--shadow-soft);display:flex;flex-direction:column}
-.place-map{height:104px;flex:0 0 104px;position:relative;
-  background:
-    linear-gradient(90deg,rgba(14,133,51,.12) 1px,transparent 1px) 0 0/26px 26px,
-    linear-gradient(180deg,rgba(14,133,51,.12) 1px,transparent 1px) 0 0/26px 26px,
-    linear-gradient(140deg,#DCEBE1,#F1F7F2 55%,#E3EFE7)}
-.place-map::after{content:"";position:absolute;left:0;right:0;top:62%;height:14px;
-  background:rgba(74,222,128,.5);transform:rotate(-6deg)}
-.place-map .pinwrap{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);
-  width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;
-  box-shadow:0 8px 18px -6px rgba(14,133,51,.7);z-index:1}
-.place-map .pinwrap svg{width:18px;height:18px}
+.place{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;display:flex;flex-direction:column}
+.place-map{height:88px;flex:0 0 88px;position:relative;background:var(--mint)}
+.place-map .pinwrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--on-brand);display:grid;place-items:center}
+.place-map .pinwrap svg{width:20px;height:20px}
 .place-body{padding:18px 20px}
-.place-body .name{font-weight:700;font-size:1.04rem;letter-spacing:-.02em}
-.place-body .addr{color:var(--muted);font-size:.92rem;margin-top:2px}
-.place-body .tag{margin-top:10px;display:inline-flex;align-items:center;gap:7px;color:var(--green-dark);
-  font-size:.86rem;font-weight:600}
-.place-body .tag svg{width:14px;height:14px;flex:0 0 14px}
+.place-body .name{font-weight:700;font-size:1.04rem;letter-spacing:-.01em}
+.place-body .addr{color:var(--muted);font-size:15px;margin-top:2px}
 
-.price{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
-  box-shadow:var(--shadow-lift);padding:22px 20px 20px;margin-top:16px}
-.price h3{margin-bottom:2px}
-.price .cap{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+.price{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:24px 20px 20px;margin-top:16px}
+.price h3{margin-bottom:2px;font-size:22px}
+.price .cap{color:var(--muted);font-size:14px;margin-bottom:14px}
 .prow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0}
 .prow+.prow{border-top:1px solid var(--line)}
-.prow .lab{font-weight:600;font-size:.98rem;line-height:1.35}
-.prow .sub2{color:var(--muted);font-size:.8rem;line-height:1.4}
-.prow .val{font-weight:700;font-size:1.06rem;letter-spacing:-.02em;text-align:right;white-space:nowrap;line-height:1.3;font-variant-numeric:tabular-nums}
-.prow .val small{display:block;font-weight:500;font-size:.76rem;color:var(--muted);letter-spacing:0;line-height:1.35}
+.prow .lab{font-weight:600;font-size:16px;line-height:1.35}
+.prow .sub2{color:var(--muted);font-size:13px;line-height:1.4}
+.prow .val{font-weight:800;font-size:1.06rem;letter-spacing:-.02em;text-align:right;white-space:nowrap;line-height:1.3;font-variant-numeric:tabular-nums}
+.prow .val small{display:block;font-weight:600;font-size:13px;color:var(--muted);letter-spacing:0;line-height:1.35}
 .price hr{border:0;border-top:1px solid var(--line);margin:14px 0 4px}
-.band{display:flex;align-items:center;gap:11px;padding:10px 0}
-.band .ico{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;
-  background:var(--green-soft);color:var(--green-dark)}
+.band{display:flex;align-items:center;gap:12px;padding:10px 0}
+.band .ico{width:36px;height:36px;flex:0 0 36px;border-radius:var(--r-chip);display:grid;place-items:center;background:var(--mint);color:var(--brand-text)}
 .band .ico svg{width:18px;height:18px}
-.band .t{font-weight:600;font-size:.95rem;line-height:1.3}
-.band .h{color:var(--muted);font-size:.82rem;line-height:1.35}
-.band .v{margin-left:auto;font-weight:700;font-size:.98rem;white-space:nowrap}
+.band .t{font-weight:600;font-size:15px;line-height:1.3}
+.band .h{color:var(--muted);font-size:13px;line-height:1.35}
+.band .v{margin-left:auto;font-weight:800;font-size:15px;white-space:nowrap}
 .price .btn{width:100%;margin-top:16px}
-.price .foot{margin-top:10px;text-align:center;color:var(--muted);font-size:.82rem}
+.price .foot{margin-top:10px;text-align:center;color:var(--muted);font-size:13px}
 
-.rev-head .stars{display:flex;gap:3px;margin-bottom:10px;color:var(--gold)}
+.rev-head .stars{display:flex;gap:3px;margin-bottom:10px;color:var(--brand-text)}
 .rev-head .stars svg{width:19px;height:19px}
-.rev-head .lead{margin-top:12px;font-size:.96rem}
+.rev-head .lead{margin-top:12px;font-size:16px}
 .revs{display:grid;gap:14px;margin-top:20px}
-.rev{background:var(--card);border:1px solid var(--line);border-radius:20px;
-  box-shadow:var(--shadow-soft);padding:18px 20px;
-  transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
-.rev:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift)}
+.rev{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:20px}
 .rev .top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.rev .ava{width:42px;height:42px;flex:0 0 42px;border-radius:50%;object-fit:cover;background:var(--green-soft)}
-.rev .ava.inic{display:grid;place-items:center;color:var(--green);font-weight:700;font-size:.95rem}
-.rev .who{font-weight:700;letter-spacing:-.02em;font-size:.98rem;line-height:1.3}
-.rev .when{color:var(--muted);font-size:.8rem;line-height:1.35}
-.rev .stars{display:flex;gap:2px;margin-left:auto;color:var(--gold)}
+.rev .ava{width:44px;height:44px;flex:0 0 44px;border-radius:50%;object-fit:cover;background:var(--mint)}
+.rev .ava.inic{display:grid;place-items:center;color:var(--brand-text);font-weight:700;font-size:15px}
+.rev .who{font-weight:700;letter-spacing:-.01em;font-size:16px;line-height:1.3}
+.rev .when{color:var(--muted);font-size:13px;line-height:1.35}
+.rev .stars{display:flex;gap:2px;margin-left:auto;color:var(--brand-text)}
 .rev .stars svg{width:14px;height:14px}
 .rev .stars .off{color:var(--line)}
-.rev p{font-size:.96rem;line-height:1.6}
-.rev-more{margin-top:18px;display:inline-flex;align-items:center;gap:9px;color:var(--green);
-  font-weight:600;font-size:.98rem;background:none;border:0;padding:0;cursor:pointer;
-  transition:gap .25s var(--ease)}
-.rev-more:hover{gap:14px;color:var(--green-dark)}
+.rev p{font-size:16px;line-height:1.6}
+.rev-more{margin-top:18px;display:inline-flex;align-items:center;gap:9px;color:var(--brand-text);
+  font-weight:600;font-size:16px;background:none;border:0;padding:0;min-height:44px;cursor:pointer}
+.rev-more:hover{text-decoration:underline;text-underline-offset:4px}
 .rev-more svg{width:16px;height:16px}
+.rev.viac{background:transparent;border-style:dashed}
+.rev.viac h3{margin-bottom:8px}
+.rev.viac p{color:var(--muted)}
 
-.cta{background:var(--ink);color:#fff;border-radius:var(--radius-xl);padding:30px 26px 28px;
-  margin-top:38px;text-align:center;box-shadow:0 26px 50px -26px rgba(24,25,24,.6)}
-.cta h2{color:#fff}
-.cta .lead{color:rgba(255,255,255,.76);margin-top:12px;font-size:1rem}
+.cta{padding:36px 24px 32px;margin-top:48px;text-align:center}
 .cta .row{display:grid;gap:10px;margin-top:22px}
 .cta .row .btn{width:100%}
 .qr{margin-top:24px}
-.qr .box{width:152px;height:152px;margin:0 auto;background:#fff;border-radius:18px;padding:10px}
+.qr .box{width:152px;height:152px;margin:0 auto;background:#fff;border-radius:20px;padding:10px}
 .qr .box svg{width:100%;height:100%}
-.qr .cap{margin-top:10px;color:rgba(255,255,255,.66);font-size:.82rem}
+.qr .cap{margin-top:10px;color:#fff;opacity:.9;font-size:14px}
 
-/* Lepiaca lišta. Len na mobile — na desktope tú istú dvojicu nesie hero. */
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:70;
-  background:rgba(255,255,255,.92);backdrop-filter:blur(18px) saturate(160%);
-  -webkit-backdrop-filter:blur(18px) saturate(160%);
-  border-top:1px solid var(--line);box-shadow:0 -6px 26px -10px rgba(24,25,24,.28);
+/* Lepiaca lišta. Len na telefóne — na počítači tú istú dvojicu nesie úvod. */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--surface) 94%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);
   padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px}
-.dock .btn-green{flex:1;padding:15px 18px}
-.dock .msg{width:54px;height:54px;flex:0 0 54px;border-radius:50%;border:1px solid var(--line);
-  background:#fff;display:grid;place-items:center;box-shadow:var(--shadow-soft);cursor:pointer;
-  font-size:.62rem;font-weight:600;color:var(--muted);gap:1px;line-height:1}
-.dock .msg svg{width:19px;height:19px;color:var(--fg)}
+.dock .btn-brand{flex:1}
+.dock .msg{width:54px;height:54px;flex:0 0 54px;border-radius:50%;border:2px solid var(--line);
+  background:transparent;display:grid;place-items:center;cursor:pointer;
+  font-size:10px;font-weight:600;color:var(--muted);gap:1px;line-height:1}
+.dock .msg svg{width:19px;height:19px;color:var(--ink)}
 body{padding-bottom:92px}
 
 @media (min-width:900px){
   body{padding-bottom:0}
   .dock{display:none}
   main{padding-bottom:0}
-  .crumbs{margin:34px 0 26px}
-  .hero{grid-template-columns:440px 1fr;gap:0 56px;padding-bottom:84px;align-items:start}
+  .crumbs{margin:24px 0 24px}
+  .hero{grid-template-columns:440px 1fr;gap:0 56px;padding-bottom:96px;align-items:start}
   .hero-photo{display:contents}
-  .hero-shot{grid-column:1;grid-row:1 / span 2;height:440px;border-radius:32px;
-    box-shadow:0 3px 6px rgba(24,25,24,.06),0 34px 60px -26px rgba(24,25,24,.34)}
-  .hero-shot .foto{object-position:center 18%}
-  .hero-shot.bez{height:440px;padding-top:0;align-items:center}
-  .hero-shot .inic{width:168px;height:168px;font-size:3.6rem;border-width:5px}
-  .hero-veil{display:none}
-  .hero-cap{position:static;grid-column:2;grid-row:1;color:inherit;padding-top:6px}
-  .hero-cap .eyebrow{color:var(--green)}
-  .hero-cap .eyebrow::before{background:var(--grad)}
-  .hero-cap h1{color:var(--fg);text-shadow:none;margin-bottom:14px}
+  .hero-shot{grid-column:1;grid-row:1 / span 2;height:440px;border-radius:var(--r-big)}
+  .hero-shot.bez{height:440px}
+  .hero-shot .inic{width:168px;height:168px;font-size:3.6rem}
+  .hero-cap{grid-column:2;grid-row:1;padding-top:6px}
+  .hero-cap h1{margin-bottom:10px}
+  .cinnost{font-size:19px}
   .hero-body{grid-column:2;grid-row:2}
-  .meta{color:var(--muted);font-size:1.02rem;gap:12px}
-  .meta .rate{color:var(--fg);font-weight:600}
-  .meta .rate svg{width:19px;height:19px;color:var(--gold)}
-  .meta .dot{width:4px;height:4px;background:var(--line)}
-  .club-line{margin-top:12px;font-size:1rem}
-  .verified{padding:8px 16px 8px 12px;font-size:.9rem;margin-top:20px}
-  .stats{border-radius:24px;margin-top:26px}
+  .meta{font-size:17px;gap:12px}
+  .meta .rate svg{width:19px;height:19px}
+  .club-line{margin-top:12px;font-size:17px}
+  .verified{font-size:15px;margin-top:20px}
+  .stats{margin-top:28px}
   .stat{padding:24px 22px}
   .stat .num{font-size:2.2rem;line-height:1.15}
-  .stat .lbl{margin-top:4px;font-size:.95rem;line-height:1.45}
+  .stat .lbl{margin-top:4px;font-size:15px;line-height:1.45}
   .actions{display:flex}
-  .note{margin-top:18px;font-size:.92rem}
+  .note{margin-top:18px}
   .split{display:grid;grid-template-columns:1fr 396px;gap:56px;align-items:start;padding-bottom:96px}
   .sec{margin-top:0}
   .bio{font-size:1.06rem;margin-top:18px;max-width:34rem}
-  .sub{font-size:.8rem;margin:36px 0 14px}
-  .pill{padding:9px 17px;font-size:.95rem}
+  .sub{margin:36px 0 12px}
   .place{flex-direction:row;max-width:34rem}
   .place-map{width:168px;flex:0 0 168px;height:auto}
   .place-body{padding:22px 24px}
   .price{padding:28px 28px 26px;margin-top:0}
-  .price .cap{font-size:.92rem;margin-bottom:20px}
-  .prow{padding:13px 12px;margin:0 -12px;border-radius:14px;transition:background .25s}
-  .prow:hover{background:var(--green-soft)}
-  .prow .lab{font-size:1rem}
-  .prow .sub2{font-size:.86rem}
-  .prow .val{font-size:1.12rem}
-  .prow .val small{font-size:.8rem}
-  .band{padding:12px;margin:0 -12px;border-radius:14px;gap:13px;transition:background .25s}
-  .band:hover{background:var(--green-soft)}
-  .band .ico{width:36px;height:36px;flex:0 0 36px;border-radius:11px}
+  .price .cap{margin-bottom:20px}
+  .prow{padding:13px 0}
+  .band{padding:12px 0}
   .price .btn{margin-top:20px}
-  .price .foot{font-size:.86rem}
-  .revs{grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
-  .rev{border-radius:var(--radius-lg);padding:24px 24px 22px}
-  .rev .ava{width:46px;height:46px;flex:0 0 46px}
-  .rev .who{font-size:1.02rem}
-  .rev .when{font-size:.85rem}
-  .rev .stars svg{width:15px;height:15px}
-  .rev p{font-size:1rem}
+  .revs{grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
+  .rev{padding:24px}
   .rev-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
   .rev-head .stars svg{width:22px;height:22px}
   .rev-head .lead{max-width:22rem;text-align:right;margin-top:0}
-  .cta{margin-top:96px;padding:52px 56px;display:grid;grid-template-columns:1fr auto;
-    gap:56px;align-items:center;text-align:left;box-shadow:0 30px 60px -28px rgba(24,25,24,.6)}
+  .cta{margin-top:96px;padding:56px;display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center;text-align:left}
   .cta h2{max-width:16ch}
-  .cta .lead{margin-top:16px;max-width:38rem}
+  .cta .lead{margin-top:16px}
   .cta .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
   .cta .row .btn{width:auto}
   .qr{margin-top:0}
-  .qr .box{width:184px;height:184px;border-radius:20px;padding:12px;
-    box-shadow:0 20px 40px -18px rgba(0,0,0,.6)}
-  .qr .cap{margin-top:12px;font-size:.86rem}
+  .qr .box{width:184px;height:184px;padding:12px}
+  .qr .cap{margin-top:12px}
 }
 
-/* ── Modál (počítač) a panel obchodu (telefón) ─────────────── */
-.ov{position:fixed;inset:0;background:rgba(24,25,24,.5);backdrop-filter:blur(3px);
-  display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+/* Okno „Otvoriť v appke" (počítač) a panel obchodu (telefón) */
+.ov{position:fixed;inset:0;background:rgba(24,25,24,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
 .ov.on{display:flex}
-.modal{position:relative;width:100%;max-width:520px;background:var(--card);border-radius:var(--radius-lg);
-  padding:36px 24px 30px;text-align:center;box-shadow:0 40px 80px -24px rgba(24,25,24,.5);
-  max-height:calc(100vh - 40px);overflow:auto}
+.modal{position:relative;width:100%;max-width:520px;background:var(--surface);border-radius:var(--r-card);
+  padding:36px 24px 30px;text-align:center;max-height:calc(100vh - 40px);overflow:auto}
 .modal h3{font-size:1.4rem;margin-bottom:12px}
-.modal .lead{font-size:1rem;margin-bottom:22px}
+.modal .lead{font-size:16px;margin:0 auto 22px}
 .modal .row{display:grid;gap:10px;justify-content:stretch}
-.modal .qrs{margin:24px auto 0;width:152px;height:152px;background:#fff;border:1px solid var(--line);
-  border-radius:16px;padding:10px}
+.modal .qrs{margin:24px auto 0;width:152px;height:152px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
 .modal .qrs svg{width:100%;height:100%}
-.modal .qcap{margin-top:10px;color:var(--muted);font-size:.86rem;word-break:break-all}
-.x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
-  background:#fff;display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s}
-.x:hover{background:var(--paper);color:var(--green)}
+.modal .qcap{margin-top:10px;color:var(--muted);font-size:14px;word-break:break-all}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  background:var(--surface);display:grid;place-items:center;cursor:pointer}
+.x:hover{background:var(--surface-alt)}
 .x svg{width:17px;height:17px}
 @media (min-width:640px){
-  .modal{padding:40px 44px 36px}
+  .modal{padding:44px 44px 36px}
   .modal h3{font-size:1.6rem}
   .modal .row{display:flex;gap:12px;justify-content:center}
 }
 .toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,14px);z-index:120;
-  background:var(--ink);color:#fff;padding:13px 22px;border-radius:999px;font-size:.92rem;font-weight:500;
-  display:flex;align-items:center;gap:10px;box-shadow:0 20px 40px -16px rgba(24,25,24,.7);
-  opacity:0;pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease);
+  background:var(--night);color:#fff;padding:13px 22px;border-radius:999px;font-size:15px;font-weight:600;
+  display:flex;align-items:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
   max-width:calc(100vw - 32px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.toast svg{width:18px;height:18px;flex:0 0 18px;color:var(--lime)}
+.toast svg{width:18px;height:18px;flex:0 0 18px;color:#4ADE80}
 @media (min-width:900px){.toast{bottom:48px}}`;
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -1367,11 +1228,10 @@ ${hlavicka('treneri')}
         ${maFotku
     ? `<img class="foto" src="${fotka}" alt="${esc(coach.name)}, ${esc(velkePismeno(poskytovatel))} — ${esc(coach.city)}" width="600" height="600">`
     : `<span class="inic" aria-hidden="true">${esc(inicialy(coach.name))}</span>`}
-        <div class="hero-veil"></div>
       </div>
       <div class="hero-cap">
-        <p class="eyebrow">${esc(cinnost)} · ${esc(coach.city)}</p>
         <h1>${esc(coach.name)}</h1>
+        <p class="cinnost">${esc(cinnost)} · ${esc(coach.city)}</p>
         ${meta ? `<div class="meta">${meta}</div>` : ''}
       </div>
     </div>
@@ -1384,8 +1244,8 @@ ${hlavicka('treneri')}
         ${staty.map((s) => `<div class="stat"><div class="num">${s.num}</div><div class="lbl">${s.lbl}</div></div>`).join('\n        ')}
       </div>
       <div class="actions">
-        <button class="btn btn-green" type="button" data-otvor="rezervovat">${IKONA.kalendar}${sluzba ? 'Objednaj sa' : 'Rezervuj tréning'}</button>
-        <button class="btn btn-light" type="button" data-otvor="sprava">${IKONA.sprava}Napíš správu</button>
+        <button class="btn btn-brand" type="button" data-otvor="rezervovat">${IKONA.kalendar}${sluzba ? 'Objednaj sa' : 'Rezervuj tréning'}</button>
+        <button class="btn btn-line" type="button" data-otvor="sprava">${IKONA.sprava}Napíš správu</button>
         <button class="icon-btn" type="button" id="zdielat" title="Zdieľať profil" aria-label="Zdieľať profil">${IKONA.zdielat}</button>
       </div>
       <p class="note">${sluzba ? 'Objednávaš sa' : 'Rezervuješ'} v appke Matchball. ${sluzba ? 'Poskytovateľovi' : 'Trénerovi'} platíš priamo, QR prevodom alebo v hotovosti.</p>
@@ -1445,9 +1305,9 @@ ${hlavicka('treneri')}
         </div>
         ${r.comment ? `<p>„${esc(r.comment)}“</p>` : ''}
       </article>`).join('\n      ')}
-      ${pocetHodnoteni > hodnotenia.length ? `<div class="rev" style="background:transparent;border-style:dashed;box-shadow:none">
-        <h3 style="margin-bottom:8px">Zvyšných ${pocetHodnoteni - hodnotenia.length} ${pocet(pocetHodnoteni - hodnotenia.length, 'hodnotenie', 'hodnotenia', 'hodnotení')}</h3>
-        <p style="color:var(--muted)">Celé vlákna aj s odpoveďami ${sluzba ? 'poskytovateľa' : 'trénera'} nájdeš v appke.</p>
+      ${pocetHodnoteni > hodnotenia.length ? `<div class="rev viac">
+        <h3>Zvyšných ${pocetHodnoteni - hodnotenia.length} ${pocet(pocetHodnoteni - hodnotenia.length, 'hodnotenie', 'hodnotenia', 'hodnotení')}</h3>
+        <p>Celé vlákna aj s odpoveďami ${sluzba ? 'poskytovateľa' : 'trénera'} nájdeš v appke.</p>
         <button class="rev-more" type="button" data-otvor="hodnotenia">Pozri si všetkých ${pocetHodnoteni} v appke${IKONA.sipka}</button>
       </div>` : ''}
     </div>
@@ -1458,8 +1318,8 @@ ${hlavicka('treneri')}
       <h2>${sluzba ? 'Objednaj sa v appke' : 'Rezervuj tréning v appke'}</h2>
       <p class="lead">Stiahni si Matchball a vyber si termín, ktorý ti sedí.</p>
       <div class="row">
-        <a class="btn btn-lime" href="${ctx.appStore}">${IKONA.apple}Stiahnuť pre iPhone</a>
-        <a class="btn btn-ghost" href="${ctx.playStore}">${IKONA.play}Stiahnuť pre Android</a>
+        <a class="btn btn-store" href="${ctx.appStore}">${IKONA.apple}Stiahnuť pre iPhone</a>
+        <a class="btn btn-store-2" href="${ctx.playStore}">${IKONA.play}Stiahnuť pre Android</a>
       </div>
     </div>
     <div class="qr">
@@ -1472,7 +1332,7 @@ ${hlavicka('treneri')}
 ${PATICKA}
 
 <div class="dock">
-  <button class="btn btn-green" type="button" data-otvor="rezervovat">${IKONA.kalendar}${sluzba ? 'Objednaj sa' : 'Rezervuj tréning'}</button>
+  <button class="btn btn-brand" type="button" data-otvor="rezervovat">${IKONA.kalendar}${sluzba ? 'Objednaj sa' : 'Rezervuj tréning'}</button>
   <button class="msg" type="button" data-otvor="sprava" aria-label="Napíš správu">${IKONA.sprava}<span>Napíš</span></button>
 </div>
 
@@ -1482,8 +1342,8 @@ ${PATICKA}
     <h3 id="ov-nadpis">Otvoriť v appke Matchball</h3>
     <p class="lead" id="ov-text">Naskenuj kód telefónom a profil sa otvorí v appke. Ak ju ešte nemáš, pôjdeš do obchodu.</p>
     <div class="row">
-      <a class="btn btn-dark" href="${ctx.appStore}">${IKONA.apple}App Store</a>
-      <a class="btn btn-light" href="${ctx.playStore}">${IKONA.play}Google Play</a>
+      <a class="btn btn-brand" href="${ctx.appStore}">${IKONA.apple}App Store</a>
+      <a class="btn btn-line" href="${ctx.playStore}">${IKONA.play}Google Play</a>
     </div>
     <p class="lead" id="ov-mam" hidden style="margin:18px 0 0"><a class="rev-more" href="#" id="ov-mam-odkaz">Appku už mám — otvoriť${IKONA.sipka}</a></p>
     <div class="qrs" id="ov-qr">${qrMaly}</div>
@@ -1633,169 +1493,114 @@ function skriptTrenera(coach, zdielanyUrl) {
 //  Adresár trénerov — CSS a HTML
 // ═══════════════════════════════════════════════════════════════════════════
 
-const CSS_ZOZNAM = `.sec-head{padding:22px 0 26px;max-width:44rem}
-.sec-head .lead{margin-top:14px}
-/* ── Filter ─────────────────────────────────────────────────
-   Dva riadky výberu (šport, mesto) a riadok nástrojov. Každý riadok má
-   popis, aby bolo jasné, že je to VÝBER: predtým tu stál šedý štítok
-   „Stolný tenis", ktorý vyzeral ako filter, ale nedal sa prepnúť (Martin,
-   9. 10.: „filter nefunguje, stále tam mám len stolný tenis"). Riadok sa
-   ukáže len vtedy, keď je z čoho vyberať — jediná možnosť nie je filter.
-   Čipy sú odkazy na hotové podstránky, takže fungujú aj bez JavaScriptu. */
-.filters{display:grid;gap:14px;padding:18px 18px 16px;background:var(--card);border:1px solid var(--line);
-  border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);margin-bottom:24px}
+const CSS_ZOZNAM = `.sec-head{padding:24px 0 28px;max-width:44rem}
+.sec-head .lead{margin-top:16px}
+/* Filter: riadky výberu (šport, mesto) a riadok nástrojov. Čipy sú odkazy na
+   hotové podstránky, takže fungujú aj bez JavaScriptu. */
+.filters{display:grid;gap:14px;padding:18px 18px 16px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-card);margin-bottom:24px}
 .frow{display:grid;gap:8px;min-width:0}
-.flabel{font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.flabel{font-size:14px;font-weight:600;color:var(--muted)}
 /* Na telefóne sa čipy nelámu do troch riadkov, ale posúvajú do strany. */
-.fchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
-  margin:0 -18px;padding:2px 18px}
+.fchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -18px;padding:2px 18px}
 .fchips::-webkit-scrollbar{display:none}
 .fpill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;
-  background:#fff;border:1px solid var(--line);font-size:.94rem;font-weight:500;color:var(--fg);
-  white-space:nowrap;cursor:pointer;flex:0 0 auto;
-  transition:background .25s,border-color .25s,color .25s}
-.fpill:hover{border-color:var(--green)}
+  background:var(--surface);border:1px solid var(--line);font:400 15px Sora,sans-serif;color:var(--ink);
+  white-space:nowrap;cursor:pointer;flex:0 0 auto}
+.fpill:hover{border-color:var(--brand-text)}
 .fpill svg{width:15px;height:15px;flex:0 0 15px}
-.fpill .n{font-size:.82rem;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
-.fpill[aria-current="true"],.fpill[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
-.fpill[aria-current="true"] .n{color:rgba(255,255,255,.7)}
-.fpill[aria-pressed="true"]{background:var(--green-soft);border-color:transparent;color:var(--green-dark)}
-.switch{width:30px;height:17px;border-radius:999px;background:var(--line);position:relative;flex:0 0 30px;
-  transition:background .25s}
-.switch::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;
-  background:#fff;transition:transform .25s var(--ease);box-shadow:0 1px 2px rgba(0,0,0,.2)}
-.fpill[aria-pressed="true"] .switch{background:var(--green)}
-.fpill[aria-pressed="true"] .switch::after{transform:translateX(13px)}
+.fpill .n{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.fpill[aria-current="true"],.fpill[aria-pressed="true"]{background:var(--mint);border-color:var(--brand-text);font-weight:600}
+.switch{width:30px;height:18px;border-radius:999px;background:var(--line);position:relative;flex:0 0 30px}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.fpill[aria-pressed="true"] .switch{background:var(--brand)}
+.fpill[aria-pressed="true"] .switch::after{transform:translateX(12px)}
 .ftools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .frow+.ftools{padding-top:14px;border-top:1px solid var(--line)}
 .sort-wrap{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 8px 0 16px;border-radius:999px;
-  background:#fff;border:1px solid var(--line);font-size:.94rem;font-weight:500;margin-left:auto}
+  background:var(--surface);border:1px solid var(--line);font-size:15px;margin-left:auto}
 .sort-wrap select{font:inherit;border:0;background:transparent;min-height:42px;padding:8px 4px;border-radius:999px;
-  cursor:pointer;color:var(--green-dark);font-weight:600}
-/* Na telefóne sa prepínač a zoradenie musia zmestiť do jedného riadka. */
+  cursor:pointer;color:var(--brand-text);font-weight:600}
 @media (max-width:520px){.sort-wrap .sl{display:none}.sort-wrap{padding-left:10px}}
-.pocet-vysledkov{color:var(--muted);font-size:.94rem;margin-bottom:18px}
+.pocet-vysledkov{color:var(--muted);font-size:15px;margin-bottom:18px;font-variant-numeric:tabular-nums}
 
-.pocet-vysledkov{font-variant-numeric:tabular-nums}
-/* ── Karta trénera ──────────────────────────────────────────
-   Fotka (alebo iniciály), šport, meno, miesto, cena. Popisné údaje sú text,
-   nie štítky — štítok je len „Overený". Celá karta je jeden odkaz: nadpis
-   má roztiahnutú klikaciu plochu, tlačidlo je jej viditeľný koniec. */
-.grid-coaches{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:20px;margin-bottom:44px}
-.coach-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
-  box-shadow:var(--shadow-soft);overflow:hidden;display:flex;flex-direction:column;
-  transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .25s}
-.coach-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:rgba(14,133,51,.35)}
-.coach-card:focus-within{border-color:var(--green)}
-.coach-photo{position:relative;aspect-ratio:3/2;overflow:hidden;
-  background:linear-gradient(135deg,#EEF0EE,var(--green-soft));
-  display:flex;align-items:center;justify-content:center}
-.coach-photo .portret{width:100%;height:100%;object-fit:cover;object-position:center 22%;
-  transition:transform .6s var(--ease)}
-.coach-card:hover .portret{transform:scale(1.03)}
-/* Bez fotky: iniciály na mätovom kruhu ako v appke, nie logo — logo by na
-   každej druhej karte vyzeralo ako chýbajúci obrázok. */
-.coach-photo .inic{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;
-  background:var(--green-soft);color:var(--green);font-size:2rem;font-weight:700;letter-spacing:-.02em;
-  border:4px solid rgba(255,255,255,.9);box-shadow:0 12px 28px -10px rgba(14,133,51,.45)}
+/* Karta trénera: fotka (alebo iniciály), šport, meno, miesto, cena. Celá karta
+   je jeden odkaz: nadpis má roztiahnutú klikaciu plochu. Karta nemá tieň,
+   oddeľuje ju plocha a obrys. */
+.grid-coaches{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:20px;margin-bottom:64px}
+.coach-card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
+  overflow:hidden;display:flex;flex-direction:column}
+.coach-card:hover{border-color:var(--brand-text)}
+.coach-photo{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--mint);display:flex;align-items:center;justify-content:center}
+.coach-photo .portret{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.coach-photo .inic{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;
+  background:var(--brand);color:var(--on-brand);font-size:1.8rem;font-weight:700;letter-spacing:-.02em}
 .badge-verified{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:6px;
-  padding:6px 12px 6px 9px;border-radius:999px;background:var(--green);color:#fff;
-  font-size:.78rem;font-weight:600;box-shadow:0 6px 16px -6px rgba(14,133,51,.6)}
+  padding:6px 12px 6px 9px;border-radius:999px;background:var(--mint);color:var(--brand-text);font-size:13px;font-weight:600}
 .badge-verified svg{width:13px;height:13px;flex:0 0 13px}
 .coach-body{padding:18px 22px 22px;display:flex;flex-direction:column;flex:1}
-.coach-sport{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--green);
-  line-height:1.45;margin-bottom:6px}
+.coach-sport{font-size:14px;font-weight:600;color:var(--brand-text);line-height:1.45;margin-bottom:6px}
 .coach-card h3 a::after{content:"";position:absolute;inset:0;z-index:1}
 .coach-card h3 a:focus-visible{outline:none}
-.coach-card:has(h3 a:focus-visible){outline:3px solid var(--focus);outline-offset:3px}
-.coach-meta{margin-top:6px;color:var(--muted);font-size:.94rem;line-height:1.5}
-.coach-meta b{color:var(--fg);font-weight:600}
-.coach-meta .hv{color:var(--gold)}
-.coach-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;
-  margin-top:auto;padding-top:16px}
+.coach-card:has(h3 a:focus-visible){outline:3px solid var(--brand-text);outline-offset:3px}
+.coach-meta{margin-top:6px;color:var(--muted);font-size:15px;line-height:1.5}
+.coach-meta b{color:var(--ink);font-weight:600}
+.coach-meta .hv{color:var(--brand-text)}
+.coach-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px}
 .coach-body>.coach-foot{border-top:1px solid var(--line)}
 .coach-body>:nth-last-child(2){margin-bottom:18px}
-.coach-price b{font-size:1.24rem;font-weight:700;color:var(--green);letter-spacing:-.02em;white-space:nowrap;
-  font-variant-numeric:tabular-nums}
-.coach-price span{display:block;color:var(--muted);font-size:.82rem;margin-top:1px}
-/* Tlačidlo je len viditeľný koniec odkazu z nadpisu — leží POD jeho
-   roztiahnutou plochou, aby ťuknutie naň viedlo na profil. */
-.coach-card:hover .coach-foot .btn{background:var(--green-dark)}
-.tag{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;
-  background:var(--green-soft);color:var(--green-dark);font-size:.8rem;font-weight:500}
+.coach-price b{font-size:1.2rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.coach-price span{display:block;color:var(--muted);font-size:13px;margin-top:1px}
+.coach-card:hover .coach-foot .btn{filter:brightness(.93)}
 .prazdno{padding:0 0 44px;color:var(--muted)}
 
 .cities-block{margin-bottom:64px}
-.cities-block h2{font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);
-  font-weight:600;margin-bottom:16px;line-height:1.4}
-.cities-pills{display:flex;flex-wrap:wrap;gap:10px}
-.city-pill{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 18px;border-radius:999px;
-  background:var(--card);border:1px solid var(--line);font-size:.95rem;font-weight:500;
-  transition:border-color .25s,color .25s}
-.city-pill:hover{border-color:rgba(14,133,51,.35);color:var(--green-dark)}
-.city-pill span{color:var(--muted);font-weight:400}
+.cities-block h2{font-size:22px;margin-bottom:16px}
+.cities-pills{display:flex;flex-wrap:wrap;gap:8px}
+/* Čip mesta — ako na hlavnej stránke */
+.city-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--r-chip);
+  background:var(--mint);text-decoration:none;font-weight:600;font-size:15px}
+.city-chip span{color:var(--brand-text);font-weight:700}
+.city-chip:hover{filter:brightness(.96)}
 
-/* Krížový odkaz medzi trénermi a skupinami. Nie je to reklama na inú stránku,
-   ale druhá polovica tej istej otázky: kto hľadá skupinu, potrebuje aj trénera
-   a naopak. Preto stojí na konci zoznamu, nie nad ním. */
-.krizom{display:flex;align-items:center;gap:14px;margin-bottom:44px;padding:20px 22px;
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
-  box-shadow:var(--shadow-soft);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
-.krizom:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+/* Krížový odkaz medzi trénermi a skupinami — druhá polovica tej istej otázky. */
+.krizom{display:flex;align-items:center;gap:14px;margin-bottom:64px;padding:20px 22px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card)}
+.krizom:hover{border-color:var(--brand-text)}
 .krizom .txt{flex:1 1 auto}
-.krizom .txt b{display:block;font-weight:600;font-size:1.05rem;letter-spacing:-.02em}
-.krizom .txt span{color:var(--muted);font-size:.94rem}
-.krizom .sip{flex:0 0 40px;width:40px;height:40px;border-radius:50%;display:flex;
-  align-items:center;justify-content:center;background:var(--green-soft);color:var(--green-dark)}
+.krizom .txt b{display:block;font-weight:700;font-size:17px;letter-spacing:-.01em}
+.krizom .txt span{color:var(--muted);font-size:15px}
+.krizom .sip{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--mint);color:var(--brand-text)}
 .krizom .sip svg{width:18px;height:18px}
 
-/* Ako to funguje — tri kroky pod zoznamom. Kto sem príde z vyhľadávača, appku
-   nemá a nevie, čo sa stane po kliknutí na „Pozri si profil". Tri vety to
-   povedia skôr, než sa spýta. Číslo je súčasťou karty, nie ozdoba pred ňou. */
+/* Ako to funguje — tri kroky pod zoznamom, bez číslovania. */
 .kroky{margin-bottom:64px}
-.kroky h2{font-size:1.45rem;margin-bottom:18px}
-.kroky ol{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:krok}
-.kroky li{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
-  box-shadow:var(--shadow-soft);padding:22px 24px 24px}
-.kroky li::before{counter-increment:krok;content:counter(krok);
-  display:flex;align-items:center;justify-content:center;width:34px;height:34px;
-  border-radius:50%;background:var(--ink);color:#fff;
-  font-weight:700;font-size:.95rem;margin-bottom:14px;font-variant-numeric:tabular-nums}
-.kroky b{display:block;font-size:1.06rem;font-weight:600;letter-spacing:-.02em}
-.kroky p{color:var(--muted);font-size:.94rem;margin-top:6px}
+.kroky h2{margin-bottom:20px}
+.kroky ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.kroky li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:22px 24px 24px}
+.kroky b{display:block;font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.kroky p{color:var(--muted);font-size:16px;margin-top:8px}
 
-.cta-dark{background:var(--ink);color:#fff;border-radius:var(--radius-xl);
-  padding:34px 26px;display:flex;flex-direction:column;gap:22px;
-  margin-bottom:64px;position:relative;overflow:hidden}
-/* Žiara značky: tyrkysovo-zelená vpravo hore, modrá vľavo dole — ten istý
-   materiál ako úvod hlavnej stránky. */
-.cta-dark::after{content:"";position:absolute;width:520px;height:520px;right:-200px;top:-230px;
-  border-radius:50%;background:radial-gradient(circle,rgba(74,222,128,.22),rgba(74,222,128,.1) 40%,transparent 66%);pointer-events:none}
-.cta-dark::before{content:"";position:absolute;width:420px;height:420px;left:-180px;bottom:-260px;
-  border-radius:50%;background:radial-gradient(circle,rgba(14,133,51,.28),transparent 66%);pointer-events:none}
-.cta-dark-text{max-width:34rem;position:relative}
-.cta-dark-text h2{color:#fff;font-size:1.7rem}
-.cta-dark-text .lead{color:rgba(255,255,255,.72);margin-top:12px}
-.cta-dark-actions{display:grid;gap:10px;flex:0 0 auto;position:relative}
-/* Druhá, tichšia veta pod výzvou — pre toho, kto na stránku prišiel s inou
-   otázkou (tréner na zozname trénerov, peniaze na zozname skupín). */
-.cta-dark-note{color:rgba(255,255,255,.72);font-size:.92rem;margin-top:14px;position:relative}
+/* Zelená výzva dole (rovnaká ako cta-card na hlavnej stránke) */
+.cta-dark{padding:36px 24px;display:flex;flex-direction:column;gap:24px;margin-bottom:64px}
+.cta-dark-text{max-width:34rem}
+.cta-dark-text .lead{margin-top:12px}
+.cta-dark-actions{display:grid;gap:10px;flex:0 0 auto}
+.cta-dark-note{color:#fff;opacity:.92;font-size:15px;margin-top:14px}
 
 @media (min-width:900px){
-  .sec-head{padding:44px 0 40px}
-  .sec-head .lead{margin-top:18px}
+  .sec-head{padding:40px 0 40px}
+  .sec-head .lead{margin-top:20px}
   .filters{padding:20px 24px;margin-bottom:32px;gap:16px}
   .frow{grid-template-columns:5.5rem 1fr;align-items:center;gap:12px}
   .fchips{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
-  .grid-coaches{grid-template-columns:repeat(3,1fr);gap:24px}
-  .kroky{margin-bottom:80px}
-  .kroky h2{font-size:1.7rem;margin-bottom:22px}
+  .grid-coaches{grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:96px}
+  .kroky,.cities-block,.krizom{margin-bottom:96px}
   .kroky ol{grid-template-columns:repeat(3,1fr);gap:20px}
-  .cta-dark{flex-direction:row;align-items:center;justify-content:space-between;gap:40px;
-    padding:64px 72px;margin-bottom:80px}
-  .cta-dark-text h2{font-size:2.2rem}
+  .cta-dark{flex-direction:row;align-items:center;justify-content:space-between;gap:40px;padding:64px 72px;margin-bottom:96px}
   .cta-dark-actions{display:flex;gap:12px}
-  .cities-block{margin-bottom:96px}
+  .empty{padding:48px 40px;margin-bottom:96px}
 }`;
 
 /** Tri kroky pod zoznamom: `kroky` sú trojice [nadpis, veta]. */
@@ -1864,7 +1669,7 @@ function kartaTrenera(coach) {
           <p class="coach-meta">${metaCasti.join(' · ')}</p>
           <div class="coach-foot">
             <div class="coach-price"><b>${c.lacnejsiePasmo ? 'od ' : ''}${suma(c.odCena, cur)}</b><span>${c.sluzba ? 'za úkon' : 'za hodinu'}</span></div>
-            <span class="btn btn-green btn-sm" aria-hidden="true">Pozri profil</span>
+            <span class="btn btn-brand btn-sm" aria-hidden="true">Pozri profil</span>
           </div>
         </div>
       </article>`;
@@ -1928,7 +1733,7 @@ function strankaZoznamu({ mesto, sport, coaches, ostatneMesta, sportyVScope, spo
 
   const mestaPills = ostatneMesta
     .filter((m) => !jeMesto || m.slug !== mesto.slug)
-    .map((m) => `<a class="city-pill" href="${predpona}/${m.slug}/">${esc(m.name)} <span>${m.count}</span></a>`)
+    .map((m) => `<a class="city-chip" href="${predpona}/${m.slug}/">${esc(m.name)} <span>${m.count}</span></a>`)
     .join('\n        ');
 
   // ── Filter ──────────────────────────────────────────────────────────────
@@ -2015,8 +1820,8 @@ function strankaZoznamu({ mesto, sport, coaches, ostatneMesta, sportyVScope, spo
     <h2>${sport || jeMesto ? 'V tomto výbere zatiaľ nikto nie je' : 'Prví tréneri práve pribúdajú'}</h2>
     <p>Verejnú stránku dostane tréner, ktorého sme schválili a ktorý má v profile fotku alebo pár viet o sebe. Trénuješ? Založ si profil v appke a buď tu medzi prvými.</p>
     <div class="row">
-      ${sport || jeMesto ? '<a class="btn btn-dark" href="/treneri/">Všetci tréneri</a>' : ''}
-      <a class="btn btn-green" href="/stiahnut/">Stiahnuť appku</a>
+      ${sport || jeMesto ? '<a class="btn btn-line" href="/treneri/">Všetci tréneri</a>' : ''}
+      <a class="btn btn-brand" href="/stiahnut/">Stiahnuť appku</a>
     </div>
   </section>`;
 
@@ -2053,7 +1858,6 @@ ${hlavicka('treneri')}
     ${crumbCasti.join('\n    ')}
   </nav>
   <header class="sec-head">
-    <p class="eyebrow">Tréneri</p>
     <h1>${esc(nadpis)}</h1>
     <p class="lead">${esc(uvod)}</p>
   </header>
@@ -2094,8 +1898,8 @@ ${hlavicka('treneri')}
       <p class="cta-dark-note">Trénuješ? Založ si v appke profil a pridaj fotku alebo pár viet o sebe. Po schválení ti verejná stránka vznikne sama.</p>
     </div>
     <div class="cta-dark-actions">
-      <a class="btn btn-lime" href="${APP_STORE}">${IKONA.apple}Stiahnuť pre iPhone</a>
-      <a class="btn btn-ghost" href="${PLAY_STORE}">${IKONA.play}Stiahnuť pre Android</a>
+      <a class="btn btn-store" href="${APP_STORE}">${IKONA.apple}Stiahnuť pre iPhone</a>
+      <a class="btn btn-store-2" href="${PLAY_STORE}">${IKONA.play}Stiahnuť pre Android</a>
     </div>
   </section>
 </main>
@@ -2179,41 +1983,33 @@ const SKRIPT_ZOZNAMU = `(function(){
 //  a tam ho pošle spoločná výzva dole na stránke.
 // ═══════════════════════════════════════════════════════════════════════════
 
-const CSS_SKUPINY = `.city-groups{margin-bottom:44px}
-.city-groups h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;font-size:1.45rem;
-  margin-bottom:18px}
-.city-groups h2 span{font-size:.92rem;font-weight:500;color:var(--muted);letter-spacing:0}
+const CSS_SKUPINY = `.city-groups{margin-bottom:64px}
+.city-groups h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.city-groups h2 span{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0}
 .grid-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:20px}
-.grid-groups.solo{margin-bottom:44px}
-.group-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
-  box-shadow:var(--shadow-soft);padding:20px 22px 22px;display:flex;flex-direction:column;
-  transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
-.group-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift)}
-.group-sport{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--green);
-  line-height:1.45;margin-bottom:12px}
+.grid-groups.solo{margin-bottom:64px}
+.group-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:20px 22px 22px;
+  display:flex;flex-direction:column}
+.group-sport{font-size:14px;font-weight:600;color:var(--brand-text);line-height:1.45;margin-bottom:12px}
 .city-groups[hidden]{display:none}
 .group-head{display:flex;align-items:center;gap:14px}
 .group-head h3{overflow-wrap:anywhere}
-.group-avatar{width:58px;height:58px;flex:0 0 58px;border-radius:50%;object-fit:cover;
-  background:var(--green-soft);border:2px solid #fff;box-shadow:0 8px 20px -10px rgba(24,25,24,.4)}
-.group-avatar.znak{display:grid;place-items:center;color:var(--green)}
+.group-avatar{width:58px;height:58px;flex:0 0 58px;border-radius:50%;object-fit:cover;background:var(--mint)}
+.group-avatar.znak{display:grid;place-items:center;color:var(--brand-text)}
 .group-avatar.znak svg{width:26px;height:26px}
-.group-when{margin-top:5px;color:var(--muted);font-size:.9rem}
-.group-desc{margin-top:13px;color:var(--muted);font-size:.94rem;line-height:1.5}
-.group-org{display:flex;align-items:center;gap:8px;margin-top:15px;color:var(--muted);font-size:.88rem}
+.group-when{margin-top:5px;color:var(--muted);font-size:15px}
+.group-desc{margin-top:13px;color:var(--muted);font-size:15px;line-height:1.5}
+.group-org{display:flex;align-items:center;gap:8px;margin-top:15px;color:var(--muted);font-size:14px}
 .group-org img{width:24px;height:24px;flex:0 0 24px;border-radius:50%;object-fit:cover}
-.group-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;
-  margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.group-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
 .group-card>:nth-last-child(2){margin-bottom:18px}
-.group-spots b{font-size:1.2rem;font-weight:700;color:var(--green);letter-spacing:-.02em;
-  white-space:nowrap;font-variant-numeric:tabular-nums}
-.group-spots span{display:block;color:var(--muted);font-size:.82rem;margin-top:1px}
+.group-spots b{font-size:1.1rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.group-spots span{display:block;color:var(--muted);font-size:13px;margin-top:1px}
 
 @media (min-width:900px){
-  .city-groups{margin-bottom:64px}
-  .city-groups h2{font-size:1.7rem;margin-bottom:22px}
+  .city-groups{margin-bottom:96px}
   .grid-groups{grid-template-columns:repeat(3,1fr);gap:24px}
-  .grid-groups.solo{margin-bottom:64px}
+  .grid-groups.solo{margin-bottom:96px}
 }`;
 
 // Kde sa hrá (416, pravidlo prepísané 417). Miesto skupiny, ak ho má; inak miesto
@@ -2265,7 +2061,7 @@ function kartaSkupiny(g) {
     ? `<img src="${organizator}" alt="" width="224" height="224" loading="lazy">` : ''}Organizuje ${esc(g.organizer_first_name)}</p>` : ''}
         <div class="group-foot">
           <div class="group-spots"><b>${clenov} ${clenovSlovo}</b><span>${miest > 0 ? `na termín ${miest} miest` : 'pridá sa, kto chce'}</span></div>
-          <a class="btn btn-green btn-sm" href="#pridat-sa">Pridať sa</a>
+          <a class="btn btn-brand btn-sm" href="#pridat-sa">Pridať sa</a>
         </div>
       </article>`;
 }
@@ -2367,7 +2163,7 @@ function strankaSkupin({ mesto, mestaPodla, maTrenerov }) {
   const mestaPills = jeMesto
     ? mestaPodla
       .filter((m) => m.slug !== mesto.slug)
-      .map((m) => `<a class="city-pill" href="/skupiny/${m.slug}/">${esc(m.name)} <span>${m.skupiny.length}</span></a>`)
+      .map((m) => `<a class="city-chip" href="/skupiny/${m.slug}/">${esc(m.name)} <span>${m.skupiny.length}</span></a>`)
       .join('\n        ')
     : '';
 
@@ -2391,8 +2187,8 @@ function strankaSkupin({ mesto, mestaPodla, maTrenerov }) {
     <h2>${jeMesto ? `V meste ${esc(mesto.name)} zatiaľ skupina nie je` : 'Prvé skupiny práve vznikajú'}</h2>
     <p>Skupinu si založíš v appke za minútu: názov, šport, kedy hrávate. Pozveš, s kým hrávaš, a ďalší si ťa nájdu sami.</p>
     <div class="row">
-      ${jeMesto ? '<a class="btn btn-dark" href="/skupiny/">Všetky skupiny</a>' : ''}
-      <a class="btn btn-green" href="/stiahnut/">Stiahnuť appku</a>
+      ${jeMesto ? '<a class="btn btn-line" href="/skupiny/">Všetky skupiny</a>' : ''}
+      <a class="btn btn-brand" href="/stiahnut/">Stiahnuť appku</a>
     </div>
   </section>`;
 
@@ -2445,7 +2241,6 @@ ${hlavicka('skupiny')}
     <span class="now" aria-current="page">${esc(mesto.name)}</span>` : '<span class="now" aria-current="page">Skupiny</span>'}
   </nav>
   <header class="sec-head">
-    <p class="eyebrow">Skupiny</p>
     <h1>${esc(nadpis)}</h1>
     <p class="lead">${esc(uvod)}</p>
   </header>
@@ -2481,8 +2276,8 @@ ${hlavicka('skupiny')}
       <p class="cta-dark-note">Cez Matchball v skupine neprejde ani cent — svoj podiel pošleš organizátorovi priamo.</p>
     </div>
     <div class="cta-dark-actions">
-      <a class="btn btn-lime" href="${APP_STORE}">${IKONA.apple}Stiahnuť pre iPhone</a>
-      <a class="btn btn-ghost" href="${PLAY_STORE}">${IKONA.play}Stiahnuť pre Android</a>
+      <a class="btn btn-store" href="${APP_STORE}">${IKONA.apple}Stiahnuť pre iPhone</a>
+      <a class="btn btn-store-2" href="${PLAY_STORE}">${IKONA.play}Stiahnuť pre Android</a>
     </div>
   </section>
 </main>
@@ -2612,54 +2407,47 @@ function miestoAMesto(coach) {
   return m ? `${m} · ${coach.city}` : String(coach.city || '');
 }
 
-const CSS_MESTO = `.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 40px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);padding:14px 16px;
-  box-shadow:var(--shadow-soft)}
+const CSS_MESTO = `.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 48px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:14px 16px}
 .stat b{display:block;font-size:1.6rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
-.stat span{color:var(--muted);font-size:.86rem}
-.blok{margin-bottom:48px}
-.blok-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:18px;flex-wrap:wrap}
-.blok-head h2{font-size:1.45rem}
-.blok-head a{color:var(--green);font-weight:600;white-space:nowrap}
+.stat span{color:var(--muted);font-size:14px}
+.blok{margin-bottom:64px}
+.blok-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.blok-head a{color:var(--brand-text);font-weight:600;white-space:nowrap}
+.blok-head a:hover{text-decoration:underline;text-underline-offset:4px}
 .blok .grid-coaches,.blok .grid-groups{margin-bottom:0}
-.chat-mesta{background:var(--ink);color:var(--on-dark);border-radius:var(--radius-xl);padding:30px 24px;
-  margin-bottom:48px;position:relative;overflow:hidden;display:grid;gap:22px}
-.chat-mesta::after{content:"";position:absolute;width:360px;height:360px;right:-150px;top:-170px;border-radius:50%;
-  background:var(--grad-on-dark);opacity:.16;filter:blur(40px)}
-.chat-mesta>*{position:relative;z-index:1}
-.chat-mesta .eyebrow{color:var(--lime)}
-.chat-mesta h2{color:#fff}
-.chat-mesta p{color:var(--on-dark-muted);margin-top:10px}
+/* Chat mesta: tichá plocha, nie ďalšia zelená karta. */
+.chat-mesta{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-big);padding:32px 24px;
+  margin-bottom:64px;display:grid;gap:24px}
+.chat-mesta p{color:var(--muted);margin-top:10px}
 .chat-mesta .btn{margin-top:20px}
 .chat-mesta ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.chat-mesta li{display:flex;gap:12px;align-items:flex-start;background:var(--ink-3);border-radius:var(--radius-md);
-  padding:13px 15px;color:var(--on-dark);font-size:.95rem;line-height:1.45}
-.chat-mesta li svg{width:20px;height:20px;flex:0 0 20px;color:var(--lime);margin-top:1px}
-.sporty-mesta{display:flex;flex-wrap:wrap;gap:10px}
+.chat-mesta li{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:var(--r-chip);
+  padding:14px 16px;font-size:16px;line-height:1.45}
+.chat-mesta li svg{width:20px;height:20px;flex:0 0 20px;color:var(--brand-text);margin-top:2px}
+.sporty-mesta{display:flex;flex-wrap:wrap;gap:8px}
 .faq{display:grid;gap:10px}
-.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);padding:16px 20px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-chip);padding:16px 20px}
 .faq summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--green);font-weight:700}
+.faq summary::after{content:"+";color:var(--brand-text);font-weight:700}
 .faq details[open] summary::after{content:"–"}
 .faq details p{color:var(--muted);margin-top:10px}
-.mesta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-bottom:48px}
-.mesto-karta{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
-  padding:20px 22px;box-shadow:var(--shadow-soft);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
-.mesto-karta:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift)}
-.mesto-karta h3{font-size:1.3rem}
-.mesto-karta p{color:var(--muted);margin-top:6px;font-size:.94rem}
-.mesto-karta .sp{color:var(--green);font-weight:600;font-size:.86rem;margin-top:12px}
+.mesta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-bottom:64px}
+.mesto-karta{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:20px 22px}
+.mesto-karta:hover{border-color:var(--brand-text)}
+.mesto-karta h3{font-size:22px}
+.mesto-karta p{color:var(--muted);margin-top:6px;font-size:15px}
+.mesto-karta .sp{color:var(--brand-text);font-weight:600;font-size:14px;margin-top:12px}
 
 @media (min-width:900px){
-  .stats{gap:16px;margin-bottom:56px}
+  .stats{gap:16px;margin-bottom:64px}
   .stat{padding:18px 22px}
   .stat b{font-size:2rem}
-  .stat span{font-size:.95rem}
-  .blok{margin-bottom:64px}
-  .blok-head h2{font-size:1.8rem}
-  .chat-mesta{grid-template-columns:1.3fr 1fr;align-items:center;padding:40px 44px;margin-bottom:64px}
-  .mesta-grid{gap:20px;margin-bottom:64px}
+  .stat span{font-size:15px}
+  .blok{margin-bottom:96px}
+  .chat-mesta{grid-template-columns:1.3fr 1fr;align-items:center;padding:48px 56px;margin-bottom:96px}
+  .mesta-grid{gap:20px;margin-bottom:96px}
 }`;
 
 /** Spodná výzva s obchodmi — `#pridat-sa`, lebo tam vedie „Pridať sa" z karty skupiny. */
@@ -2670,8 +2458,8 @@ function vyzvaStiahnut(nadpis, veta) {
       <p class="lead">${esc(veta)}</p>
     </div>
     <div class="cta-dark-actions">
-      <a class="btn btn-lime" href="${APP_STORE}">${IKONA.apple}Stiahnuť pre iPhone</a>
-      <a class="btn btn-ghost" href="${PLAY_STORE}">${IKONA.play}Stiahnuť pre Android</a>
+      <a class="btn btn-store" href="${APP_STORE}">${IKONA.apple}Stiahnuť pre iPhone</a>
+      <a class="btn btn-store-2" href="${PLAY_STORE}">${IKONA.play}Stiahnuť pre Android</a>
     </div>
   </section>`;
 }
@@ -2762,10 +2550,9 @@ function strankaMesta({ mesto, coaches, skupiny, maChat }) {
   const chat = maChat
     ? `<section class="chat-mesta">
     <div>
-      <p class="eyebrow">Chat ${esc(mesto.name)}</p>
       <h2>Nájdi spoluhráča ${esc(kde)}</h2>
       <p>V appke je chat pre celé mesto. Napíš, čo hráš a kedy máš čas, a ľudia ${esc(kde)} sa ti ozvú.</p>
-      <a class="btn btn-lime" href="#pridat-sa">Pridaj sa do chatu</a>
+      <a class="btn btn-brand" href="#pridat-sa">Pridaj sa do chatu</a>
     </div>
     <ul>
       <li>${IKONA.sprava}<span>Napíš, aký šport hľadáš a kedy môžeš.</span></li>
@@ -2775,10 +2562,9 @@ function strankaMesta({ mesto, coaches, skupiny, maChat }) {
   </section>`
     : `<section class="chat-mesta">
     <div>
-      <p class="eyebrow">Chat ${esc(mesto.name)}</p>
       <h2>Chat mesta sa otvorí pri piatich ľuďoch</h2>
       <p>Keď bude ${esc(kde)} v appke päť ľudí, vznikne chat pre celé mesto. Pozvi kamarátov, s ktorými hrávaš.</p>
-      <a class="btn btn-lime" href="#pridat-sa">Stiahnuť appku</a>
+      <a class="btn btn-brand" href="#pridat-sa">Stiahnuť appku</a>
     </div>
   </section>`;
 
@@ -2817,7 +2603,6 @@ ${hlavicka('mesta')}
     <span class="now" aria-current="page">${esc(mesto.name)}</span>
   </nav>
   <header class="sec-head">
-    <p class="eyebrow">${esc(mesto.name)}</p>
     <h1>${esc(nadpis)}</h1>
     <p class="lead">Tréneri, skupiny a ľudia, s ktorými si zahráš. Všetko ${esc(kde)} na jednom mieste.</p>
   </header>
@@ -2898,7 +2683,6 @@ ${hlavicka('mesta')}
     <span class="now" aria-current="page">Mestá</span>
   </nav>
   <header class="sec-head">
-    <p class="eyebrow">Mestá</p>
     <h1>Šport vo tvojom meste</h1>
     <p class="lead">Vyber si mesto a pozri sa, kto tam trénuje a ktoré skupiny hrajú. Tvoje mesto tu nie je? Pribudne s prvým trénerom alebo skupinou.</p>
   </header>
@@ -2925,43 +2709,37 @@ ${PATICKA}
 //  tréningov v appke nie sú, preto ich stránka nesľubuje.
 // ═══════════════════════════════════════════════════════════════════════════
 
-const CSS_PRE_TRENEROV = `.hero-t{display:grid;gap:28px;padding:10px 0 48px}
+const CSS_PRE_TRENEROV = `.hero-t{display:grid;gap:32px;padding:16px 0 64px}
 .hero-t .lead{margin-top:16px}
 .hero-t .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.btn-light{background:#fff;color:var(--fg);border:1.5px solid var(--line)}
-.btn-light:hover{border-color:rgba(14,133,51,.35)}
-.telefon{background:var(--ink);border-radius:36px;padding:12px;box-shadow:var(--shadow-lift);width:100%;max-width:300px;justify-self:center}
-.telefon .scr{background:var(--paper);border-radius:26px;padding:16px 14px;display:grid;gap:9px}
-.telefon .r{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.86rem;line-height:1.35}
+.telefon{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-phone);padding:10px;
+  box-shadow:0 30px 60px -20px rgba(14,40,22,.35);width:100%;max-width:300px;justify-self:center}
+@media (prefers-color-scheme:dark){.telefon{box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}}
+.telefon .scr{background:var(--bg);border-radius:34px;padding:16px 14px;display:grid;gap:9px}
+.telefon .r{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.35}
 .telefon .r b{display:block;font-weight:600}
 .telefon .r span{color:var(--muted)}
-.telefon .r.z{background:var(--green);border-color:var(--green);color:#fff}
-.telefon .r.z span{color:#E3F5E8}
-.vyhody{display:grid;gap:14px}
-.vyhoda{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:22px;box-shadow:var(--shadow-soft)}
-.vyhoda .ik{width:44px;height:44px;border-radius:14px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;margin-bottom:14px}
+.telefon .r.z{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.telefon .r.z span{color:#fff;opacity:.9}
+.vyhody{display:grid;gap:12px}
+.vyhoda{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:24px}
+.vyhoda .ik{width:44px;height:44px;border-radius:var(--r-chip);background:var(--mint);color:var(--brand-text);display:grid;place-items:center;margin-bottom:14px}
 .vyhoda .ik svg{width:22px;height:22px}
-.vyhoda p{color:var(--muted);margin-top:8px;font-size:.95rem}
-.platby{background:var(--ink);color:var(--on-dark);border-radius:var(--radius-xl);padding:30px 24px;margin-bottom:48px;
-  display:grid;gap:22px;position:relative;overflow:hidden}
-.platby::after{content:"";position:absolute;width:360px;height:360px;right:-150px;top:-170px;border-radius:50%;
-  background:var(--grad-on-dark);opacity:.16;filter:blur(40px)}
-.platby>*{position:relative;z-index:1}
-.platby .eyebrow{color:var(--lime)}
-.platby .velka{font-size:clamp(3rem,10vw,4.6rem);font-weight:800;line-height:1;letter-spacing:-.04em;
-  background:var(--grad-on-dark);-webkit-background-clip:text;background-clip:text;color:transparent}
-.platby .pod{color:var(--on-dark-muted);margin-top:10px}
+.vyhoda p{color:var(--muted);margin-top:8px;font-size:16px}
+.platby{background:var(--brand);color:var(--on-brand);border-radius:var(--r-big);padding:36px 24px;margin-bottom:64px;display:grid;gap:24px}
+.platby .velka{font-size:clamp(3rem,10vw,4.6rem);font-weight:800;line-height:1;letter-spacing:-.04em}
+.platby .pod{opacity:.92;margin-top:10px}
 .platby h2{color:#fff}
 .platby ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
 .platby li{display:flex;gap:12px;align-items:flex-start;line-height:1.45}
-.platby li svg{width:20px;height:20px;flex:0 0 20px;color:var(--lime);margin-top:2px}
-.platby li span{color:var(--on-dark-muted)}
-.platby li b{color:#fff;font-weight:600}
+.platby li svg{width:20px;height:20px;flex:0 0 20px;margin-top:3px}
+.platby li span{opacity:.92}
+.platby li b{font-weight:700;opacity:1}
 
 @media (min-width:900px){
-  .hero-t{grid-template-columns:1.25fr 1fr;align-items:center;gap:40px;padding-bottom:64px}
+  .hero-t{grid-template-columns:1.25fr 1fr;align-items:center;gap:56px;padding-bottom:96px}
   .vyhody{grid-template-columns:repeat(3,1fr);gap:20px}
-  .platby{grid-template-columns:1fr 1.5fr;align-items:center;padding:44px 48px;margin-bottom:64px}
+  .platby{grid-template-columns:1fr 1.5fr;align-items:center;padding:56px 64px;margin-bottom:96px}
 }`;
 
 function strankaPreTrenerov({ pocetTrenerov, pocetMiest }) {
@@ -2997,12 +2775,11 @@ ${hlavicka('pre-trenerov')}
 
   <section class="hero-t">
     <div>
-      <p class="eyebrow">Pre trénerov</p>
       <h1>${esc(nadpis)}</h1>
       <p class="lead">Hráči ťa nájdu v appke aj na Google a rezervujú si termín bez písania. Platia ti priamo, QR prevodom alebo v hotovosti. ${esc(kde)}</p>
       <div class="row">
-        <a class="btn btn-green" href="#pridat-sa">Začni zadarmo</a>
-        <a class="btn btn-light" href="/treneri/">Pozri trénerov</a>
+        <a class="btn btn-brand" href="#pridat-sa">Začni zadarmo</a>
+        <a class="btn btn-line" href="/treneri/">Pozri trénerov</a>
       </div>
     </div>
     <div class="telefon" aria-hidden="true"><div class="scr">
@@ -3033,7 +2810,6 @@ ${hlavicka('pre-trenerov')}
 
   <section class="platby">
     <div>
-      <p class="eyebrow">Koľko to stojí</p>
       <div class="velka">0 €</div>
       <p class="pod">Žiadny mesačný poplatok ani provízia.</p>
     </div>
@@ -3072,15 +2848,14 @@ ${PATICKA}
 function stranka404() {
   const popis = 'Tréner je už v appke Matchball. Jeho stránka na webe sa ešte pripravuje.';
   const css = `.nf{max-width:640px;margin:0 auto;padding:56px 0 72px;text-align:center}
-.nf-ico{width:76px;height:76px;margin:0 auto 22px;border-radius:50%;background:var(--green-soft);color:var(--green);
+.nf-ico{width:76px;height:76px;margin:0 auto 22px;border-radius:50%;background:var(--mint);color:var(--brand-text);
   display:flex;align-items:center;justify-content:center}
 .nf-ico svg{width:34px;height:34px}
-.nf h1{font-size:clamp(1.8rem,5.5vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 14px;color:var(--fg)}
-.nf .lead{color:var(--muted);font-size:1.06rem;line-height:1.55;margin:0 auto 28px;max-width:30rem}
+.nf h1{font-size:clamp(30px,5.5vw,44px);margin:0 0 14px}
+.nf .lead{margin:0 auto 28px;max-width:30rem}
 .nf .row{display:flex;flex-direction:column;gap:12px;align-items:stretch;max-width:340px;margin:0 auto}
-.nf .btn-dark{background:var(--ink);color:#fff}
-.nf .zpet{display:inline-block;margin-top:26px;color:var(--green-dark);font-weight:600;text-decoration:none}
-.nf .zpet:hover{text-decoration:underline}
+.nf .zpet{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;color:var(--brand-text);font-weight:600}
+.nf .zpet:hover{text-decoration:underline;text-underline-offset:4px}
 @media(min-width:640px){.nf{padding:88px 0 104px}.nf .row{flex-direction:row;max-width:none;justify-content:center}}`;
   const hlava = hlavaDokumentu({ title: 'Tréner je už v appke | Matchball', popis, url: `${WEB_ORIGIN}/`, ogNadpis: 'Tréner je už v appke', css, ld: null })
     .replace(/<link rel="canonical"[^>]*>\n/, '<meta name="robots" content="noindex">\n')
@@ -3096,8 +2871,8 @@ ${hlavicka('treneri')}
     <h1>Tréner je už v appke Matchball</h1>
     <p class="lead">Jeho stránka na webe sa ešte pripravuje. V appke ho nájdeš hneď, vidíš voľné časy a rezervuješ jedným ťukom.</p>
     <div class="row">
-      <a class="btn btn-green" href="${APP_STORE}">${IKONA.apple}Stiahnuť pre iPhone</a>
-      <a class="btn btn-dark" href="${PLAY_STORE}">${IKONA.play}Stiahnuť pre Android</a>
+      <a class="btn btn-brand" href="${APP_STORE}">${IKONA.apple}Stiahnuť pre iPhone</a>
+      <a class="btn btn-line" href="${PLAY_STORE}">${IKONA.play}Stiahnuť pre Android</a>
     </div>
     <a class="zpet" href="/treneri/">Pozrieť ostatných trénerov</a>
   </section>
