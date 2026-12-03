@@ -25,7 +25,7 @@ Biele M z dvoch postáv v zelenom kruhu, vyrobené z `assets/icon.png` appky:
 `logo.webp`/`logo.png` (kruh, priehľadné okolie), `favicon.ico` (16/32/48,
 kruh), `icon-32.png` (kruh), `icon-180/192/512.png` (plný štvorec — iOS a
 Android si rohy orežú samy), `og.jpg` (1200×630, zelená plocha, M a nápis).
-HTML na ne odkazuje s `?v=2611`, aby prehliadače a siete zahodili staré
+HTML na ne odkazuje s `?v=2612`, aby prehliadače a siete zahodili staré
 logo z vyrovnávacej pamäte. Staré mená (`logo-m.*`, `icon-m-*`, `icon-srdce-*`,
 `favicon-m.ico`, `favicon-srdce.ico`, `og-m.jpg`, `avatar-zastupny*.webp`)
 nesú TEN ISTÝ nový obsah — kvôli cudzím odkazom, starým zdieľaniam a

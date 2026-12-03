@@ -559,15 +559,15 @@ function hviezdy(rating, triedaOff = 'off') {
 
 // Ikony sú tie isté ako v `index.html`, len absolútnou cestou — stránky trénerov
 // sedia o dva priečinky hlbšie a relatívne cesty by hľadali `t/katka/favicon.ico`.
-const FAVICONY = `<link rel="icon" href="/favicon.ico?v=2611" sizes="48x48">
-<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=2611">
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2611">
-<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png?v=2611">
+const FAVICONY = `<link rel="icon" href="/favicon.ico?v=2612" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=2612">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2612">
+<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png?v=2612">
 <meta name="theme-color" content="#0E8533">`;
 
 // Náhľad odkazu. Jeden obrázok pre celý web — ten istý, aký má hlavná stránka.
 // (Stránka trénera si ho prepíše jeho fotkou; kto fotku nemá, dostane tento.)
-const OG_OBRAZOK = `${WEB_ORIGIN}/og.jpg?v=2611`;
+const OG_OBRAZOK = `${WEB_ORIGIN}/og.jpg?v=2612`;
 // Rozmery obrázka do správy pre trénera — pozri `scripts/og-obrazok.mjs`.
 const OG_SIRKA = 1200;
 const OG_VYSKA = 630;
@@ -600,7 +600,7 @@ function hlavicka(kde = null) {
   return `<div class="nav-shell">
   <nav class="nav" id="nav" aria-label="Hlavná navigácia">
     <a class="brand" href="/">
-      <img class="mark" src="/logo.webp?v=2611" alt="" width="192" height="192">
+      <img class="mark" src="/logo.webp?v=2612" alt="" width="192" height="192">
       <span>Matchball</span>
     </a>
     <div class="nav-links">
@@ -641,7 +641,7 @@ const PATICKA = `<footer id="kontakt">
     <div class="foot-grid">
       <div>
         <a class="brand" href="/">
-          <img class="mark" src="/logo.webp?v=2611" alt="" width="192" height="192" loading="lazy" decoding="async">
+          <img class="mark" src="/logo.webp?v=2612" alt="" width="192" height="192" loading="lazy" decoding="async">
           <span>Matchball</span>
         </a>
         <p class="foot-slogan">Šport nás spája. My spájame vás.</p>
