@@ -39,6 +39,10 @@ Dôvod: ten istý text musí byť v aplikácii aj na webe. Keby sa udržiavali
 zvlášť, po prvej zmene by sa rozišli — a rozpor medzi tým, čo sľubujeme
 na webe a čo v aplikácii, je pri kontrole to najhoršie, čo môže nastať.
 
+## Systém vzhľadu (2.0, december 2026)
+
+Zdroj pravdy je **`DESIGN.md`** (tokeny z appky 2.0: zelená `#0E8533` výplň s bielym písmom, `#0B7A2D` zelený text, svetlé plochy, Sora). Hlavná stránka je svetlá so zelenými kartami; stena avatarov v sekcii Darčeky je jediný výrazný prvok. Podstránky treba zladiť s `DESIGN.md` (ďalší krok). Starší popis nižšie platí pre podstránky, kým sa nezladia.
+
 ## Systém vzhľadu (revízia 9. 10. 2026, identita 29. 11. 2026)
 
 Modro-zelený prechod starého loga skončil 29. 11. 2026: `--grad` a
