@@ -165,6 +165,13 @@ p{margin:0}
 .nw{white-space:nowrap}
 .next-cities .link{min-height:44px;margin-left:8px}
 .card-line{font-size:18px;line-height:1.5;color:var(--muted);max-width:28em}
+/* Nadpis aj telefón sú v jednej zelenej karte, ako pri trénerovi */
+.show{background:var(--brand);color:#fff;border-radius:var(--r-big);overflow:hidden;overflow:clip}
+.duo > .show{gap:0}
+.show-text{padding:clamp(32px,4vw,52px) clamp(24px,4vw,52px) 0}
+.show h2{color:#fff}
+.show .card-line{color:rgba(255,255,255,.88)}
+.show .stage{border-radius:0;background:none;padding-top:clamp(28px,3.5vw,44px)}
 /* Telefón ako v obrázkoch do App Store: skutočná snímka appky 2.0 (neprekreslená) v čiernom
    ráme moderného iPhonu, naklonená s ľahkou perspektívou na zelenej ploche (--brand), spodok
    telefónu vybieha za okraj plochy. Dynamický ostrov je priamo v snímke. Náklon je statický. */
@@ -319,6 +326,8 @@ footer :focus-visible{outline-color:#4ADE80}
   :root{--r-photo:24px}
   .card-line{font-size:17px}
   .stage{border-radius:32px;height:460px;padding-top:40px}
+  .show{border-radius:32px}
+  .show .stage{border-radius:0;padding-top:28px}
   .crew .ph{border-radius:32px}
   .wall{grid-template-columns:repeat(4,1fr)}
   .acc-btn{grid-template-columns:40px minmax(0,1fr) 18px;gap:12px;padding:14px 16px}
