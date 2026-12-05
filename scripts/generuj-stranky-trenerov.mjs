@@ -2047,7 +2047,7 @@ ${n > 0 ? `<script>\n${SKRIPT_ZOZNAMU}\n</script>` : ''}
  * Filter a zoradenie bez servera. Karty sú už v HTML (kvôli indexovaniu),
  * skript len mení ich poradie a viditeľnosť podľa `data-` atribútov.
  *
- * „Odporúčané“ je pôvodné poradie z generátora (overení, hodnotenie, počet,
+ * „Odporúčané“ je pôvodné poradie z generátora (s fotkou, overení, hodnotenie, počet,
  * meno) — drží sa v `data-poradie`, aby sa dalo vrátiť po inom zoradení.
  */
 const SKRIPT_ZOZNAMU = `(function(){
@@ -3387,10 +3387,14 @@ async function main() {
   // tu sa dorába len samotné pole na objekte, nech ho vidí aj `coach.sports`.
   for (const c of platni) c.sports = sportyOf(c);
 
-  // Deterministické poradie: overení hore, potom hodnotenie, počet hodnotení
+  // Deterministické poradie: s fotkou hore (Martin 5. 12. 2026 — ako hráči
+  // v appke, migrácia 639), potom overení, hodnotenie, počet hodnotení
   // a nakoniec meno. `localeCompare` s pevným locale, nie podľa prostredia.
+  // Fotka sa pozná až po stiahnutí (`fotoSubor`), preto sa radí ešte raz
+  // za sekciou Fotky — prvé radenie len ustáli poradie sťahovania.
   const zorad = (a, b) =>
-    (b.verified ? 1 : 0) - (a.verified ? 1 : 0)
+    (b.fotoSubor ? 1 : 0) - (a.fotoSubor ? 1 : 0)
+    || (b.verified ? 1 : 0) - (a.verified ? 1 : 0)
     || (Number(b.avg_rating) || 0) - (Number(a.avg_rating) || 0)
     || (Number(b.review_count) || 0) - (Number(a.review_count) || 0)
     || String(a.name).localeCompare(String(b.name), 'sk')
@@ -3431,6 +3435,9 @@ async function main() {
       }
     }
   }
+
+  // Teraz už vieme, kto fotku naozaj má (stiahnutie mohlo zlyhať).
+  platni.sort(zorad);
 
   // ── Obrázky do správy ────────────────────────────────────────────────────
   // `sharp` je jediná závislosť. Keď chýba (nespravený `npm ci`), stránky sa
