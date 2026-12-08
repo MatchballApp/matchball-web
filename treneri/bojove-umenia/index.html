@@ -310,7 +310,7 @@ footer :focus-visible{outline-color:#4ADE80}
 }
 @media (max-width:560px){.lhead{border-radius:32px}.lhead-text{padding:32px 22px 0}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Tréneri bojových umení","url":"https://matchballapp.com/treneri/bojove-umenia/","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://matchballapp.com/t/alex-kalina/","name":"Alex Kalina"},{"@type":"ListItem","position":2,"url":"https://matchballapp.com/t/jan-novosad/","name":"Jan Novosad"},{"@type":"ListItem","position":3,"url":"https://matchballapp.com/t/michal-macak/","name":"Michal Macák"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Tréneri bojových umení","url":"https://matchballapp.com/treneri/bojove-umenia/","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://matchballapp.com/t/alex-kalina/","name":"Alex Kalina"},{"@type":"ListItem","position":2,"url":"https://matchballapp.com/t/michal-macak/","name":"Michal Macák"},{"@type":"ListItem","position":3,"url":"https://matchballapp.com/t/jan-novosad/","name":"Jan Novosad"}]}</script>
 <script src="/m.js" defer></script>
 </head>
 <body>
@@ -414,6 +414,7 @@ footer :focus-visible{outline-color:#4ADE80}
         <option value="/treneri/bojove-umenia/prievidza/">Prievidza</option>
         <option value="/treneri/bojove-umenia/zilina/">Žilina</option>
       </select></label>
+    <button class="fpill" type="button" id="len-overeni" aria-pressed="false"><span class="switch" aria-hidden="true"></span>Len overení</button>
     <label class="sort-wrap"><span class="sl">Zoradiť</span>
         <select id="zoradenie" aria-label="Zoradiť">
           <option value="odporucane">Odporúčané</option>
@@ -442,6 +443,21 @@ footer :focus-visible{outline-color:#4ADE80}
           </div>
         </div>
       </article>
+      <article class="coach-card" data-overeny="1" data-hodnotenie="0.00" data-pocet="0" data-cena="5.00" data-meno="Michal Macák">
+        <div class="coach-photo">
+          <span class="inic" aria-hidden="true">MM</span>
+        </div>
+        <div class="coach-body">
+          <p class="coach-sport">Bojové umenia</p>
+          <h2><a href="/t/michal-macak/">Michal Macák</a></h2>
+          <p class="coach-overeny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.5 4.5 10.5-10.5"></path></svg>Overený tréner</p>
+          <p class="coach-meta">Habu Dojo · Bratislava</p>
+          <div class="coach-foot">
+            <div class="coach-price"><b>5 €</b><span>za hodinu</span></div>
+            <span class="btn btn-brand btn-sm" aria-hidden="true">Pozri profil</span>
+          </div>
+        </div>
+      </article>
       <article class="coach-card" data-overeny="0" data-hodnotenie="0.00" data-pocet="0" data-cena="30.00" data-meno="Jan Novosad">
         <div class="coach-photo">
           <span class="inic" aria-hidden="true">JN</span>
@@ -453,21 +469,6 @@ footer :focus-visible{outline-color:#4ADE80}
           <p class="coach-meta">City Sport Club (SADOP - Dom Techniky) · Žilina</p>
           <div class="coach-foot">
             <div class="coach-price"><b>30 €</b><span>za hodinu</span></div>
-            <span class="btn btn-brand btn-sm" aria-hidden="true">Pozri profil</span>
-          </div>
-        </div>
-      </article>
-      <article class="coach-card" data-overeny="0" data-hodnotenie="0.00" data-pocet="0" data-cena="5.00" data-meno="Michal Macák">
-        <div class="coach-photo">
-          <span class="inic" aria-hidden="true">MM</span>
-        </div>
-        <div class="coach-body">
-          <p class="coach-sport">Bojové umenia</p>
-          <h2><a href="/t/michal-macak/">Michal Macák</a></h2>
-          
-          <p class="coach-meta">Habu Dojo · Bratislava</p>
-          <div class="coach-foot">
-            <div class="coach-price"><b>5 €</b><span>za hodinu</span></div>
             <span class="btn btn-brand btn-sm" aria-hidden="true">Pozri profil</span>
           </div>
         </div>
