@@ -2830,6 +2830,7 @@ const CSS_PRE_TRENEROV = `/* Jedna zelená (--brand) a biela, ako na hlavnej str
 .btn-store{color:var(--brand)}
 .ptr-hero{display:grid;gap:32px;padding:24px 0 64px;align-items:center}
 .ptr-hero h1{font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.04em}
+.ptr-hero h1 .ptr-nula-h1{display:block;margin-top:.12em;color:var(--brand-text)}
 .ptr-hero .lead{margin-top:18px;font-size:20px}
 .ptr-hero .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 /* Telefón ako v obrázkoch do App Store: skutočná snímka v čiernom ráme, naklonená
@@ -2896,8 +2897,8 @@ ${hlavicka('pre-trenerov')}
 
   <section class="ptr-hero">
     <div>
-      <h1>Trénuj a zarábaj</h1>
-      <p class="lead">Hráči z tvojho mesta ťa nájdu a rezervujú si tréning v appke.</p>
+      <h1>Trénuj a zarábaj<span class="ptr-nula-h1">0&nbsp;€ poplatky</span></h1>
+      <p class="lead">Bez mesačného poplatku aj provízie. Hráči z tvojho mesta ťa nájdu a rezervujú si tréning v appke.</p>
       <div class="row">
         <a class="btn btn-brand" href="${APP_STORE}">${IKONA.apple}App Store</a>
         <a class="btn btn-line" href="${PLAY_STORE}">${IKONA.play}Google Play</a>
