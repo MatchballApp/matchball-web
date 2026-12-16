@@ -179,7 +179,7 @@ footer :focus-visible{outline-color:#4ADE80}
        ako pri iOS. Čakačka odišla; jej obsluha v skripte ostáva pre prípad, že
        by sa formulár niekedy vrátil — `if (!form) return` ju drží ticho. -->
   <div id="android" hidden>
-    <a class="btn" href="https://play.google.com/store/apps/details?id=sk.matchball.app">Stiahnuť z Obchodu Play</a>
+    <a class="btn" id="playBtn" href="https://play.google.com/store/apps/details?id=sk.matchball.app">Stiahnuť z Obchodu Play</a>
     <p class="hint back-hint" hidden>Po inštalácii sa sem vráť a ťukni na „Appku už mám“.</p>
     <a class="btn ghost open-app" href="#">Appku už mám — otvoriť</a>
   </div>
@@ -228,6 +228,16 @@ footer :focus-visible{outline-color:#4ADE80}
       if (['hladat', 'trening', 'partia', 'ziadost', 'profil', 'web', 'uvod'].indexOf(z) >= 0) zdroj = z;
     }
   } catch (e) { /* to isté: pokazený parameter stránku nezhodí */ }
+
+  // Kód cez Obchod Play (16. 12. 2026). Play odovzdá hodnotu `referrer` appke
+  // po prvom spustení (`storeInstallReferrer` v repe appky, `ref=KOD&z=…`).
+  // Komentár nižšie s tým počítal, ale tlačidlo `referrer` nikdy nenieslo —
+  // kód pozvania sa na Androide cez Play neprenášal.
+  if (ref) {
+    var play = document.getElementById('playBtn');
+    if (play) play.href = 'https://play.google.com/store/apps/details?id=sk.matchball.app&referrer='
+      + encodeURIComponent('ref=' + ref + (zdroj ? '&z=' + zdroj : ''));
+  }
 
   function otvorAppku(href) {
     [].forEach.call(document.querySelectorAll('.open-app'), function (a) { a.href = href; });

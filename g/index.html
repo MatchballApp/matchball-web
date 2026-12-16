@@ -6,6 +6,12 @@
 <meta name="description" content="Skupina ťa pozýva do Matchballu. Uvidíš, kedy sa hrá, kto príde a koľko to je na osobu.">
 <meta property="og:title" content="Poď hrať s nami">
 <meta property="og:description" content="Pozvánka do skupiny na Matchballe: kedy sa hrá, kto príde a koľko to je na osobu.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Matchball">
+<meta property="og:image" content="https://matchballapp.com/og.jpg?v=2612">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico?v=2612" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=2612">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png?v=2612">
@@ -142,30 +148,62 @@ footer :focus-visible{outline-color:#4ADE80}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.001ms!important}
 }
+
+/* ── Karta skupiny (plán 9. 12. 2026, bod 3.1; migrácia 650) ──────────────
+   Tá istá karta ako „Najbližšie" na Domove v appke (`NextCard` s `art`):
+   zelená výplň s bielym písmom, kresba ihrísk v pravom hornom rohu, malý
+   nadpis verzálkami, deň a čas veľkým, pod tým kruh s obrázkom športu a
+   bielou ikonou + názov skupiny a tichý riadok. Bez termínu len kruh,
+   názov a „Košice · Tenis". Kreslí ju skript, keď server vráti údaje;
+   bez nich (bez JS, starý server, zlý kód) ostáva stránka ako predtým. */
+.karta{position:relative;overflow:hidden;text-align:left;background:var(--brand);color:#fff;
+  border-radius:20px;padding:16px;margin:0 0 1.4rem;min-height:200px;
+  display:flex;flex-direction:column;justify-content:flex-end}
+.karta.bez{min-height:0}
+.karta .roh{position:absolute;top:0;right:0;width:176px;height:107px;
+  background:url(/img/skupina/roh.webp) top right/contain no-repeat;pointer-events:none}
+.karta .stitok{display:block;font-size:12px;font-weight:700;letter-spacing:1px;opacity:.8;
+  text-transform:uppercase;line-height:1.4;position:relative}
+.karta .kedy{display:block;font-family:Sora,system-ui,sans-serif;font-weight:800;font-size:30px;
+  line-height:1.3;letter-spacing:-.02em;margin:0 0 .5rem;position:relative;white-space:nowrap;
+  overflow:hidden;text-overflow:clip}
+.karta .kto{display:flex;align-items:center;gap:12px;position:relative;max-width:100%}
+.karta .tvar{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:#181918 center/cover no-repeat;
+  position:relative;overflow:hidden}
+.karta .tvar::before{content:"";position:absolute;inset:0;background:rgba(12,12,12,.42)}
+.karta .tvar i{position:absolute;inset:0;margin:auto;width:19px;height:19px;background:#fff;
+  -webkit-mask:var(--ikona) center/contain no-repeat;mask:var(--ikona) center/contain no-repeat}
+.karta .meno{display:block;font-family:Sora,system-ui,sans-serif;font-weight:700;font-size:18px;
+  line-height:1.3;overflow-wrap:anywhere}
+.karta .pod{display:block;font-size:14px;line-height:1.4;opacity:.85}
+.neplati{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:16px;
+  margin:0 0 1.4rem;color:var(--fg)}
+.kod-riadok{font-size:.9rem;color:var(--muted);margin-top:.4rem}
+.kod-riadok b{color:var(--fg);letter-spacing:.12em;-webkit-user-select:all;user-select:all}
+.perks{margin-top:1.4rem}
 </style>
 <a class="znacka" href="/">
   <img src="/logo.webp?v=2612" alt="" width="192" height="192">
   <span>Matchball</span>
 </a>
 <main>
-  <div class="mark" id="mark">🏅</div>
   <h1 id="heading">Poď hrať s nami</h1>
-  <p class="lead">Skupina ťa pozýva do Matchballu. Uvidíš, kedy sa hrá, kto príde a koľko to je na osobu — a zaplatíš QR kódom priamo organizátorovi.</p>
+  <p class="lead" id="lead">Skupina ťa pozýva do Matchballu. Uvidíš, kedy sa hrá, kto príde a koľko to je na osobu — a zaplatíš QR kódom priamo organizátorovi.</p>
 
-  <div class="code" id="codeBox" hidden>
-    <span class="lbl">Kód skupiny</span>
-    <span class="val" id="codeVal"></span>
+  <!-- Karta skupiny: kreslí ju skript podľa `group_invite_preview` (650). -->
+  <div class="karta" id="karta" hidden>
+    <span class="roh" aria-hidden="true"></span>
+    <span class="stitok" id="kStitok">Najbližšie</span>
+    <span class="kedy" id="kKedy"></span>
+    <div class="kto">
+      <span class="tvar" id="kTvar" aria-hidden="true"><i></i></span>
+      <div>
+        <span class="meno" id="kMeno"></span>
+        <span class="pod" id="kPod"></span>
+      </div>
+    </div>
   </div>
-  <p class="hint" id="codeHint" hidden>Po inštalácii sa sem vráť a ťukni na „Appku už mám“ — do skupiny ťa vloží sama. Alebo kód zadaj v appke: Hľadať → Skupiny → „+“ → Mám kód.</p>
-
-  <div class="perks">
-    <ul>
-      <li>Jedno ťuknutie a skupina vie, že prídeš.</li>
-      <li>Prehľad, kto zaplatil a kto ešte nie.</li>
-      <li>Nástenka a chat celej skupiny na jednom mieste.</li>
-      <li>Účet je zadarmo, Matchball si z platieb neberie nič.</li>
-    </ul>
-  </div>
+  <p class="neplati" id="neplati" hidden>Táto pozvánka už neplatí. Popros toho, kto ti ju poslal, o nový odkaz.</p>
 
   <!-- iOS -->
   <div id="ios" hidden>
@@ -175,7 +213,7 @@ footer :focus-visible{outline-color:#4ADE80}
 
   <!-- Android -->
   <div id="android" hidden>
-    <a class="btn" href="https://play.google.com/store/apps/details?id=sk.matchball.app">Stiahnuť z Obchodu Play</a>
+    <a class="btn" id="playBtn" href="https://play.google.com/store/apps/details?id=sk.matchball.app">Stiahnuť z Obchodu Play</a>
     <a class="btn ghost open-app" href="#">Appku už mám — otvoriť</a>
   </div>
 
@@ -184,6 +222,18 @@ footer :focus-visible{outline-color:#4ADE80}
     <p class="lead">Otvor tento odkaz v telefóne, alebo si appku nájdi v obchode.</p>
     <a class="btn" href="https://apps.apple.com/sk/app/matchball/id6804171137">Matchball pre iPhone</a>
     <a class="btn ghost" href="https://play.google.com/store/apps/details?id=sk.matchball.app">Matchball pre Android</a>
+  </div>
+
+  <p class="hint" id="codeHint" hidden>Po inštalácii sa zaregistruj a do skupiny ťa appka pridá sama. Keby nie, vráť sa sem a ťukni na „Appku už mám“.</p>
+  <p class="kod-riadok" id="codeBox" hidden>Kód skupiny <b id="codeVal"></b></p>
+
+  <div class="perks">
+    <ul>
+      <li>Jedno ťuknutie a skupina vie, že prídeš.</li>
+      <li>Prehľad, kto zaplatil a kto ešte nie.</li>
+      <li>Nástenka a chat celej skupiny na jednom mieste.</li>
+      <li>Účet je zadarmo, Matchball si z platieb neberie nič.</li>
+    </ul>
   </div>
 
 </main>
@@ -197,82 +247,58 @@ footer :focus-visible{outline-color:#4ADE80}
 (function () {
   'use strict';
 
-  // Ikona a výzva podľa športu (13. 9. 2026) — bez JS (crawler, náhľad odkazu
-  // bez skriptov) ostáva stránka neutrálna: 🏅 „Poď hrať s nami" sedí na
-  // hocijaký šport, aj keď nie je celkom presné. Zoznam kopíruje
-  // `sports.invite` z appky (src/i18n/sk.json), nech sa netreba prehŕňať
-  // v dvoch repách naraz pri každom novom športe.
-  var SPORTY = {
-    tennis: ['🎾', 'Poď hrať s nami'],
-    badminton: ['🏸', 'Poď hrať s nami'],
-    padel: ['🎾', 'Poď hrať s nami'],
-    squash: ['🎾', 'Poď hrať s nami'],
-    table_tennis: ['🏓', 'Poď hrať s nami'],
-    pickleball: ['🏓', 'Poď hrať s nami'],
-    football: ['⚽', 'Poď hrať s nami'],
-    futsal: ['⚽', 'Poď hrať s nami'],
-    volleyball: ['🏐', 'Poď hrať s nami'],
-    beach_volleyball: ['🏐', 'Poď hrať s nami'],
-    basketball: ['🏀', 'Poď hrať s nami'],
-    handball: ['🤾', 'Poď hrať s nami'],
-    floorball: ['🏑', 'Poď hrať s nami'],
-    ice_hockey: ['🏒', 'Poď hrať s nami'],
-    football_tennis: ['⚽', 'Poď hrať s nami'],
-    fitness: ['🏋️', 'Poď si s nami zacvičiť'],
-    functional_training: ['🏋️', 'Poď si s nami zacvičiť'],
-    group_fitness: ['🤸', 'Poď si s nami zacvičiť'],
-    conditioning: ['🏃', 'Poď si s nami zacvičiť'],
-    yoga: ['🧘', 'Poď cvičiť s nami'],
-    pilates: ['🧘', 'Poď cvičiť s nami'],
-    boxing: ['🥊', 'Poď trénovať s nami'],
-    martial_arts: ['🥋', 'Poď trénovať s nami'],
-    self_defense: ['🥋', 'Poď si s nami zacvičiť'],
-    dance: ['💃', 'Poď si s nami zatancovať'],
-    running: ['🏃', 'Poď si s nami zabehať'],
-    cycling: ['🚴', 'Poď si s nami zabicyklovať'],
-    swimming: ['🏊', 'Poď si s nami zaplávať'],
-    triathlon: ['🏊', 'Poď trénovať s nami'],
-    climbing: ['🧗', 'Poď si s nami zaliezť'],
-    skiing: ['⛷️', 'Poď s nami na svah'],
-    snowboarding: ['🏂', 'Poď s nami na svah'],
-    golf: ['⛳', 'Poď hrať s nami'],
-    skating: ['⛸️', 'Poď si s nami zakorčuľovať'],
-    horse_riding: ['🐎', 'Poď jazdiť s nami'],
-    chess: ['♟️', 'Poď hrať s nami'],
-    darts: ['🎯', 'Poď hrať s nami']
+  // Výzva podľa športu (13. 9. 2026). Kopíruje `sports.invite` z appky
+  // (src/i18n/sk.json). Bez JS ostáva neutrálne „Poď hrať s nami".
+  var VYZVA = {
+    fitness: 'Poď si s nami zacvičiť', functional_training: 'Poď si s nami zacvičiť',
+    group_fitness: 'Poď si s nami zacvičiť', conditioning: 'Poď si s nami zacvičiť',
+    yoga: 'Poď cvičiť s nami', pilates: 'Poď cvičiť s nami',
+    boxing: 'Poď trénovať s nami', martial_arts: 'Poď trénovať s nami',
+    self_defense: 'Poď si s nami zacvičiť', dance: 'Poď si s nami zatancovať',
+    running: 'Poď si s nami zabehať', cycling: 'Poď si s nami zabicyklovať',
+    swimming: 'Poď si s nami zaplávať', triathlon: 'Poď trénovať s nami',
+    climbing: 'Poď si s nami zaliezť', skiing: 'Poď s nami na svah',
+    snowboarding: 'Poď s nami na svah', skating: 'Poď si s nami zakorčuľovať',
+    horse_riding: 'Poď jazdiť s nami'
   };
 
+  // Názov športu a obrázok do kruhu — to isté ako appka (`sk.json` › sports,
+  // `src/assets/ilustracie/index.ts` › pozadieSportu). Obrázky sú zmenšené
+  // kópie v `img/skupina/`, biele ikony v `img/skupina/ikony/<kód>.svg`
+  // (z `assets/sports/svg` appky). Nový šport v appke = riadok tu.
+  var SPORT = {"tennis": ["Tenis", "sport-tenis"], "badminton": ["Bedminton", "sport-hala"], "padel": ["Padel", "sport-padel"], "squash": ["Squash", "sport-hala"], "table_tennis": ["Stolný tenis", "sport-hala"], "pickleball": ["Pickleball", "sport-tenis"], "football": ["Futbal", "sport-futbal"], "futsal": ["Futsal", "sport-hala"], "volleyball": ["Volejbal", "sport-hala"], "beach_volleyball": ["Plážový volejbal", "sport-volejbal"], "basketball": ["Basketbal", "sport-basketbal"], "handball": ["Hádzaná", "sport-hala"], "floorball": ["Florbal", "sport-hala"], "ice_hockey": ["Hokej", "sport-lad"], "football_tennis": ["Nohejbal", "sport-futbal"], "paintball": ["Paintball", "sport-paintball"], "fitness": ["Fitnes", "sport-fitnes"], "functional_training": ["Funkčný tréning", "sport-fitnes"], "group_fitness": ["Skupinové cvičenie", "sport-fitnes"], "conditioning": ["Kondičná príprava", "sport-fitnes"], "yoga": ["Joga", "sport-joga"], "pilates": ["Pilates", "sport-joga"], "boxing": ["Box a kickbox", "sport-fitnes"], "martial_arts": ["Bojové umenia", "sport-fitnes"], "self_defense": ["Sebaobrana", "sport-fitnes"], "dance": ["Tanec", "sport-joga"], "running": ["Beh", "sport-beh"], "cycling": ["Cyklistika", "sport-bicykel"], "hiking": ["Turistika", "sport-hory"], "dog_walking": ["Venčenie", "sport-beh"], "swimming": ["Plávanie", "sport-plavanie"], "paddleboard": ["Paddleboard", "sport-paddleboard"], "triathlon": ["Triatlon", "sport-plavanie"], "climbing": ["Lezenie", "sport-lezenie"], "skiing": ["Lyžovanie", "sport-hory"], "cross_country_skiing": ["Bežecké lyžovanie", "sport-hory"], "snowboarding": ["Snowboard", "sport-hory"], "golf": ["Golf", "sport-golf"], "skating": ["Korčuľovanie", "sport-lad"], "horse_riding": ["Jazdectvo", "sport-jazdectvo"], "chess": ["Šach", "sport-sach"], "darts": ["Šípky", "sport-sipky"], "physiotherapy": ["Fyzioterapia", "partia-zdravie"], "massage": ["Masáže", "partia-zdravie"], "nutrition": ["Výživové poradenstvo", "partia-zdravie"], "sport_psychology": ["Športová psychológia", "partia-zdravie"], "equipment_service": ["Servis výstroja", "partia-zdravie"]};
+
   // Adresa nesie IBA kód skupiny (a nepovinne šport). Názov skupiny tu zámerne
-  // nie je: odkaz sa preposiela ďalej a končí v histórii prehliadača, a kto
-  // s kým hráva, je vec tej skupiny, nie našej adresy.
+  // nie je: odkaz sa preposiela ďalej a končí v histórii prehliadača. Názov
+  // a termín si stránka vypýta od servera podľa kódu.
   var kod = '';
   try {
     var m = location.search.match(/[?&](?:kod|code)=([^&#]+)/i);
     if (m) kod = decodeURIComponent(m[1]).replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 12);
   } catch (e) { /* pokazená adresa nie je dôvod nezobraziť stránku */ }
 
+  function nastavVyzvu(sport) {
+    if (!SPORT[sport]) return;
+    var v = VYZVA[sport] || 'Poď hrať s nami';
+    document.getElementById('heading').textContent = v;
+    document.title = v + ' — Matchball';
+  }
   try {
     var sm = location.search.match(/[?&]sport=([^&#]+)/i);
-    var sport = sm ? decodeURIComponent(sm[1]) : '';
-    var info = SPORTY[sport];
-    if (info) {
-      document.getElementById('mark').textContent = info[0];
-      document.getElementById('heading').textContent = info[1];
-      document.title = info[1] + ' — Matchball';
-    }
+    if (sm) nastavVyzvu(decodeURIComponent(sm[1]));
   } catch (e) { /* neznámy alebo chýbajúci šport = neutrálna stránka */ }
 
   function otvorAppku(href) {
     [].forEach.call(document.querySelectorAll('.open-app'), function (a) { a.href = href; });
   }
 
+  var platnyKod = /^[A-Z2-9]{6,12}$/.test(kod);
   if (kod) {
     document.getElementById('codeVal').textContent = kod;
     document.getElementById('codeBox').hidden = false;
     document.getElementById('codeHint').hidden = false;
     // `mecbal://` otvorí appku len tomu, kto ju už má — preto je to odkaz, na
-    // ktorý sa ťuká, nie automatické presmerovanie. Bez appky by naň prehliadač
-    // odpovedal chybovým oknom a to je horšie než nič.
+    // ktorý sa ťuká, nie automatické presmerovanie.
     otvorAppku('mecbal://group?kod=' + encodeURIComponent(kod));
   } else {
     otvorAppku('mecbal://group');
@@ -283,8 +309,171 @@ footer :focus-visible{outline-color:#4ADE80}
   // iPadOS 13+ sa hlási ako Macintosh; rozlíši ho len dotyková obrazovka.
   var isIOS = /iPhone|iPad|iPod/i.test(ua)
     || (/Macintosh/i.test(ua) && typeof document.ontouchend !== 'undefined');
+  var bot = /bot|crawl|spider|headless|lighthouse|preview|facebookexternalhit|whatsapp/i.test(ua);
 
   document.getElementById(isAndroid ? 'android' : isIOS ? 'ios' : 'other').hidden = false;
+
+  // ── Kód cez Obchod Play (plán 3.4) ──────────────────────────────────────
+  // Play odovzdá hodnotu `referrer` appke po prvom spustení a appka z nej
+  // vezme `kod=` (`src/services/groupLink.ts`, `parseGroupReferrer`). Po
+  // registrácii je človek rovno v skupine, bez návratu sem.
+  if (platnyKod) {
+    document.getElementById('playBtn').href =
+      'https://play.google.com/store/apps/details?id=sk.matchball.app&referrer='
+      + encodeURIComponent('kod=' + kod);
+  }
+
+  // ── Server ──────────────────────────────────────────────────────────────
+  // Verejný (publishable) kľúč — ten istý, čo nesie appka. Na počítači pri
+  // skúšaní (`localhost`) stránka volá DEV projekt, nikdy nie produkciu.
+  var lokal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var API = lokal
+    ? { url: 'https://ebvsjaeeepwfzraufwbp.supabase.co', key: 'sb_publishable_wMm3tlDEgaXGkSJXEfmQsQ_vUc0aHoe' }
+    : { url: 'https://hpfcyriuitwbwtluaxbu.supabase.co', key: 'sb_publishable_Ywd12xRPKBMQ8a6V7uyLhQ_nvmTabEU' };
+
+  function rpc(meno, telo, keepalive) {
+    return fetch(API.url + '/rest/v1/rpc/' + meno, {
+      method: 'POST',
+      keepalive: !!keepalive,
+      headers: { 'Content-Type': 'application/json', 'apikey': API.key },
+      body: JSON.stringify(telo)
+    });
+  }
+
+  // ── Karta skupiny (plán 3.1, migrácia 650) ──────────────────────────────
+  // Čas v pásme kurtu (Bratislava), rovnako ako appka. Do šiestich dní celý
+  // názov dňa („Utorok 18:00"), ďalej „Ut 22. 12. 18:00" — ten istý zápis ako
+  // v správe, ktorú appka posiela (`src/utils/groupShare.ts`).
+  var PASMO = 'Europe/Bratislava';
+  var DEN = ['Nedeľa', 'Pondelok', 'Utorok', 'Streda', 'Štvrtok', 'Piatok', 'Sobota'];
+  var DEN_KRATKO = ['Ne', 'Po', 'Ut', 'St', 'Št', 'Pi', 'So'];
+  function casti(d) {
+    var o = {};
+    new Intl.DateTimeFormat('en-GB', {
+      timeZone: PASMO, year: 'numeric', month: 'numeric', day: 'numeric',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23', weekday: 'short'
+    }).formatToParts(d).forEach(function (p) { o[p.type] = p.value; });
+    return o;
+  }
+  function kedyText(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var t = casti(d), dnes = casti(new Date());
+    var dni = Math.round((Date.UTC(+t.year, t.month - 1, +t.day) - Date.UTC(+dnes.year, dnes.month - 1, +dnes.day)) / 864e5);
+    var wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(t.weekday);
+    var den = dni >= 0 && dni <= 6 ? DEN[wd] : DEN_KRATKO[wd] + ' ' + (+t.day) + '. ' + (+t.month) + '.';
+    return den + ' ' + t.hour + ':' + t.minute;
+  }
+  function ludia(n) {
+    return n === 1 ? '1 človek' : (n >= 2 && n <= 4 ? n + ' ľudia' : n + ' ľudí');
+  }
+  function kratkeMiesto(v) {
+    var s = String(v || '').split(',')[0];
+    return s.replace(/\s+/g, ' ').trim();
+  }
+
+  function nakresli(g) {
+    if (!g) return;
+    if (g.expired) {
+      document.getElementById('neplati').hidden = false;
+      document.getElementById('codeHint').hidden = true;
+      document.getElementById('codeBox').hidden = true;
+      return;
+    }
+    if (typeof g.name !== 'string' || !g.name) return;
+    var sport = SPORT[g.sport] || null;
+    nastavVyzvu(g.sport);
+    document.title = g.name + ' — Matchball';
+
+    var karta = document.getElementById('karta');
+    var tvar = document.getElementById('kTvar');
+    if (sport) {
+      tvar.style.backgroundImage = 'url(/img/skupina/' + sport[1] + '.webp)';
+      tvar.style.setProperty('--ikona', 'url(/img/skupina/ikony/' + g.sport + '.svg)');
+    }
+    document.getElementById('kMeno').textContent = g.name;
+
+    var ev = g.event && g.event.starts_at ? g.event : null;
+    // Čo už stojí v názve („Padel · Košice", „Tenis · TK Mladost"), sa
+    // neopakuje — ako `heroMetaLine` v appke.
+    var nazov = g.name.toLocaleLowerCase('sk');
+    var novy = function (x) { return x && nazov.indexOf(String(x).toLocaleLowerCase('sk')) < 0; };
+    if (ev) {
+      var n = Math.max(0, Math.floor(Number(ev.going) || 0));
+      document.getElementById('kKedy').textContent = kedyText(ev.starts_at);
+      document.getElementById('kPod').textContent =
+        [novy(kratkeMiesto(ev.venue)) ? kratkeMiesto(ev.venue) : '', n > 0 ? ludia(n) : ''].filter(Boolean).join(' · ');
+      karta.classList.add('ma-termin');
+    } else {
+      // Bez termínu: len názov, mesto a šport — štítok ani čas nemajú čo povedať.
+      document.getElementById('kStitok').hidden = true;
+      document.getElementById('kKedy').hidden = true;
+      document.getElementById('kPod').textContent = [g.city, sport ? sport[0] : ''].filter(novy).join(' · ');
+      karta.classList.add('bez');
+    }
+    // Všeobecná veta o appke ustúpi konkrétnej hre.
+    document.getElementById('lead').hidden = true;
+    karta.hidden = false;
+  }
+
+  if (platnyKod && window.fetch) {
+    try {
+      rpc('group_invite_preview', { p_code: kod })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(nakresli)
+        .catch(function () { /* bez servera ostáva stránka všeobecná */ });
+    } catch (e) { /* to isté */ }
+  }
+
+  // ── Kód cez App Store (plán 3.4, migrácia 650) ───────────────────────────
+  // App Store kód appke neodovzdá. Stránka preto serveru povie „odkaz skupiny
+  // KOD bol otvorený z takéhoto iPhonu" a appka sa pri prvom spustení spýta
+  // `claim_group_invite_click`. Server si na 24 h nechá hash IP (nie adresu)
+  // a znaky nižšie; páruje len pri jednoznačnej zhode. Ten istý mechanizmus
+  // ako pozvánka do appky (`/i/`, 477).
+  //
+  // ZNAKY ZARIADENIA musia byť znak po znaku tie isté, aké skladá appka
+  // (`src/services/referral.ts`, `deviceSignature`) a `/i/index.html`:
+  //   ios|<kratšia>x<dlhšia strana displeja v bodoch>|<jazyk>|<posun pásma v min>
+  function znakyZariadenia() {
+    try {
+      var a = Math.round(Math.min(screen.width, screen.height));
+      var b = Math.round(Math.max(screen.width, screen.height));
+      var jazyk = String(navigator.language || '').split(/[-_]/)[0].toLowerCase();
+      var posun = Math.round(new Date().getTimezoneOffset());
+      var znaky = 'ios|' + a + 'x' + b + '|' + jazyk + '|' + posun;
+      return /^ios\|\d{3,4}x\d{3,4}\|[a-z]{2,3}\|-?\d{1,3}$/.test(znaky) ? znaky : '';
+    } catch (e) { return ''; }
+  }
+  // Číslo TOHTO otvorenia stránky: načítanie aj ťuknutie na obchod sú na
+  // serveri jeden riadok. Žije len v pamäti stránky.
+  function cisloOtvorenia() {
+    var s = '';
+    try {
+      var p = new Uint8Array(12);
+      (window.crypto || window.msCrypto).getRandomValues(p);
+      for (var i = 0; i < p.length; i++) s += ('0' + p[i].toString(16)).slice(-2);
+    } catch (e) {
+      while (s.length < 24) s += Math.random().toString(36).slice(2);
+      s = s.replace(/[^a-z0-9]/g, '').slice(0, 24);
+    }
+    return s;
+  }
+  var znaky = isIOS && platnyKod && !bot ? znakyZariadenia() : '';
+  var otvorenie = znaky ? cisloOtvorenia() : '';
+  function zapisOtvorenie() {
+    if (!znaky || !window.fetch) return;
+    try {
+      rpc('record_group_invite_click', { p_code: kod, p_device: znaky, p_click: otvorenie }, true)
+        .catch(function () { /* ticho */ });
+    } catch (e) { /* ticho */ }
+  }
+  zapisOtvorenie();
+  // Druhýkrát pri ťuknutí na obchod: človek mohol medzitým prejsť z Wi-Fi na
+  // dáta. Odkaz sa nemení a nič sa nezdržiava.
+  [].forEach.call(document.querySelectorAll('#ios a.btn:not(.open-app)'), function (a) {
+    a.addEventListener('click', zapisOtvorenie);
+  });
 })();
 </script>
 </html>
