@@ -310,7 +310,7 @@ footer :focus-visible{outline-color:#4ADE80}
 }
 @media (max-width:560px){.lhead{border-radius:32px}.lhead-text{padding:32px 22px 0}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Tréneri hokeja","url":"https://matchballapp.com/treneri/hokej/","numberOfItems":2,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://matchballapp.com/t/alex-kalina/","name":"Alex Kalina"},{"@type":"ListItem","position":2,"url":"https://matchballapp.com/t/tomas-kalnicky/","name":"Tomáš Kalnicky"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Tréneri hokeja","url":"https://matchballapp.com/treneri/hokej/","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://matchballapp.com/t/ing-veronika-sladeckova/","name":"Ing.Veronika Sládečková"},{"@type":"ListItem","position":2,"url":"https://matchballapp.com/t/alex-kalina/","name":"Alex Kalina"},{"@type":"ListItem","position":3,"url":"https://matchballapp.com/t/tomas-kalnicky/","name":"Tomáš Kalnicky"}]}</script>
 <script src="/m.js" defer></script>
 </head>
 <body>
@@ -410,9 +410,11 @@ footer :focus-visible{outline-color:#4ADE80}
     <label class="fsel" for="f-mesto"><span class="fl">Mesto</span>
       <select id="f-mesto" data-nav>
         <option value="/treneri/hokej/" selected>Všetky mestá</option>
+        <option value="/treneri/hokej/bratislava/">Bratislava</option>
         <option value="/treneri/hokej/martin/">Martin</option>
         <option value="/treneri/hokej/prievidza/">Prievidza</option>
       </select></label>
+    <button class="fpill" type="button" id="len-overeni" aria-pressed="false"><span class="switch" aria-hidden="true"></span>Len overení</button>
     <label class="sort-wrap"><span class="sl">Zoradiť</span>
         <select id="zoradenie" aria-label="Zoradiť">
           <option value="odporucane">Odporúčané</option>
@@ -423,9 +425,24 @@ footer :focus-visible{outline-color:#4ADE80}
       </label>
   </div>
 
-  <p class="pocet-vysledkov"><span id="pocet-vysledkov">2 tréneri</span> · Hokej</p>
+  <p class="pocet-vysledkov"><span id="pocet-vysledkov">3 tréneri</span> · Hokej</p>
 
   <div class="grid-coaches" id="mriezka">
+      <article class="coach-card" data-overeny="1" data-hodnotenie="0.00" data-pocet="0" data-cena="35.00" data-meno="Ing.Veronika Sládečková">
+        <div class="coach-photo">
+          <img class="portret" src="/t/ing-veronika-sladeckova/foto.jpg" alt="" width="600" height="600" loading="lazy" decoding="async">
+        </div>
+        <div class="coach-body">
+          <p class="coach-sport">Hokej</p>
+          <h2><a href="/t/ing-veronika-sladeckova/">Ing.Veronika Sládečková</a></h2>
+          <p class="coach-overeny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.5 4.5 10.5-10.5"></path></svg>Overený tréner</p>
+          <p class="coach-meta">Zimný Štadión Petržalka 2010 · Bratislava</p>
+          <div class="coach-foot">
+            <div class="coach-price"><b>35 €</b><span>za hodinu</span></div>
+            <span class="btn btn-brand btn-sm" aria-hidden="true">Pozri profil</span>
+          </div>
+        </div>
+      </article>
       <article class="coach-card" data-overeny="0" data-hodnotenie="0.00" data-pocet="0" data-cena="20.00" data-meno="Alex Kalina">
         <div class="coach-photo">
           <img class="portret" src="/t/alex-kalina/foto.jpg" alt="" width="600" height="600" loading="lazy" decoding="async">
@@ -473,9 +490,9 @@ footer :focus-visible{outline-color:#4ADE80}
   <details class="vsetky">
     <summary>Všetky športy a mestá</summary>
     <h3>Športy</h3>
-    <ul><li><a href="/treneri/tenis/">Tenis<span>4</span></a></li><li><a href="/treneri/bedminton/">Bedminton<span>5</span></a></li><li><a href="/treneri/stolny-tenis/">Stolný tenis<span>3</span></a></li><li><a href="/treneri/futbal/">Futbal<span>1</span></a></li><li><a href="/treneri/futsal/">Futsal<span>1</span></a></li><li><a href="/treneri/volejbal/">Volejbal<span>1</span></a></li><li><a href="/treneri/plazovy-volejbal/">Plážový volejbal<span>1</span></a></li><li><a href="/treneri/basketbal/">Basketbal<span>1</span></a></li><li><a href="/treneri/hadzana/">Hádzaná<span>1</span></a></li><li><a href="/treneri/florbal/">Florbal<span>4</span></a></li><li><a href="/treneri/hokej/" aria-current="true">Hokej<span>2</span></a></li><li><a href="/treneri/nohejbal/">Nohejbal<span>1</span></a></li><li><a href="/treneri/fitnes/">Fitnes<span>5</span></a></li><li><a href="/treneri/funkcny-trening/">Funkčný tréning<span>6</span></a></li><li><a href="/treneri/skupinove-cvicenie/">Skupinové cvičenie<span>3</span></a></li><li><a href="/treneri/kondicna-priprava/">Kondičná príprava<span>2</span></a></li><li><a href="/treneri/joga/">Joga<span>1</span></a></li><li><a href="/treneri/pilates/">Pilates<span>1</span></a></li><li><a href="/treneri/box-a-kickbox/">Box a kickbox<span>5</span></a></li><li><a href="/treneri/bojove-umenia/">Bojové umenia<span>3</span></a></li><li><a href="/treneri/sebaobrana/">Sebaobrana<span>1</span></a></li><li><a href="/treneri/beh/">Beh<span>1</span></a></li><li><a href="/treneri/lyzovanie/">Lyžovanie<span>1</span></a></li><li><a href="/treneri/snowboard/">Snowboard<span>1</span></a></li><li><a href="/treneri/korculovanie/">Korčuľovanie<span>2</span></a></li><li><a href="/treneri/sach/">Šach<span>1</span></a></li><li><a href="/treneri/fyzioterapia/">Fyzioterapia<span>1</span></a></li><li><a href="/treneri/masaze/">Masáže<span>1</span></a></li><li><a href="/treneri/vyzivove-poradenstvo/">Výživové poradenstvo<span>2</span></a></li><li><a href="/treneri/sportova-psychologia/">Športová psychológia<span>2</span></a></li><li><a href="/treneri/servis-vystroja/">Servis výstroja<span>1</span></a></li></ul>
+    <ul><li><a href="/treneri/tenis/">Tenis<span>4</span></a></li><li><a href="/treneri/bedminton/">Bedminton<span>5</span></a></li><li><a href="/treneri/stolny-tenis/">Stolný tenis<span>3</span></a></li><li><a href="/treneri/futbal/">Futbal<span>1</span></a></li><li><a href="/treneri/futsal/">Futsal<span>1</span></a></li><li><a href="/treneri/volejbal/">Volejbal<span>1</span></a></li><li><a href="/treneri/plazovy-volejbal/">Plážový volejbal<span>1</span></a></li><li><a href="/treneri/basketbal/">Basketbal<span>1</span></a></li><li><a href="/treneri/hadzana/">Hádzaná<span>1</span></a></li><li><a href="/treneri/florbal/">Florbal<span>4</span></a></li><li><a href="/treneri/hokej/" aria-current="true">Hokej<span>3</span></a></li><li><a href="/treneri/nohejbal/">Nohejbal<span>1</span></a></li><li><a href="/treneri/fitnes/">Fitnes<span>5</span></a></li><li><a href="/treneri/funkcny-trening/">Funkčný tréning<span>6</span></a></li><li><a href="/treneri/skupinove-cvicenie/">Skupinové cvičenie<span>3</span></a></li><li><a href="/treneri/kondicna-priprava/">Kondičná príprava<span>2</span></a></li><li><a href="/treneri/joga/">Joga<span>1</span></a></li><li><a href="/treneri/pilates/">Pilates<span>1</span></a></li><li><a href="/treneri/box-a-kickbox/">Box a kickbox<span>5</span></a></li><li><a href="/treneri/bojove-umenia/">Bojové umenia<span>3</span></a></li><li><a href="/treneri/sebaobrana/">Sebaobrana<span>1</span></a></li><li><a href="/treneri/beh/">Beh<span>1</span></a></li><li><a href="/treneri/lyzovanie/">Lyžovanie<span>1</span></a></li><li><a href="/treneri/snowboard/">Snowboard<span>1</span></a></li><li><a href="/treneri/korculovanie/">Korčuľovanie<span>2</span></a></li><li><a href="/treneri/sach/">Šach<span>1</span></a></li><li><a href="/treneri/fyzioterapia/">Fyzioterapia<span>1</span></a></li><li><a href="/treneri/masaze/">Masáže<span>1</span></a></li><li><a href="/treneri/vyzivove-poradenstvo/">Výživové poradenstvo<span>2</span></a></li><li><a href="/treneri/sportova-psychologia/">Športová psychológia<span>2</span></a></li><li><a href="/treneri/servis-vystroja/">Servis výstroja<span>1</span></a></li></ul>
     <h3>Mestá</h3>
-    <ul><li><a href="/treneri/hokej/martin/">Martin<span>1</span></a></li><li><a href="/treneri/hokej/prievidza/">Prievidza<span>1</span></a></li></ul>
+    <ul><li><a href="/treneri/hokej/bratislava/">Bratislava<span>1</span></a></li><li><a href="/treneri/hokej/martin/">Martin<span>1</span></a></li><li><a href="/treneri/hokej/prievidza/">Prievidza<span>1</span></a></li></ul>
   </details>
 
   <a class="krizom" href="/skupiny/">
